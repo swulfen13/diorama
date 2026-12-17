@@ -1,0 +1,12 @@
+﻿# private notes (idea & plan stay local)
+docs/
+CLAUDE.md
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.keystore
+.env
