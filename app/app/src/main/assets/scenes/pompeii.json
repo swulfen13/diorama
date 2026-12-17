@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "title": "Pompeii, AD 79",
+  "summary": "A Roman town at the foot of Vesuvius on the day of the eruption, and its rediscovery in 1748.",
+  "origin": "Hand-written example plan (buildings simplified to boxes, distances not to scale). Tap an object to learn more.",
+  "ground": {
+    "color": "#8A7A5C"
+  },
+  "objects": [
+    {
+      "id": "vesuvius_base",
+      "label": "Mount Vesuvius",
+      "shape": "box",
+      "size": [0.13, 0.04, 0.08],
+      "position": [0.06, -0.10],
+      "color": "#5B5246",
+      "group": "vesuvius",
+      "info": "Vesuvius lies about 10 km northwest of Pompeii (much closer here). Before AD 79 its slopes were covered with vineyards and farms, and few people saw it as a dangerous volcano."
+    },
+    {
+      "id": "vesuvius_middle",
+      "label": "Mount Vesuvius – slopes",
+      "shape": "box",
+      "size": [0.085, 0.035, 0.055],
+      "position": [0.06, -0.10],
+      "elevation": 0.04,
+      "color": "#5E6B3F",
+      "group": "vesuvius",
+      "info": "Roman writers knew the slopes for their wine. The mountain had been quiet for centuries, although tremors were common in the region."
+    },
+    {
+      "id": "vesuvius_top",
+      "label": "Mount Vesuvius – summit",
+      "shape": "box",
+      "size": [0.045, 0.03, 0.035],
+      "position": [0.06, -0.10],
+      "elevation": 0.075,
+      "color": "#4A423A",
+      "group": "vesuvius",
+      "info": "The eruption of AD 79 changed the shape of the mountain. Today's cone, Vesuvius proper, grew later inside the remains of an older, larger volcano (Monte Somma)."
+    },
+    {
+      "id": "eruption_column",
+      "label": "Eruption column",
+      "shape": "box",
+      "size": [0.014, 0.07, 0.014],
+      "position": [0.06, -0.10],
+      "elevation": 0.105,
+      "color": "#8C8580",
+      "group": "eruption",
+      "info": "Pliny the Younger watched from Misenum, across the bay. He compared the cloud to an umbrella pine: a tall trunk that spread out into branches at the top."
+    },
+    {
+      "id": "eruption_cloud",
+      "label": "Ash cloud",
+      "shape": "sphere",
+      "size": [0.07, 0.07, 0.07],
+      "position": [0.06, -0.10],
+      "elevation": 0.16,
+      "color": "#6F6A66",
+      "group": "eruption",
+      "info": "Wind carried the cloud to the southeast, straight over Pompeii. Pumice and ash rained down on the town for many hours."
+    },
+    {
+      "id": "forum",
+      "label": "Forum",
+      "shape": "box",
+      "size": [0.05, 0.004, 0.09],
+      "position": [-0.05, 0.05],
+      "color": "#D8CFBF",
+      "info": "The forum was the town's main square, closed to carts. Around it stood temples, the basilica (used for law courts and business) and market buildings."
+    },
+    {
+      "id": "temple_podium",
+      "label": "Temple of Jupiter – podium",
+      "shape": "box",
+      "size": [0.03, 0.012, 0.035],
+      "position": [-0.05, -0.02],
+      "color": "#C9BBA3",
+      "group": "temple",
+      "info": "The Temple of Jupiter stood on a high podium at the north end of the forum, with Vesuvius rising behind it."
+    },
+    {
+      "id": "temple_cella",
+      "label": "Temple of Jupiter",
+      "shape": "box",
+      "size": [0.022, 0.022, 0.026],
+      "position": [-0.05, -0.022],
+      "elevation": 0.012,
+      "color": "#E8E0D0",
+      "group": "temple",
+      "info": "The temple was badly damaged by the earthquake of AD 62 and was apparently still not fully repaired when Vesuvius erupted 17 years later."
+    },
+    {
+      "id": "house_1",
+      "label": "Town house (domus)",
+      "shape": "box",
+      "size": [0.04, 0.025, 0.035],
+      "position": [0.03, 0.03],
+      "color": "#B5533C",
+      "group": "houses",
+      "info": "Wealthier families lived in a domus built around an atrium, an open hall with a pool that collected rainwater. Many had painted walls and mosaic floors."
+    },
+    {
+      "id": "house_2",
+      "label": "House with shops",
+      "shape": "box",
+      "size": [0.035, 0.02, 0.03],
+      "position": [0.09, 0.05],
+      "color": "#C2703D",
+      "group": "houses",
+      "info": "Many houses had small shops (tabernae) facing the street, rented out or run by the household."
+    },
+    {
+      "id": "house_3",
+      "label": "Bakery",
+      "shape": "box",
+      "size": [0.03, 0.022, 0.03],
+      "position": [0.04, 0.10],
+      "color": "#A84B33",
+      "group": "houses",
+      "info": "Bakeries had stone mills turned by donkeys and big brick ovens. Carbonised loaves of bread have been found in Pompeii."
+    },
+    {
+      "id": "house_4",
+      "label": "Town house",
+      "shape": "box",
+      "size": [0.035, 0.024, 0.04],
+      "position": [-0.11, 0.0],
+      "color": "#B8603F",
+      "group": "houses",
+      "info": "Roofs were covered with clay tiles. During the eruption many roofs collapsed under the weight of the falling pumice."
+    },
+    {
+      "id": "house_5",
+      "label": "Inn (caupona)",
+      "shape": "box",
+      "size": [0.03, 0.02, 0.035],
+      "position": [-0.11, 0.09],
+      "color": "#C27A4A",
+      "group": "houses",
+      "info": "Food and drink were sold over masonry counters with jars set into them. Many such counters have been excavated."
+    },
+    {
+      "id": "house_6",
+      "label": "Workshop",
+      "shape": "box",
+      "size": [0.03, 0.018, 0.03],
+      "position": [0.11, 0.0],
+      "color": "#9E5A3A",
+      "group": "houses",
+      "info": "Pompeii had workshops for cloth (fulleries), pottery and fish sauce (garum), sold across the region."
+    },
+    {
+      "id": "cart",
+      "label": "Cart",
+      "shape": "box",
+      "size": [0.016, 0.01, 0.009],
+      "position": [0.0, 0.07],
+      "color": "#6B4F35",
+      "info": "Cart wheels wore deep ruts into the stone streets. Raised stepping stones let people cross without stepping into the mud and waste."
+    },
+    {
+      "id": "person_1",
+      "label": "Townspeople",
+      "shape": "sphere",
+      "size": [0.008, 0.008, 0.008],
+      "position": [-0.055, 0.04],
+      "elevation": 0.004,
+      "color": "#E0C9A6",
+      "group": "people",
+      "info": "Pompeii was home to perhaps around 10,000 people or more. Most probably escaped during the hours of pumice fall; the remains of more than 1,000 victims have been found."
+    },
+    {
+      "id": "person_2",
+      "label": "Townspeople",
+      "shape": "sphere",
+      "size": [0.008, 0.008, 0.008],
+      "position": [-0.04, 0.07],
+      "elevation": 0.004,
+      "color": "#7A4E3A",
+      "group": "people",
+      "info": "Graffiti on the walls of Pompeii preserve election slogans, advertisements, jokes and greetings written by ordinary people."
+    },
+    {
+      "id": "sea",
+      "label": "Bay of Naples",
+      "shape": "box",
+      "size": [0.30, 0.003, 0.025],
+      "position": [0.0, 0.135],
+      "color": "#3D6E8C",
+      "info": "In AD 79 the coast was much closer to Pompeii than today, near the mouth of the river Sarno, and the town served as a port. The eruption pushed the shoreline out."
+    },
+    {
+      "id": "ash_layer",
+      "label": "Pumice and ash",
+      "shape": "box",
+      "size": [0.28, 0.018, 0.17],
+      "position": [0.0, 0.04],
+      "color": "#9C968E",
+      "group": "ash",
+      "info": "Pompeii was buried under about 4 to 6 metres of pumice and ash. The deposits preserved the town, and even the shapes of its victims, for nearly 1,700 years."
+    },
+    {
+      "id": "excavators",
+      "label": "Excavators, 1748",
+      "shape": "box",
+      "size": [0.006, 0.016, 0.006],
+      "position": [-0.05, 0.05],
+      "elevation": 0.018,
+      "color": "#2E3A59",
+      "group": "excavation",
+      "info": "Excavations began in 1748 under the Bourbon rulers of Naples. From 1863 Giuseppe Fiorelli poured plaster into hollows left by bodies in the ash, creating the famous casts."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pompeii",
+      "detail": "Roman town near Naples, buried by the eruption of Vesuvius in AD 79 and excavated since 1748; now a UNESCO World Heritage Site.",
+      "url": "https://en.wikipedia.org/wiki/Pompeii"
+    },
+    {
+      "title": "Eruption of Mount Vesuvius in 79 AD",
+      "detail": "Phases of the eruption: an eruption column and many hours of pumice fall, followed by pyroclastic surges that reached Pompeii the next morning.",
+      "url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"
+    },
+    {
+      "title": "The date is debated",
+      "detail": "Manuscripts of Pliny's letter give 24 August AD 79 (used here). A charcoal inscription found in 2018 and finds such as autumn fruit suggest mid-October or later, and many scholars now favour 24 October.",
+      "url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"
+    },
+    {
+      "title": "Pliny the Younger, letters 6.16 and 6.20 to Tacitus",
+      "detail": "The only eyewitness account. He describes the umbrella-pine-shaped cloud and the death of his uncle, Pliny the Elder, who sailed across the bay to help.",
+      "url": "https://en.wikipedia.org/wiki/Pliny_the_Younger"
+    },
+    {
+      "title": "Archaeological Park of Pompeii",
+      "detail": "The official site of the excavations today.",
+      "url": "https://pompeiisites.org/en/"
+    }
+  ],
+  "moments": [
+    {
+      "date": "24 August AD 79, morning",
+      "title": "An ordinary morning",
+      "text": "Shops open, carts roll through the streets. Small tremors had been felt for days, but earthquakes were common in Campania and nobody was alarmed.",
+      "changes": {
+        "eruption": { "visible": false },
+        "ash": { "visible": false },
+        "excavation": { "visible": false }
+      }
+    },
+    {
+      "date": "24 August AD 79, about 1 pm",
+      "title": "The eruption column",
+      "text": "Vesuvius erupts. A huge column of gas, ash and pumice rises high above the mountain, shaped like an umbrella pine.",
+      "changes": {
+        "eruption": { "visible": true },
+        "cart": { "offset": [0.03, 0.0] }
+      }
+    },
+    {
+      "date": "24 August AD 79, afternoon and night",
+      "title": "Pumice falls on Pompeii",
+      "text": "The wind carries the cloud over the town. Pumice falls for hours, roofs collapse, and many people flee along the roads and to the coast.",
+      "changes": {
+        "people": { "offset": [0.05, 0.05] },
+        "cart": { "offset": [0.08, 0.0] }
+      }
+    },
+    {
+      "date": "25 August AD 79, morning",
+      "title": "Buried",
+      "text": "Pyroclastic surges, fast clouds of hot gas and ash, sweep into the town and kill those who stayed. Pompeii disappears under metres of ash and pumice.",
+      "changes": {
+        "eruption": { "visible": false },
+        "ash": { "visible": true },
+        "people": { "visible": false },
+        "cart": { "visible": false }
+      }
+    },
+    {
+      "date": "1748",
+      "title": "Rediscovery",
+      "text": "After almost 1,700 years, excavations begin. The ash had preserved streets, houses, paintings and the last moments of the town.",
+      "changes": {
+        "excavation": { "visible": true }
+      }
+    }
+  ]
+}

@@ -30,6 +30,21 @@ class ScenePlanParserTest {
     }
 
     @Test
+    fun bundledPompeiiPlanIsValid() {
+        val result = ScenePlanParser.parse(File("src/main/assets/scenes/pompeii.json").readText())
+        assertTrue("Expected valid plan, got $result", result is ScenePlanResult.Valid)
+        val plan = (result as ScenePlanResult.Valid).plan
+        assertTrue("4-5 moments", plan.moments.size in 4..5)
+        assertTrue("At least 3 sources", plan.sources.size >= 3)
+        assertTrue("Every source has a link", plan.sources.all { it.url.startsWith("https://") })
+        assertTrue("Every object explains itself", plan.objects.all { !it.info.isNullOrBlank() })
+        // The eruption only appears after the first moment and the ash only at the end.
+        val first = Timeline.resolve(plan).first()
+        assertTrue(first.getValue("eruption_column").visible.not())
+        assertTrue(first.getValue("ash_layer").visible.not())
+    }
+
+    @Test
     fun overlongInfoIsRejected() {
         val info = "x".repeat(ScenePlan.MAX_INFO_LENGTH + 1)
         val text = plan("""{ "id": "a", "label": "A", "shape": "box", "size": [0.1, 0.1, 0.1], "info": "$info" }""")
