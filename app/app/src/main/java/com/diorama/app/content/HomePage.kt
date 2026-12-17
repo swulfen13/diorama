@@ -3,6 +3,7 @@ package com.diorama.app.content
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
@@ -12,12 +13,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.diorama.app.R
+import com.diorama.app.scene.ScenePlanResult
 import com.pico.spatial.ui.design.Button
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
-/** Main window content: title, tagline and buttons that open the Diorama and Sources windows. */
+/** Main window content: title, tagline, buttons for the other windows and the timeline. */
 @Composable
 fun HomePage() {
     val navigator = LocalSpatialNavigator.current
@@ -52,6 +54,9 @@ fun HomePage() {
             Button(onClick = openSources) {
                 Text(text = stringResource(R.string.show_sources))
             }
+        }
+        (rememberScenePlan() as? ScenePlanResult.Valid)?.let { valid ->
+            TimelinePanel(valid.plan.moments, Modifier.fillMaxWidth().padding(top = 16.dp))
         }
     }
 }

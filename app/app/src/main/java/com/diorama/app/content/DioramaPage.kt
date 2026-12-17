@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -18,10 +19,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.diorama.app.R
+import com.diorama.app.scene.ObjectState
 import com.diorama.app.scene.SceneBuilder
 import com.diorama.app.scene.ScenePlan
 import com.diorama.app.scene.ScenePlanResult
 import com.diorama.app.scene.Shape
+import com.diorama.app.scene.Timeline
 import com.pico.spatial.core.container.SpatialViewContent
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.TransformComponent
@@ -47,7 +50,18 @@ private class DioramaSceneState {
     var fittedRoot: Entity? = null
     var builder: SceneBuilder? = null
     var pendingModels: List<SceneBuilder.PendingModel> = emptyList()
+    var primitives: Map<String, Entity> = emptyMap()
     var fittedForSize: IntSize? = null
+
+    /** Moves every object to the timeline position [t]. Models only after they are placed. */
+    fun applyTimeline(resolved: List<Map<String, ObjectState>>, t: Float) {
+        val builder = builder ?: return
+        val states = Timeline.stateAt(resolved, t)
+        primitives.forEach { (id, entity) -> builder.applyState(entity, states.getValue(id)) }
+        if (fittedForSize != null) {
+            pendingModels.forEach { builder.applyState(it.entity, states.getValue(it.obj.id), it.centerCorrection) }
+        }
+    }
 }
 
 /** Volumetric diorama built from the current scene plan. */
@@ -65,6 +79,7 @@ private fun DioramaScene(plan: ScenePlan) {
     var viewSizePx by remember { mutableStateOf(IntSize.Zero) }
     // Bumped when building finishes so that `update` runs again with everything attached.
     var builtRevision by remember { mutableIntStateOf(0) }
+    val resolved = remember(plan) { Timeline.resolve(plan) }
 
     SpatialView(
         modifier = Modifier.fillMaxSize().onSizeChanged { viewSizePx = it },
@@ -75,7 +90,12 @@ private fun DioramaScene(plan: ScenePlan) {
             content.addEntity(owner)
             owner.addChild(fittedRoot)
             fittedRoot.addChild(builder.buildBase(plan.ground))
-            plan.objects.forEach { obj -> builder.buildPrimitive(obj)?.let(fittedRoot::addChild) }
+            scene.primitives = plan.objects.mapNotNull { obj ->
+                builder.buildPrimitive(obj)?.let { entity ->
+                    fittedRoot.addChild(entity)
+                    obj.id to entity
+                }
+            }.toMap()
             scene.owner = owner
             scene.fittedRoot = fittedRoot
             scene.builder = builder
@@ -96,8 +116,15 @@ private fun DioramaScene(plan: ScenePlan) {
             resetTransform(fittedRoot)
             if (!scene.pendingModels.all { builder.placeModel(it, owner) }) return@update
             if (fitIntoView(content, owner, fittedRoot)) scene.fittedForSize = viewSizePx
+            scene.applyTimeline(resolved, TimelineState.position.value)
         },
     )
+
+    // Follow the timeline slider in the main window.
+    LaunchedEffect(builtRevision) {
+        if (builtRevision == 0) return@LaunchedEffect
+        TimelineState.position.collect { t -> scene.applyTimeline(resolved, t) }
+    }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -106,6 +133,7 @@ private fun DioramaScene(plan: ScenePlan) {
             scene.fittedRoot = null
             scene.builder = null
             scene.pendingModels = emptyList()
+            scene.primitives = emptyMap()
             scene.fittedForSize = null
         }
     }

@@ -5,15 +5,15 @@ A PICO Spatial SDK app (Android/Kotlin) for the PICO Emulator. Built for the **P
 > 🚧 Early work in progress. This README lists only what the app does today; everything else is under *Planned*.
 
 ## What it does now
-- **Scene plan:** a scene is described as JSON (format v1: title, ground color, objects with shape/size/position/rotation/color, and cited sources). The app ships one hand-written example plan, *The Mary Celeste, December 1872* ([`mary_celeste.json`](app/app/src/main/assets/scenes/mary_celeste.json)). Plans are validated before use; a unit-tested parser rejects bad shapes, sizes, positions off the base and invalid colors.
+- **Scene plan:** a scene is described as JSON (format v1: title, ground color, objects with shape/size/position/rotation/color, cited sources, and timeline moments that move or hide objects and groups). The app ships one hand-written example plan, *The Mary Celeste, December 1872* ([`mary_celeste.json`](app/app/src/main/assets/scenes/mary_celeste.json)). Plans are validated before use; a unit-tested parser rejects bad shapes, sizes, positions off the base and invalid colors.
 - **Diorama window** (volumetric, left): builds the plan as a 3D scene with `SpatialView` + ECS – a base plate in the ground color and every object standing on it. Ships are simplified to boxes for now. The whole scene is scaled once to fit the window.
-- **Main window** (middle): title, tagline and *Show diorama* / *Show sources* buttons to reopen the other windows.
+- **Main window** (middle): title, tagline, *Show diorama* / *Show sources* buttons to reopen the other windows, and a **timeline slider**. Dragging it moves the ships smoothly between the plan's moments (departure, last log entry, found adrift, boarded, Gibraltar); objects appear or disappear halfway between moments. On release it snaps to the nearest moment and shows its date, title and text.
 - **Sources window** (right): the plan's title, who wrote it, and its sources with links.
 
-![Mary Celeste scene plan: Diorama window, main window and Sources window in the PICO Emulator](demo/screenshots/scene-plan.png)
+![Timeline at 'Found adrift' (3 / 5): the Dei Gratia has appeared next to the Mary Celeste](demo/screenshots/timeline.png)
 
 ## Planned (not built yet)
-Ask a question about history and Claude writes the scene plan (instead of the hand-written example). Real 3D models instead of boxes, a timeline you scrub by hand, and narration.
+Ask a question about history and Claude writes the scene plan (instead of the hand-written example). Real 3D models instead of boxes, and narration.
 
 ## Build & run
 Requirements: Android SDK 35, JDK 17–21, [PICO CLI](https://developer.picoxr.com/document/pico-cli/quickstart-common/).

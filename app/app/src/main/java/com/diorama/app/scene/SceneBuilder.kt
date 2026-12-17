@@ -26,8 +26,13 @@ class SceneBuilder {
     private val meshes = mutableMapOf<String, MeshResource>()
     private val materials = mutableMapOf<String, Material>()
 
-    /** A loaded model waiting for bounds-based placement once it is attached. */
-    class PendingModel(val entity: Entity, val obj: SceneObject)
+    /**
+     * A loaded model waiting for bounds-based placement once it is attached. After placement,
+     * [centerCorrection] is the [x, z] shift from the object's center to its Entity origin.
+     */
+    class PendingModel(val entity: Entity, val obj: SceneObject) {
+        var centerCorrection: Pair<Float, Float> = 0f to 0f
+    }
 
     /** Base plate, centered at the origin; its top face is at y = BASE_THICKNESS / 2. */
     fun buildBase(ground: Ground): Entity {
@@ -78,12 +83,21 @@ class SceneBuilder {
         transform.scaleVector = Vector3(scale, scale, scale)
 
         val scaled = model.entity.getVisualBounds(owner, true, true)
+        model.centerCorrection = -scaled.center.x to -scaled.center.z
         transform.position = Vector3(
             model.obj.position[0] - scaled.center.x,
             BASE_TOP + model.obj.elevation - scaled.min.y,
             model.obj.position[1] - scaled.center.z,
         )
         return true
+    }
+
+    /** Moves an object to a timeline state: new center [x, z] (height unchanged) and visibility. */
+    fun applyState(entity: Entity, state: ObjectState, centerCorrection: Pair<Float, Float> = 0f to 0f) {
+        val transform = entity.transform()
+        val y = transform.position.y
+        transform.position = Vector3(state.x + centerCorrection.first, y, state.z + centerCorrection.second)
+        entity.enabled = state.visible
     }
 
     private fun material(hex: String): Material = materials.getOrPut(hex) {

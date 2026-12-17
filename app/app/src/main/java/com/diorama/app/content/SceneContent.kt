@@ -7,6 +7,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.diorama.app.scene.ScenePlanParser
 import com.diorama.app.scene.ScenePlanResult
 import java.io.IOException
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Window container IDs. "Main" must match pico.spatial.windowcontainer.id in the manifest. */
 object WindowIds {
@@ -37,4 +38,12 @@ object ScenePlans {
 fun rememberScenePlan(): ScenePlanResult {
     val context = LocalContext.current.applicationContext
     return remember(context) { ScenePlans.current(context) }
+}
+
+/**
+ * Current timeline position, shared by the main window (slider) and the Diorama window (scene).
+ * 0 = first moment, moments.size - 1 = last moment; fractional values lie between two moments.
+ */
+object TimelineState {
+    val position = MutableStateFlow(0f)
 }

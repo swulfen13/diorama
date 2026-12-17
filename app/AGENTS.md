@@ -22,13 +22,16 @@ and timeline need per-entity placement and animation. A volumetric window gives 
 
 ## Key files
 - `app/src/main/java/com/diorama/app/Main.kt` – app entry: window container + `PicoTheme`.
-- `app/src/main/java/com/diorama/app/content/HomePage.kt` – main window content (text, buttons).
+- `app/src/main/java/com/diorama/app/content/HomePage.kt` – main window content (text, buttons, timeline).
+- `app/src/main/java/com/diorama/app/content/TimelinePanel.kt` – timeline slider; writes `TimelineState.position` (0..moments-1), snaps on release.
 - `app/src/main/java/com/diorama/app/content/DioramaPage.kt` – Diorama window: build from plan, place models, fit, dispose.
-- `app/src/main/java/com/diorama/app/scene/` – plan format/parser (`ScenePlan.kt`) and Entity builder (`SceneBuilder.kt`).
-- `app/src/test/.../ScenePlanParserTest.kt` – parser tests (`./gradlew testDebugUnitTest`).
+- `app/src/main/java/com/diorama/app/scene/` – plan format/parser (`ScenePlan.kt`), Entity builder (`SceneBuilder.kt`) and
+  timeline math (`Timeline.kt`: resolve moments per object, interpolate at a slider position).
+- `app/src/test/.../scene/` – parser and timeline tests (`./gradlew testDebugUnitTest`).
 - `app/src/main/java/com/diorama/app/content/SourcesPage.kt` – Sources window content.
 - `app/src/main/java/com/diorama/app/content/SceneContent.kt` – window IDs (`Main` must match the manifest) + current plan.
-- `app/src/main/java/com/diorama/app/platform/` – `SpatialApplication` (launches `mainApp`) and `LaunchActivity`.
+- `app/src/main/java/com/diorama/app/platform/` – `SpatialApplication` (launches `mainApp`; debug builds accept
+  `am broadcast -a com.diorama.app.SET_TIMELINE -p com.diorama.app --ef t 2.5` to set the timeline) and `LaunchActivity`.
 - `app/src/main/AndroidManifest.xml` – window container metadata (size, style, scale).
 - `app/build.gradle.kts` – Spatial BOM deps; `noCompress` for `usdz`/`glb`/`bundle`.
 
@@ -54,4 +57,4 @@ restart the app once: `pico-cli shell "am force-stop com.diorama.app" && pico-cl
 ## Next steps
 1. Claude writes the plan via a proxy (no API key in the APK).
 2. Model library so plans can use real models instead of boxes.
-3. Timeline control that drives entity transforms.
+3. Narration of the current moment.
