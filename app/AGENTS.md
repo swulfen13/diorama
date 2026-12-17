@@ -34,6 +34,9 @@ pico-cli app install app/build/outputs/apk/debug/app-debug.apk
 pico-cli app launch com.diorama.app
 ```
 
+If the window does not appear after the very first launch right after emulator boot,
+restart the app once: `pico-cli shell "am force-stop com.diorama.app" && pico-cli app launch com.diorama.app`.
+
 ## Next steps
 1. Second window (sources panel) + volumetric/stage container for the diorama.
 2. Switch the model to `SpatialView` + ECS so a scene plan can place several models.
