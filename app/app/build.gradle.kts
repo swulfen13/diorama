@@ -38,6 +38,10 @@ android {
     buildFeatures {
         compose = true
     }
+    // 3D assets must stay uncompressed in the APK so the runtime can load them directly.
+    androidResources {
+        noCompress += listOf("usdz", "glb", "bundle")
+    }
 }
 
 dependencies {
