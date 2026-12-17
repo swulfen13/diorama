@@ -1,22 +1,32 @@
 package com.diorama.app.scene
 
 import android.util.Log
+import com.pico.spatial.core.ecs.BoundingBox
 import com.pico.spatial.core.ecs.CollisionComponent
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.InteractableComponent
 import com.pico.spatial.core.ecs.ModelComponent
 import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.resource.Material
+import com.pico.spatial.core.ecs.resource.MeshModel
+import com.pico.spatial.core.ecs.resource.MaterialCullingMode
 import com.pico.spatial.core.ecs.resource.MeshResource
+import com.pico.spatial.core.ecs.resource.PhysicallyBasedMaterial
 import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
 import com.pico.spatial.core.ecs.resource.ShapeResource
 import com.pico.spatial.core.ecs.resource.UnlitMaterial
 import com.pico.spatial.core.math.Color4
 import com.pico.spatial.core.math.EulerAngles
+import com.pico.spatial.core.math.Quat
+import com.pico.spatial.core.math.Vector2
 import com.pico.spatial.core.math.Vector3
+import com.pico.spatial.core.math.Vector4
+import kotlin.math.acos
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
+import kotlin.math.sqrt
 
 private const val TAG = "DioramaScene"
 
@@ -32,8 +42,13 @@ private const val DIAL_HEIGHT = 0.012f
 private const val DIAL_COLOR = "#B8893B"
 private const val DIAL_POINTER_COLOR = "#F2E6C9"
 
-/** Color of a tapped (selected) object. */
+/** Color of a tapped (selected) object. Model parts are tinted toward it so their shape stays readable. */
 private const val HIGHLIGHT_COLOR = "#F2C94C"
+private const val HIGHLIGHT_MIX = 0.6f
+
+/** Lit (physically based) materials give the models shading; false = flat unlit colors. */
+private const val LIT_MATERIALS = true
+private const val EMISSIVE_SHARE = 0.15f
 
 /**
  * Turns a [ScenePlan] into Entities under a scene root. Meshes are reused per shape + size and
@@ -43,6 +58,9 @@ class SceneBuilder {
     private val meshes = mutableMapOf<String, MeshResource>()
     private val materials = mutableMapOf<String, Material>()
     private val physicsMaterial by lazy { PhysicsMaterialResource() }
+
+    /** Part entities of every built-in model (keyed by the model's root), with their color roles. */
+    private val modelParts = mutableMapOf<Entity, List<Pair<Entity, PartColor>>>()
 
     /**
      * A loaded model waiting for bounds-based placement once it is attached. After placement,
@@ -114,8 +132,72 @@ class SceneBuilder {
         dial.knob.transform().eulerAngles = EulerAngles(0f, -TimeDial.angleFor(t, momentCount), 0f)
     }
 
+    /**
+     * Built-in model, box or sphere, fully placed: one tappable Entity (tree) per plan object, its
+     * origin at the object's center. Returns null for `shape: model`, which is loaded with [loadModel].
+     */
+    fun buildObject(obj: SceneObject): Entity? {
+        obj.modelKind?.let { return buildModel(obj, it) }
+        return buildPrimitive(obj)
+    }
+
+    /**
+     * A built-in model from [ModelLibrary]: a root Entity carrying one collision box over the whole
+     * model (tap anywhere on it), with one child Entity per part.
+     */
+    private fun buildModel(obj: SceneObject, kind: ModelKind): Entity {
+        val (sx, sy, sz) = obj.size
+        val root = Entity().apply {
+            components.set(InteractableComponent())
+            components.set(
+                CollisionComponent(
+                    collisionShape = listOf(ShapeResource.createBox(Vector3(sx, sy, sz))),
+                    physicsMaterial = physicsMaterial,
+                )
+            )
+        }
+        root.transform().apply {
+            position = Vector3(obj.position[0], BASE_TOP + obj.elevation + sy / 2f, obj.position[1])
+            eulerAngles = EulerAngles(0f, obj.rotationY, 0f)
+        }
+        val parts = ModelLibrary.parts(kind, V3(sx, sy, sz))
+        // Part coordinates have their origin at the bottom center of the object's box.
+        val down = sy / 2f
+        modelParts[root] = parts.mapIndexed { i, part ->
+            val shape = part.shape
+            val mesh = when (shape) {
+                PartShape.Box -> meshes.getOrPut("unit-box") { MeshResource.createBox(Vector3(1f, 1f, 1f), 0f) }
+                PartShape.Sphere -> meshes.getOrPut("unit-sphere") { MeshResource.createSphere(0.5f) }
+                PartShape.Cylinder, is PartShape.Rod -> meshes.getOrPut("unit-cylinder") { MeshResource.createCylinder(1f, 0.5f) }
+                PartShape.Cone -> meshes.getOrPut("unit-cone") { MeshResource.createCone(1f, 0.5f) }
+                is PartShape.Mesh -> meshes.getOrPut("${kind.id}:$sx:$sy:$sz:$i") { customMesh(shape.triangles, "${kind.id}-$i") }
+            }
+            val entity = Entity().apply { components.set(ModelComponent(mesh, partMaterial(part.color, obj.color, false))) }
+            entity.transform().apply {
+                when (shape) {
+                    is PartShape.Rod -> {
+                        val d = shape.to - shape.from
+                        val length = d.length()
+                        position = Vector3(part.center.x, part.center.y - down, part.center.z)
+                        quaternion = rotationFromUp(d * (1f / length))
+                        scaleVector = Vector3(2 * shape.radius, length, 2 * shape.radius)
+                    }
+                    // Mesh vertices are already in object coordinates.
+                    is PartShape.Mesh -> position = Vector3(0f, -down, 0f)
+                    else -> {
+                        position = Vector3(part.center.x, part.center.y - down, part.center.z)
+                        scaleVector = Vector3(part.size.x, part.size.y, part.size.z)
+                    }
+                }
+            }
+            root.addChild(entity)
+            entity to part.color
+        }
+        return root
+    }
+
     /** Box or sphere, fully placed. Returns null for `model`, which is loaded with [loadModel]. */
-    fun buildPrimitive(obj: SceneObject): Entity? {
+    private fun buildPrimitive(obj: SceneObject): Entity? {
         val (sx, sy, sz) = obj.size
         val mesh = when (obj.shape) {
             Shape.BOX -> meshes.getOrPut("box:$sx:$sy:$sz") { MeshResource.createBox(Vector3(sx, sy, sz), 0.001f) }
@@ -171,6 +253,21 @@ class SceneBuilder {
             BASE_TOP + model.obj.elevation - scaled.min.y,
             model.obj.position[1] - scaled.center.z,
         )
+
+        // Tappable like every other object: one collision box over the model's own bounds.
+        if (model.entity.components.get(CollisionComponent::class.java) == null) {
+            val local = model.entity.getVisualBounds(model.entity, true, true)
+            if (!local.isEmpty()) {
+                val c = local.center
+                model.entity.components.set(InteractableComponent())
+                model.entity.components.set(
+                    CollisionComponent(
+                        collisionShape = listOf(ShapeResource.createBox(local.size).offsetByTranslation(Vector3(c.x, c.y, c.z))),
+                        physicsMaterial = physicsMaterial,
+                    )
+                )
+            }
+        }
         return true
     }
 
@@ -182,15 +279,117 @@ class SceneBuilder {
         entity.enabled = state.visible
     }
 
-    /** Shows a primitive in its planned color, or in the highlight color while it is selected. */
+    /**
+     * Shows an object in its planned colors, or highlighted while it is selected: primitives turn
+     * the highlight color, built-in model parts are tinted toward it.
+     */
     fun setHighlighted(entity: Entity, obj: SceneObject, highlighted: Boolean) {
+        val parts = modelParts[entity]
+        if (parts != null) {
+            parts.forEach { (part, role) ->
+                part.components.get(ModelComponent::class.java)?.materials?.set(0, partMaterial(role, obj.color, highlighted))
+            }
+            return
+        }
         val model = entity.components.get(ModelComponent::class.java) ?: return
         model.materials[0] = material(if (highlighted) HIGHLIGHT_COLOR else obj.color)
     }
 
+    /** Material for a model part with color [role]; MAIN/DARK/LIGHT derive from the object's [mainHex]. */
+    private fun partMaterial(role: PartColor, mainHex: String, highlighted: Boolean): Material {
+        val main = Rgba.parse(mainHex) ?: Rgba(1f, 1f, 1f, 1f)
+        var c = when (role) {
+            PartColor.MAIN -> main
+            PartColor.DARK -> main.mix(Rgba(0f, 0f, 0f, 1f), 0.35f)
+            PartColor.LIGHT -> main.mix(Rgba(1f, 1f, 1f, 1f), 0.4f)
+            else -> Rgba.parse(role.fixedHex!!)!!
+        }
+        if (highlighted) c = c.mix(Rgba.parse(HIGHLIGHT_COLOR)!!, HIGHLIGHT_MIX)
+        return material(c.toHex())
+    }
+
     private fun material(hex: String): Material = materials.getOrPut(hex) {
         val c = Rgba.parse(hex) ?: Rgba(1f, 1f, 1f, 1f)
-        UnlitMaterial.create().apply { setBaseColor(Color4(c.r, c.g, c.b, c.a)) }
+        val color = Color4(c.r, c.g, c.b, c.a)
+        if (LIT_MATERIALS) {
+            PhysicallyBasedMaterial.create().apply {
+                setBaseColor(color)
+                // A little self-light keeps colors close to the plan in dim rooms; shading still shows the form.
+                setEmissiveColor(Color4(c.r * EMISSIVE_SHARE, c.g * EMISSIVE_SHARE, c.b * EMISSIVE_SHARE, 1f))
+                setRoughness(0.85f)
+                setMetallic(0f)
+                // Sails and other thin parts are single surfaces: draw both sides.
+                setCullingMode(MaterialCullingMode.NONE)
+            }
+        } else {
+            UnlitMaterial.create().apply {
+                setBaseColor(color)
+                setCullingMode(MaterialCullingMode.NONE)
+            }
+        }
+    }
+
+    /**
+     * Mesh from a triangle soup (see [PartShape.Mesh]) with flat normals pointing away from the part's
+     * center. Tangents, UVs and white vertex colors are filled in too, so lit and unlit materials never
+     * read undefined vertex data.
+     */
+    private fun customMesh(triangles: FloatArray, name: String): MeshResource {
+        val vertexCount = triangles.size / 3
+        var cx = 0f; var cy = 0f; var cz = 0f
+        var minX = Float.MAX_VALUE; var minY = Float.MAX_VALUE; var minZ = Float.MAX_VALUE
+        var maxX = -Float.MAX_VALUE; var maxY = -Float.MAX_VALUE; var maxZ = -Float.MAX_VALUE
+        for (v in 0 until vertexCount) {
+            val x = triangles[3 * v]; val y = triangles[3 * v + 1]; val z = triangles[3 * v + 2]
+            cx += x; cy += y; cz += z
+            minX = min(minX, x); minY = min(minY, y); minZ = min(minZ, z)
+            maxX = max(maxX, x); maxY = max(maxY, y); maxZ = max(maxZ, z)
+        }
+        cx /= vertexCount; cy /= vertexCount; cz /= vertexCount
+
+        val positions = ArrayList<Vector3>(vertexCount)
+        val normals = ArrayList<Vector3>(vertexCount)
+        val tangents = ArrayList<Vector4>(vertexCount)
+        for (t in 0 until vertexCount / 3) {
+            val o = 9 * t
+            val ax = triangles[o]; val ay = triangles[o + 1]; val az = triangles[o + 2]
+            val ux = triangles[o + 3] - ax; val uy = triangles[o + 4] - ay; val uz = triangles[o + 5] - az
+            val vx = triangles[o + 6] - ax; val vy = triangles[o + 7] - ay; val vz = triangles[o + 8] - az
+            var nx = uy * vz - uz * vy; var ny = uz * vx - ux * vz; var nz = ux * vy - uy * vx
+            val len = sqrt(nx * nx + ny * ny + nz * nz).takeIf { it > 0f } ?: 1f
+            nx /= len; ny /= len; nz /= len
+            val mx = (ax + triangles[o + 3] + triangles[o + 6]) / 3f - cx
+            val my = (ay + triangles[o + 4] + triangles[o + 7]) / 3f - cy
+            val mz = (az + triangles[o + 5] + triangles[o + 8]) / 3f - cz
+            if (nx * mx + ny * my + nz * mz < 0f) { nx = -nx; ny = -ny; nz = -nz }
+            val ul = sqrt(ux * ux + uy * uy + uz * uz).takeIf { it > 0f } ?: 1f
+            repeat(3) { k ->
+                positions += Vector3(triangles[o + 3 * k], triangles[o + 3 * k + 1], triangles[o + 3 * k + 2])
+                normals += Vector3(nx, ny, nz)
+                tangents += Vector4(ux / ul, uy / ul, uz / ul, 1f)
+            }
+        }
+        val model = MeshModel(
+            positions = positions,
+            triangleIndices = List(vertexCount) { it },
+            normals = normals,
+            tangents = tangents,
+            uv0 = List(vertexCount) { Vector2(0f, 0f) },
+            colors = List(vertexCount) { Color4(1f, 1f, 1f, 1f) },
+        )
+        val bounds = BoundingBox(
+            Vector3((minX + maxX) / 2f, (minY + maxY) / 2f, (minZ + maxZ) / 2f),
+            Vector3(max((maxX - minX) / 2f, 1e-4f), max((maxY - minY) / 2f, 1e-4f), max((maxZ - minZ) / 2f, 1e-4f)),
+        )
+        return MeshResource.createWithMeshModel(model = model, bounds = bounds, name = name)
+    }
+
+    /** Rotation that turns +Y into the unit vector [d]. */
+    private fun rotationFromUp(d: V3): Quat {
+        val axis = Vector3(d.z, 0f, -d.x)
+        val sinAngle = sqrt(axis.x * axis.x + axis.z * axis.z)
+        if (sinAngle < 1e-5f) return if (d.y >= 0f) Quat() else Quat(Vector3(1f, 0f, 0f), Math.PI.toFloat())
+        return Quat(axis, acos(d.y.coerceIn(-1f, 1f)))
     }
 
     private fun Entity.transform(): TransformComponent =

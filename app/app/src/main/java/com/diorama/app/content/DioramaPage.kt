@@ -74,9 +74,20 @@ private class DioramaSceneState {
         return false
     }
 
-    /** Plan object id of a tapped entity, or null if it is not a plan object (e.g. the base). */
-    fun idOf(entity: Entity?): String? =
-        entity?.let { e -> primitives.entries.firstOrNull { it.value == e }?.key }
+    /**
+     * Plan object id of a tapped entity (or of the object it belongs to), or null if it is not part of
+     * a plan object (e.g. the base).
+     */
+    fun idOf(entity: Entity?): String? {
+        var e: Entity? = entity
+        while (e != null) {
+            val current = e
+            primitives.entries.firstOrNull { it.value == current }?.let { return it.key }
+            pendingModels.firstOrNull { it.entity == current }?.let { return it.obj.id }
+            e = current.getParent()
+        }
+        return null
+    }
 
     /** Highlights the selected primitive and resets all others. */
     fun applySelection(plan: ScenePlan, selectedId: String?) {
@@ -122,7 +133,7 @@ private fun DioramaScene(plan: ScenePlan) {
             .fillMaxSize()
             .onSizeChanged { viewSizePx = it }
             .pointerInput(Unit) {
-                // Tap a ship part to see its info in the main window; tap it again to close.
+                // Tap an object to see its info in the main window; tap it again to close.
                 detectSpatialTapGesture(context, TargetEntity.any { !scene.isDial(it) }) { tap ->
                     scene.idOf(tap.targetEntity)?.let { SelectionState.toggle(it) }
                 }
@@ -157,7 +168,7 @@ private fun DioramaScene(plan: ScenePlan) {
             owner.addChild(fittedRoot)
             fittedRoot.addChild(builder.buildBase(plan.ground))
             scene.primitives = plan.objects.mapNotNull { obj ->
-                builder.buildPrimitive(obj)?.let { entity ->
+                builder.buildObject(obj)?.let { entity ->
                     fittedRoot.addChild(entity)
                     obj.id to entity
                 }

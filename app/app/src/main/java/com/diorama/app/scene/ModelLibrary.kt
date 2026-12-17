@@ -66,6 +66,8 @@ sealed interface PartShape {
 data class Part(val shape: PartShape, val center: V3, val size: V3, val color: PartColor)
 
 object ModelLibrary {
+    /** How far the square sails are turned from straight across the ship. */
+    private const val BRACE_DEGREES = 28.0
 
     /** Parts of [kind] stretched to [size] ([x, y, z] meters). */
     fun parts(kind: ModelKind, size: V3): List<Part> = Recipe(kind.natural, size).apply {
@@ -106,11 +108,18 @@ object ModelLibrary {
         rod(V3(0.025f, 0.03f, 0f), V3(0.025f, 0.135f, 0f), 0.0018f, PartColor.DARK_WOOD)
         rod(V3(-0.025f, 0.03f, 0f), V3(-0.025f, 0.148f, 0f), 0.0018f, PartColor.DARK_WOOD)
 
-        // Foremast: three square sails across the beam, each under a yard.
+        // Foremast: three square sails across the beam, each under a yard, braced round by BRACE degrees
+        // so they read as sails from the side too.
+        val brace = Math.toRadians(BRACE_DEGREES).toFloat()
+        fun across(x: Float, y: Float, half: Float) =
+            V3(x + sin(brace) * half, y, cos(brace) * half) to V3(x - sin(brace) * half, y, -cos(brace) * half)
         listOf(Triple(0.045f, 0.075f, 0.042f), Triple(0.079f, 0.103f, 0.034f), Triple(0.107f, 0.125f, 0.026f))
             .forEach { (bottom, top, width) ->
-                box(0.0275f, bottom, 0f, 0.0015f, top - bottom, width, PartColor.SAIL)
-                rod(V3(0.0265f, top + 0.001f, -width / 2 - 0.002f), V3(0.0265f, top + 0.001f, width / 2 + 0.002f), 0.0008f, PartColor.WOOD)
+                val (topA, topB) = across(0.0275f, top, width / 2)
+                val (bottomA, bottomB) = across(0.0275f, bottom, width / 2)
+                mesh(quad(bottomA, topA, topB, bottomB), PartColor.SAIL)
+                val (yardA, yardB) = across(0.0265f, top + 0.001f, width / 2 + 0.002f)
+                rod(yardA, yardB, 0.0008f, PartColor.WOOD)
             }
 
         // Mainmast: fore-and-aft gaff sail with boom and gaff, plus a topsail.

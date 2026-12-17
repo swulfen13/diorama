@@ -106,6 +106,14 @@ data class PlanSource(
 
 /** RGBA color in 0..1, parsed from "#RRGGBB" or "#RRGGBBAA". */
 data class Rgba(val r: Float, val g: Float, val b: Float, val a: Float) {
+    /** Linear blend toward [other] by [t] (0 = this, 1 = other). */
+    fun mix(other: Rgba, t: Float) = Rgba(r + (other.r - r) * t, g + (other.g - g) * t, b + (other.b - b) * t, a + (other.a - a) * t)
+
+    fun toHex(): String {
+        fun c(v: Float) = (v.coerceIn(0f, 1f) * 255f + 0.5f).toInt()
+        return "#%02X%02X%02X%02X".format(c(r), c(g), c(b), c(a))
+    }
+
     companion object {
         fun parse(hex: String): Rgba? {
             val digits = hex.removePrefix("#")
