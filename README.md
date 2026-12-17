@@ -1,13 +1,15 @@
 # Diorama
 
-A spatial app for PICO that turns questions into interactive 3D scenes you can explore.
+A PICO Spatial SDK app (Android/Kotlin) for the PICO Emulator. Built for the **PICO Space Program** hackathon (Android track).
 
-Built for the **PICO Space Program** hackathon (Android track, PICO Spatial SDK).
+> 🚧 Early work in progress. This README lists only what the app does today; everything else is under *Planned*.
 
-> 🚧 Work in progress.
+## What it does now
+- Opens one planar window built with SpatialUI (`PicoTheme`) showing the app title and a tagline.
+- Shows one 3D model (`box.usdz`) inside that window using `SpatialModelView`.
 
-## Current state
-A PICO Spatial SDK (6.3.4) app with one window and one 3D model, running in the PICO Emulator.
+## Planned (not built yet)
+Ask a question about history and get a small interactive 3D miniature scene, with a timeline, a sources panel and narration.
 
 ## Build & run
 Requirements: Android SDK 35, JDK 17–21, [PICO CLI](https://developer.picoxr.com/document/pico-cli/quickstart-common/).
