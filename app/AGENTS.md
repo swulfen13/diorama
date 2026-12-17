@@ -12,10 +12,9 @@ Diorama and Sources open on launch via `LocalSpatialNavigator`.
 
 ## Why this structure
 Scaffolded with `pico-cli project create --template planar` (SDK 6.3.4), following the
-official "Create the first PICO Spatial SDK spatial app" quickstart. `SpatialModelView`
-is the shortest public path to show a standalone model; move to `SpatialView` + ECS
-(`Entity.loadSuspend`) once models need per-entity animation, placement or interaction
-(the scene plan / timeline features).
+official "Create the first PICO Spatial SDK spatial app" quickstart. The 3D scene uses
+`SpatialView` + ECS (`Entity.loadSuspend`) instead of `SpatialModelView` because the scene plan
+and timeline need per-entity placement and animation. A volumetric window gives the scene real depth.
 
 ## Key files
 - `app/src/main/java/com/diorama/app/Main.kt` – app entry: window container + `PicoTheme`.
