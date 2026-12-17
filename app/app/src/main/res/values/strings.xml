@@ -3,4 +3,5 @@
     <string name="tagline">Ask a question about history. Watch it become a world.</string>
     <string name="sources_title">Sources</string>
     <string name="show_sources">Show sources</string>
+    <string name="show_diorama">Show diorama</string>
 </resources>

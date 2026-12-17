@@ -5,11 +5,11 @@ A PICO Spatial SDK app (Android/Kotlin) for the PICO Emulator. Built for the **P
 > 🚧 Early work in progress. This README lists only what the app does today; everything else is under *Planned*.
 
 ## What it does now
-- Opens one planar window built with SpatialUI (`PicoTheme`) showing the app title and a tagline.
-- Shows one 3D model (`box.usdz`) inside that window using `SpatialModelView`.
-- Opens a second window, **Sources**, to the right of the main window. It lists every object in the scene and where it comes from (currently the one sample model). A *Show sources* button reopens it after it was closed.
+- Opens a main window built with SpatialUI (`PicoTheme`) with the app title, a tagline and buttons to open the other windows.
+- Opens a volumetric **Diorama** window to the left of the main window. It is a 3D scene built with `SpatialView` + ECS: a base plate generated in code, with one 3D model (`box.usdz`) standing on it. The whole scene is scaled once to fit the window.
+- Opens a second window, **Sources**, to the right of the main window. It lists every object in the scene and where it comes from (currently the base plate and the sample model). *Show diorama* and *Show sources* reopen the windows after they were closed.
 
-![Diorama main window with 3D model and Sources window in the PICO Emulator](demo/screenshots/two-windows.png)
+![Diorama window, main window and Sources window in the PICO Emulator](demo/screenshots/three-windows.png)
 
 ## Planned (not built yet)
 Ask a question about history and get a small interactive 3D miniature scene, with a timeline, a sources panel and narration.

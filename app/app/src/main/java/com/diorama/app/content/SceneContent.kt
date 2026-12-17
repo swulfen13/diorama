@@ -11,9 +11,10 @@ data class SceneSource(
 object WindowIds {
     const val MAIN = "Main"
     const val SOURCES = "Sources"
+    const val DIORAMA = "Diorama"
 }
 
-/** What the current scene contains. For now: the single template model. */
+/** What the current scene contains: a base plate generated in code and the template model. */
 object SceneContent {
     val model = SceneSource(
         title = "Sample model",
@@ -21,5 +22,11 @@ object SceneContent {
         assetPath = "box.usdz",
     )
 
-    val sources: List<SceneSource> = listOf(model)
+    val base = SceneSource(
+        title = "Diorama base",
+        origin = "Generated in code (box mesh, 30 x 30 cm before fitting)",
+        assetPath = "procedural",
+    )
+
+    val sources: List<SceneSource> = listOf(base, model)
 }
