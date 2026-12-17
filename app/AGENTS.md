@@ -24,6 +24,7 @@ and timeline need per-entity placement and animation. A volumetric window gives 
 - `app/src/main/java/com/diorama/app/Main.kt` – app entry: window container + `PicoTheme`.
 - `app/src/main/java/com/diorama/app/content/HomePage.kt` – main window content (text, buttons, timeline).
 - `app/src/main/java/com/diorama/app/content/InfoCard.kt` – explains the object tapped in the Diorama window (`SelectionState`).
+- `app/src/main/java/com/diorama/app/scene/TimeDial.kt` – time dial math (angle per timeline position, twist/drag → time); the dial Entity is built in `SceneBuilder.buildDial`, its drag gesture lives in `DioramaPage`.
 - `app/src/main/java/com/diorama/app/content/TimelinePanel.kt` – timeline slider; writes `TimelineState.position` (0..moments-1), snaps on release.
 - `app/src/main/java/com/diorama/app/content/DioramaPage.kt` – Diorama window: build from plan, place models, fit, dispose.
 - `app/src/main/java/com/diorama/app/scene/` – plan format/parser (`ScenePlan.kt`), Entity builder (`SceneBuilder.kt`) and

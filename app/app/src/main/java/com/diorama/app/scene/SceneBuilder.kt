@@ -14,13 +14,23 @@ import com.pico.spatial.core.ecs.resource.UnlitMaterial
 import com.pico.spatial.core.math.Color4
 import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
+import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.sin
 
 private const val TAG = "DioramaScene"
 
 /** Thickness of the base plate in meters. */
 const val BASE_THICKNESS = 0.02f
 private const val BASE_TOP = BASE_THICKNESS / 2f
+
+/** Time dial: front-right corner of the base, clear of the ships. */
+private const val DIAL_X = 0.115f
+private const val DIAL_Z = 0.115f
+private const val DIAL_RADIUS = 0.022f
+private const val DIAL_HEIGHT = 0.012f
+private const val DIAL_COLOR = "#B8893B"
+private const val DIAL_POINTER_COLOR = "#F2E6C9"
 
 /** Color of a tapped (selected) object. */
 private const val HIGHLIGHT_COLOR = "#F2C94C"
@@ -47,6 +57,61 @@ class SceneBuilder {
         val size = Vector3(ScenePlan.BASE_SIZE, BASE_THICKNESS, ScenePlan.BASE_SIZE)
         val mesh = meshes.getOrPut("base") { MeshResource.createBox(size, 0.005f) }
         return Entity().apply { components.set(ModelComponent(mesh, material(ground.color))) }
+    }
+
+    /** Time dial on the base: [root] stays still and carries one tick per moment; [knob] turns. */
+    class Dial(val root: Entity, val knob: Entity)
+
+    /**
+     * Builds the time dial at the front-right corner of the base, with one tick per moment over
+     * [TimeDial.SWEEP_DEGREES]. Only the knob is interactable.
+     */
+    fun buildDial(momentCount: Int): Dial {
+        val root = Entity()
+        root.transform().position = Vector3(DIAL_X, BASE_TOP, DIAL_Z)
+
+        val knobMesh = meshes.getOrPut("dial") { MeshResource.createCylinder(DIAL_HEIGHT, DIAL_RADIUS) }
+        val knob = Entity().apply {
+            components.set(ModelComponent(knobMesh, material(DIAL_COLOR)))
+            components.set(InteractableComponent())
+            components.set(
+                CollisionComponent(
+                    collisionShape = listOf(ShapeResource.createBox(Vector3(2 * DIAL_RADIUS, DIAL_HEIGHT, 2 * DIAL_RADIUS))),
+                    physicsMaterial = physicsMaterial,
+                )
+            )
+        }
+        knob.transform().position = Vector3(0f, DIAL_HEIGHT / 2f, 0f)
+        root.addChild(knob)
+
+        // Pointer line on top of the knob, from the center toward the rim (rotates with the knob).
+        val pointerMesh = meshes.getOrPut("dial-pointer") {
+            MeshResource.createBox(Vector3(0.003f, 0.002f, DIAL_RADIUS * 0.8f), 0.0005f)
+        }
+        val pointer = Entity().apply { components.set(ModelComponent(pointerMesh, material(DIAL_POINTER_COLOR))) }
+        pointer.transform().position = Vector3(0f, DIAL_HEIGHT / 2f + 0.001f, DIAL_RADIUS * 0.4f)
+        knob.addChild(pointer)
+
+        // Ticks around the knob, one per moment. Angle 0 points toward the viewer (+Z).
+        val tickMesh = meshes.getOrPut("dial-tick") { MeshResource.createBox(Vector3(0.002f, 0.002f, 0.006f), 0.0005f) }
+        repeat(momentCount) { i ->
+            val angle = TimeDial.angleFor(i.toFloat(), momentCount)
+            val rad = Math.toRadians(angle.toDouble())
+            val r = DIAL_RADIUS + 0.007f
+            val tick = Entity().apply { components.set(ModelComponent(tickMesh, material(DIAL_POINTER_COLOR))) }
+            tick.transform().apply {
+                // Clockwise seen from above = negative rotation around +Y.
+                position = Vector3((-sin(rad) * r).toFloat(), 0.001f, (cos(rad) * r).toFloat())
+                eulerAngles = EulerAngles(0f, -angle, 0f)
+            }
+            root.addChild(tick)
+        }
+        return Dial(root, knob)
+    }
+
+    /** Turns the knob to timeline position [t]. */
+    fun applyDial(dial: Dial, t: Float, momentCount: Int) {
+        dial.knob.transform().eulerAngles = EulerAngles(0f, -TimeDial.angleFor(t, momentCount), 0f)
     }
 
     /** Box or sphere, fully placed. Returns null for `model`, which is loaded with [loadModel]. */

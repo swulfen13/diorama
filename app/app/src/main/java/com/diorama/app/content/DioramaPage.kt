@@ -26,6 +26,7 @@ import com.diorama.app.scene.SceneBuilder
 import com.diorama.app.scene.ScenePlan
 import com.diorama.app.scene.ScenePlanResult
 import com.diorama.app.scene.Shape
+import com.diorama.app.scene.TimeDial
 import com.diorama.app.scene.Timeline
 import com.pico.spatial.core.container.SpatialViewContent
 import com.pico.spatial.core.ecs.Entity
@@ -36,6 +37,7 @@ import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
+import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import kotlin.math.abs
 import kotlin.math.min
@@ -56,6 +58,20 @@ private class DioramaSceneState {
     var pendingModels: List<SceneBuilder.PendingModel> = emptyList()
     var primitives: Map<String, Entity> = emptyMap()
     var fittedForSize: IntSize? = null
+    var dial: SceneBuilder.Dial? = null
+
+    /** Hand/controller roll at the previous drag event, for turning the dial by twisting the wrist. */
+    var lastRoll: Float? = null
+
+    fun isDial(entity: Entity): Boolean {
+        val dial = dial ?: return false
+        var e: Entity? = entity
+        while (e != null) {
+            if (e == dial.root) return true
+            e = e.getParent()
+        }
+        return false
+    }
 
     /** Plan object id of a tapped entity, or null if it is not a plan object (e.g. the base). */
     fun idOf(entity: Entity?): String? =
@@ -72,6 +88,7 @@ private class DioramaSceneState {
     /** Moves every object to the timeline position [t]. Models only after they are placed. */
     fun applyTimeline(resolved: List<Map<String, ObjectState>>, t: Float) {
         val builder = builder ?: return
+        dial?.let { builder.applyDial(it, t, resolved.size) }
         val states = Timeline.stateAt(resolved, t)
         primitives.forEach { (id, entity) -> builder.applyState(entity, states.getValue(id)) }
         if (fittedForSize != null) {
@@ -104,8 +121,30 @@ private fun DioramaScene(plan: ScenePlan) {
             .onSizeChanged { viewSizePx = it }
             .pointerInput(Unit) {
                 // Tap a ship part to see its info in the main window; tap it again to close.
-                detectSpatialTapGesture(context, TargetEntity.any()) { tap ->
+                detectSpatialTapGesture(context, TargetEntity.any { !scene.isDial(it) }) { tap ->
                     scene.idOf(tap.targetEntity)?.let { SelectionState.toggle(it) }
+                }
+            }
+            .pointerInput(Unit) {
+                // Time dial: pinch the knob, then twist the wrist like a volume knob (or drag sideways).
+                val count = plan.moments.size
+                detectSpatialDragGesture(
+                    context,
+                    targetedToEntity = TargetEntity.any { scene.isDial(it) },
+                    onDragStart = { _, _ -> scene.lastRoll = null },
+                    onDragEnd = { _ ->
+                        scene.lastRoll = null
+                        TimelineState.position.value =
+                            Timeline.nearestMoment(count, TimelineState.position.value).toFloat()
+                    },
+                    onDragCancel = { _ -> scene.lastRoll = null },
+                ) { drag ->
+                    val roll = drag.inputDevicePose.rawRotation.toQuaternion().toEulerAngles().roll
+                    // Clockwise twist (seen by the user) has negative roll and moves time forward.
+                    val twist = scene.lastRoll?.let { -TimeDial.angleDelta(it, roll) } ?: 0f
+                    scene.lastRoll = roll
+                    val delta = twist + drag.dragAmount.x * TimeDial.DEGREES_PER_PIXEL
+                    TimelineState.position.value = TimeDial.turn(TimelineState.position.value, count, delta)
                 }
             },
         initial = { content, _ ->
@@ -121,6 +160,9 @@ private fun DioramaScene(plan: ScenePlan) {
                     obj.id to entity
                 }
             }.toMap()
+            if (plan.moments.size >= 2) {
+                scene.dial = builder.buildDial(plan.moments.size).also { fittedRoot.addChild(it.root) }
+            }
             scene.owner = owner
             scene.fittedRoot = fittedRoot
             scene.builder = builder
@@ -164,6 +206,7 @@ private fun DioramaScene(plan: ScenePlan) {
             scene.pendingModels = emptyList()
             scene.primitives = emptyMap()
             scene.fittedForSize = null
+            scene.dial = null
         }
     }
 }
