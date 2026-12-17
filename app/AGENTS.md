@@ -3,15 +3,20 @@
 ## What it does now
 Scene plan -> three windows:
 - **Scene plan** (`scene/ScenePlan.kt`): JSON format v1, kotlinx.serialization, `ScenePlanParser.parse` never throws and
-  validates (version, shapes box/sphere/model, positive sizes, position within ±0.15 m base, colors, model asset).
+  validates (version, shapes box/sphere/model, built-in `model` kinds, positive sizes, position within ±0.15 m base, colors, model asset).
   Examples: `assets/scenes/mary_celeste.json` (default) and `assets/scenes/pompeii.json`. The current plan is the `PlanStore.plan`
   StateFlow (`content/SceneContent.kt`); `PlanStore.ask` answers a question in the background and switches every window
   to the new plan (timeline reset to 0, selection cleared; the Diorama window gets a fresh `SpatialView` via `key(plan)`).
 - **Diorama** (`WindowContainer(id = "Diorama", form = Form.Volumetric)`, left of Main): `SpatialView` + ECS.
   `placementOwner (identity) -> fittedRoot (one uniform fit) -> base + objects`, built by `scene/SceneBuilder.kt`
-  (meshes reused per shape+size, materials per color). Boxes/spheres are placed directly; `model` objects are loaded
-  with `Entity.loadSuspend`, scaled to their planned footprint and stood on the base via visual bounds (code path not yet
-  exercised by the example plan). `fitIntoView` scales the whole scene to 85 % of the SpatialView. Log tag `DioramaScene`.
+  (meshes reused per shape+size, lit PBR materials per color with a little emissive). Built-in models (`"model": "<kind>"`,
+  `scene/ModelLibrary.kt`: brigantine, rowboat, house, temple, volcano, person, cart, tree) are one root Entity at the
+  object's center with an Interactable + collision box over the whole `size`, and one child Entity per part (unit
+  box/sphere/cylinder scaled, rods rotated with a quaternion, custom meshes via `MeshModel` with normals/tangents/UVs/colors –
+  `RawMesh` without them rendered garbage colors). Part colors: MAIN = plan color, DARK/LIGHT shades, fixed sail/wood/roof….
+  Selection tints all parts toward gold. Boxes/spheres are placed directly; `shape: model` objects are loaded with
+  `Entity.loadSuspend`, scaled to their planned footprint, stood on the base via visual bounds and given a collision box
+  (code path still not exercised by an example plan). `fitIntoView` scales the whole scene to 85 % of the SpatialView. Log tag `DioramaScene`.
 - **Main** (`DefaultWindowContainer`): title, tagline, *Show diorama* / *Show sources*, question box (`QuestionPanel`:
   SpatialUI `TextField`, *Build diorama*, suggestion `ButtonChip`s, loading/offline note), timeline, info card.
 - **Questions → plans** (`plan/`): `PlanRepository.answer` POSTs `{"question"}` to the proxy (`BuildConfig.PROXY_URL`) and
@@ -33,6 +38,7 @@ and timeline need per-entity placement and animation. A volumetric window gives 
 - `app/src/main/java/com/diorama/app/plan/` – `PlanCatalog.kt` (bundled plans + keyword matcher), `PlanRepository.kt`
   (proxy client with offline fallback; testable with injected fetch/asset readers).
 - `app/src/main/java/com/diorama/app/content/InfoCard.kt` – explains the object tapped in the Diorama window (`SelectionState`).
+- `app/src/main/java/com/diorama/app/scene/ModelLibrary.kt` – built-in model kinds (pure Kotlin recipes, natural sizes, part list per kind; unit-tested bounds). Keep the kind list in sync with `../proxy/src/prompt.ts`.
 - `app/src/main/java/com/diorama/app/scene/TimeDial.kt` – time dial math (angle per timeline position, twist/drag → time); the dial Entity is built in `SceneBuilder.buildDial`, its drag gesture lives in `DioramaPage`.
 - `app/src/main/java/com/diorama/app/content/TimelinePanel.kt` – timeline slider; writes `TimelineState.position` (0..moments-1), snaps on release.
 - `app/src/main/java/com/diorama/app/content/DioramaPage.kt` – Diorama window: build from plan, place models, fit, dispose.
@@ -75,5 +81,5 @@ restart the app once: `pico-cli shell "am force-stop com.diorama.app" && pico-cl
 
 ## Next steps
 1. Deploy the proxy with a real key and try live plans (code done).
-2. Model library so plans can use real models instead of boxes.
+2. More model kinds / generated models (Tripo) for things the built-in library does not cover.
 3. Narration of the current moment.
