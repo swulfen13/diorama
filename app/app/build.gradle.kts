@@ -1,8 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.serialization)
+}
+
+// Optional proxy for live Claude scene plans: `diorama.proxyUrl=https://...` in local.properties (untracked).
+// Empty = offline mode with the bundled example plans. Never put an API key here - the key lives in the proxy.
+val proxyUrl: String = Properties().run {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+    getProperty("diorama.proxyUrl", "").trim()
 }
 
 android {
@@ -18,6 +28,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters.add("arm64-v8a") }
+        buildConfigField("String", "PROXY_URL", "\"${proxyUrl.replace("\"", "")}\"")
     }
 
     buildTypes {
@@ -38,6 +49,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     // 3D assets must stay uncompressed in the APK so the runtime can load them directly.
     androidResources {

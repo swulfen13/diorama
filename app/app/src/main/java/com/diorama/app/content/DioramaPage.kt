@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -101,7 +102,8 @@ private class DioramaSceneState {
 @Composable
 fun DioramaPage() {
     when (val result = rememberScenePlan()) {
-        is ScenePlanResult.Valid -> DioramaScene(result.plan)
+        // A new plan gets a fresh SpatialView and scene; the old one is destroyed in onDispose.
+        is ScenePlanResult.Valid -> key(result.plan) { DioramaScene(result.plan) }
         is ScenePlanResult.Invalid -> PlanErrors(result.errors)
     }
 }

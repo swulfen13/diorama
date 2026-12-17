@@ -1,0 +1,61 @@
+package com.diorama.app.plan
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class PlanMatcherTest {
+
+    @Test
+    fun pompeiiQuestionsPickPompeii() {
+        listOf(
+            "pompeii",
+            "Pompeii, the day of the eruption",
+            "What happened when Vesuvius erupted?",
+            "Show me the Roman town buried by volcanic ash",
+        ).forEach { assertEquals(it, BundledPlans.POMPEII, PlanMatcher.bestMatch(it)) }
+    }
+
+    @Test
+    fun maryCelesteQuestionsPickMaryCeleste() {
+        listOf(
+            "mary celeste",
+            "The last voyage of the Mary Celeste",
+            "Why was the ghost ship abandoned in 1872?",
+        ).forEach { assertEquals(it, BundledPlans.MARY_CELESTE, PlanMatcher.bestMatch(it)) }
+    }
+
+    @Test
+    fun unknownOrEmptyQuestionFallsBackToDefault() {
+        assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("The moon landing in 1969"))
+        assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch(""))
+        assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("   ?!  "))
+    }
+
+    @Test
+    fun matchingIsCaseAndPunctuationInsensitive() {
+        assertEquals(BundledPlans.POMPEII, PlanMatcher.bestMatch("VESUVIUS!!!"))
+        assertEquals(BundledPlans.MARY_CELESTE, PlanMatcher.bestMatch("mary-celeste?"))
+    }
+
+    @Test
+    fun keywordsMatchWholeWordsOnly() {
+        // "ash" must not match inside "washington".
+        assertEquals(0, PlanMatcher.score("Washington crossing", BundledPlans.POMPEII))
+    }
+
+    @Test
+    fun multiWordKeywordsScoreHigher() {
+        assertTrue(
+            PlanMatcher.score("dei gratia", BundledPlans.MARY_CELESTE) >
+                PlanMatcher.score("gratia", BundledPlans.MARY_CELESTE),
+        )
+    }
+
+    @Test
+    fun bundledAssetsExist() {
+        BundledPlans.ALL.forEach {
+            assertTrue(it.asset, java.io.File("src/main/assets/${it.asset}").exists())
+        }
+    }
+}

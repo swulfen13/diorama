@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -19,7 +21,7 @@ import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
-/** Main window content: title, tagline, buttons for the other windows and the timeline. */
+/** Main window content: title, buttons for the other windows, the question box, the timeline and the info card. */
 @Composable
 fun HomePage() {
     val navigator = LocalSpatialNavigator.current
@@ -33,9 +35,9 @@ fun HomePage() {
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(32.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp, vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
             text = stringResource(R.string.app_name),
@@ -55,8 +57,9 @@ fun HomePage() {
                 Text(text = stringResource(R.string.show_sources))
             }
         }
+        QuestionPanel(Modifier.fillMaxWidth())
         (rememberScenePlan() as? ScenePlanResult.Valid)?.let { valid ->
-            TimelinePanel(valid.plan.moments, Modifier.fillMaxWidth().padding(top = 16.dp))
+            TimelinePanel(valid.plan.moments, Modifier.fillMaxWidth().padding(top = 8.dp))
             InfoCard(valid.plan, Modifier.fillMaxWidth())
         }
     }

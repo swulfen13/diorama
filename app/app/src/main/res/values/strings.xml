@@ -6,7 +6,16 @@
     <string name="show_diorama">Show diorama</string>
     <string name="plan_invalid">This scene plan could not be used.</string>
     <string name="moment_counter">%1$d / %2$d</string>
-    <string name="tap_hint">Tap a part of a ship in the diorama to learn more about it.</string>
+    <string name="tap_hint">Tap an object in the diorama to learn more about it.</string>
     <string name="no_info">No details for this object yet.</string>
     <string name="close">Close</string>
+    <string name="question_placeholder">Ask about a moment in history…</string>
+    <string name="build_diorama">Build diorama</string>
+    <string name="try_label">Try:</string>
+    <string name="suggestion_mary_celeste">The last voyage of the Mary Celeste</string>
+    <string name="suggestion_pompeii">Pompeii, the day of the eruption</string>
+    <string name="building_scene">Building your diorama…</string>
+    <string name="live_scene">Scene written live by Claude. Check the sources.</string>
+    <string name="offline_no_proxy">Offline example – connect a proxy for live scenes.</string>
+    <string name="offline_proxy_failed">Live scene failed – showing an offline example instead.</string>
 </resources>
