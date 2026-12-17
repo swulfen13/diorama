@@ -1,11 +1,12 @@
 package com.diorama.app.content
 
-/** One object shown in the scene, together with where it comes from. */
-data class SceneSource(
-    val title: String,
-    val origin: String,
-    val assetPath: String,
-)
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.diorama.app.scene.ScenePlanParser
+import com.diorama.app.scene.ScenePlanResult
+import java.io.IOException
 
 /** Window container IDs. "Main" must match pico.spatial.windowcontainer.id in the manifest. */
 object WindowIds {
@@ -14,19 +15,26 @@ object WindowIds {
     const val DIORAMA = "Diorama"
 }
 
-/** What the current scene contains: a base plate generated in code and the template model. */
-object SceneContent {
-    val model = SceneSource(
-        title = "Sample model",
-        origin = "PICO Spatial SDK planar template asset",
-        assetPath = "box.usdz",
-    )
+/** Provides the current scene plan. For now: the bundled example plan. */
+object ScenePlans {
+    const val CURRENT_ASSET = "scenes/mary_celeste.json"
 
-    val base = SceneSource(
-        title = "Diorama base",
-        origin = "Generated in code (box mesh, 30 x 30 cm before fitting)",
-        assetPath = "procedural",
-    )
+    @Volatile private var cached: ScenePlanResult? = null
 
-    val sources: List<SceneSource> = listOf(base, model)
+    fun current(context: Context): ScenePlanResult =
+        cached ?: load(context, CURRENT_ASSET).also { cached = it }
+
+    private fun load(context: Context, assetPath: String): ScenePlanResult = try {
+        val text = context.assets.open(assetPath).bufferedReader().use { it.readText() }
+        ScenePlanParser.parse(text)
+    } catch (e: IOException) {
+        ScenePlanResult.Invalid(listOf("Could not read $assetPath: ${e.message}"))
+    }
+}
+
+/** The current plan, shared by all windows of the app process. */
+@Composable
+fun rememberScenePlan(): ScenePlanResult {
+    val context = LocalContext.current.applicationContext
+    return remember(context) { ScenePlans.current(context) }
 }

@@ -5,14 +5,15 @@ A PICO Spatial SDK app (Android/Kotlin) for the PICO Emulator. Built for the **P
 > 🚧 Early work in progress. This README lists only what the app does today; everything else is under *Planned*.
 
 ## What it does now
-- Opens a main window built with SpatialUI (`PicoTheme`) with the app title, a tagline and buttons to open the other windows.
-- Opens a volumetric **Diorama** window to the left of the main window. It is a 3D scene built with `SpatialView` + ECS: a base plate generated in code, with one 3D model (`box.usdz`) standing on it. The whole scene is scaled once to fit the window.
-- Opens a second window, **Sources**, to the right of the main window. It lists every object in the scene and where it comes from (currently the base plate and the sample model). *Show diorama* and *Show sources* reopen the windows after they were closed.
+- **Scene plan:** a scene is described as JSON (format v1: title, ground color, objects with shape/size/position/rotation/color, and cited sources). The app ships one hand-written example plan, *The Mary Celeste, December 1872* ([`mary_celeste.json`](app/app/src/main/assets/scenes/mary_celeste.json)). Plans are validated before use; a unit-tested parser rejects bad shapes, sizes, positions off the base and invalid colors.
+- **Diorama window** (volumetric, left): builds the plan as a 3D scene with `SpatialView` + ECS – a base plate in the ground color and every object standing on it. Ships are simplified to boxes for now. The whole scene is scaled once to fit the window.
+- **Main window** (middle): title, tagline and *Show diorama* / *Show sources* buttons to reopen the other windows.
+- **Sources window** (right): the plan's title, who wrote it, and its sources with links.
 
-![Diorama window, main window and Sources window in the PICO Emulator](demo/screenshots/three-windows.png)
+![Mary Celeste scene plan: Diorama window, main window and Sources window in the PICO Emulator](demo/screenshots/scene-plan.png)
 
 ## Planned (not built yet)
-Ask a question about history and get a small interactive 3D miniature scene, with a timeline, a sources panel and narration.
+Ask a question about history and Claude writes the scene plan (instead of the hand-written example). Real 3D models instead of boxes, a timeline you scrub by hand, and narration.
 
 ## Build & run
 Requirements: Android SDK 35, JDK 17–21, [PICO CLI](https://developer.picoxr.com/document/pico-cli/quickstart-common/).
