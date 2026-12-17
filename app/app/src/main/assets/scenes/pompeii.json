@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Pompeii, AD 79",
   "summary": "A Roman town at the foot of Vesuvius on the day of the eruption, and its rediscovery in 1748.",
-  "origin": "Hand-written example plan (buildings simplified to boxes, distances not to scale). Tap an object to learn more.",
+  "origin": "Hand-written example plan (miniature models, distances not to scale). Tap an object to learn more.",
   "ground": {
     "color": "#8A7A5C"
   },
@@ -10,42 +10,34 @@
     {
       "id": "vesuvius_base",
       "label": "Mount Vesuvius",
-      "shape": "box",
-      "size": [0.13, 0.04, 0.08],
-      "position": [0.06, -0.10],
-      "color": "#5B5246",
-      "group": "vesuvius",
-      "info": "Vesuvius lies about 10 km northwest of Pompeii (much closer here). Before AD 79 its slopes were covered with vineyards and farms, and few people saw it as a dangerous volcano."
-    },
-    {
-      "id": "vesuvius_middle",
-      "label": "Mount Vesuvius – slopes",
-      "shape": "box",
-      "size": [0.085, 0.035, 0.055],
-      "position": [0.06, -0.10],
-      "elevation": 0.04,
+      "model": "volcano",
+      "size": [
+        0.13,
+        0.09,
+        0.1
+      ],
+      "position": [
+        0.06,
+        -0.1
+      ],
       "color": "#5E6B3F",
       "group": "vesuvius",
-      "info": "Roman writers knew the slopes for their wine. The mountain had been quiet for centuries, although tremors were common in the region."
-    },
-    {
-      "id": "vesuvius_top",
-      "label": "Mount Vesuvius – summit",
-      "shape": "box",
-      "size": [0.045, 0.03, 0.035],
-      "position": [0.06, -0.10],
-      "elevation": 0.075,
-      "color": "#4A423A",
-      "group": "vesuvius",
-      "info": "The eruption of AD 79 changed the shape of the mountain. Today's cone, Vesuvius proper, grew later inside the remains of an older, larger volcano (Monte Somma)."
+      "info": "Vesuvius lies about 10 km northwest of Pompeii (much closer here). Its slopes were covered with vineyards, and after centuries of quiet few people saw it as a dangerous volcano. Today's cone grew later inside the remains of an older, larger volcano (Monte Somma)."
     },
     {
       "id": "eruption_column",
       "label": "Eruption column",
       "shape": "box",
-      "size": [0.014, 0.07, 0.014],
-      "position": [0.06, -0.10],
-      "elevation": 0.105,
+      "size": [
+        0.014,
+        0.07,
+        0.014
+      ],
+      "position": [
+        0.06,
+        -0.1
+      ],
+      "elevation": 0.085,
       "color": "#8C8580",
       "group": "eruption",
       "info": "Pliny the Younger watched from Misenum, across the bay. He compared the cloud to an umbrella pine: a tall trunk that spread out into branches at the top."
@@ -54,9 +46,16 @@
       "id": "eruption_cloud",
       "label": "Ash cloud",
       "shape": "sphere",
-      "size": [0.07, 0.07, 0.07],
-      "position": [0.06, -0.10],
-      "elevation": 0.16,
+      "size": [
+        0.07,
+        0.07,
+        0.07
+      ],
+      "position": [
+        0.06,
+        -0.1
+      ],
+      "elevation": 0.145,
       "color": "#6F6A66",
       "group": "eruption",
       "info": "Wind carried the cloud to the southeast, straight over Pompeii. Pumice and ash rained down on the town for many hours."
@@ -65,107 +64,166 @@
       "id": "forum",
       "label": "Forum",
       "shape": "box",
-      "size": [0.05, 0.004, 0.09],
-      "position": [-0.05, 0.05],
+      "size": [
+        0.05,
+        0.004,
+        0.09
+      ],
+      "position": [
+        -0.05,
+        0.05
+      ],
       "color": "#D8CFBF",
       "info": "The forum was the town's main square, closed to carts. Around it stood temples, the basilica (used for law courts and business) and market buildings."
     },
     {
-      "id": "temple_podium",
-      "label": "Temple of Jupiter – podium",
-      "shape": "box",
-      "size": [0.03, 0.012, 0.035],
-      "position": [-0.05, -0.02],
-      "color": "#C9BBA3",
-      "group": "temple",
-      "info": "The Temple of Jupiter stood on a high podium at the north end of the forum, with Vesuvius rising behind it."
-    },
-    {
       "id": "temple_cella",
       "label": "Temple of Jupiter",
-      "shape": "box",
-      "size": [0.022, 0.022, 0.026],
-      "position": [-0.05, -0.022],
-      "elevation": 0.012,
+      "model": "temple",
+      "size": [
+        0.03,
+        0.036,
+        0.043
+      ],
+      "position": [
+        -0.05,
+        -0.02
+      ],
       "color": "#E8E0D0",
       "group": "temple",
-      "info": "The temple was badly damaged by the earthquake of AD 62 and was apparently still not fully repaired when Vesuvius erupted 17 years later."
+      "info": "The Temple of Jupiter stood on a high podium at the north end of the forum, with Vesuvius behind it. It was badly damaged by the earthquake of AD 62 and apparently still not fully repaired when Vesuvius erupted 17 years later."
     },
     {
       "id": "house_1",
       "label": "Town house (domus)",
-      "shape": "box",
-      "size": [0.04, 0.025, 0.035],
-      "position": [0.03, 0.03],
-      "color": "#B5533C",
+      "model": "house",
+      "size": [
+        0.04,
+        0.03,
+        0.035
+      ],
+      "position": [
+        0.03,
+        0.03
+      ],
+      "color": "#D9C7A7",
       "group": "houses",
       "info": "Wealthier families lived in a domus built around an atrium, an open hall with a pool that collected rainwater. Many had painted walls and mosaic floors."
     },
     {
       "id": "house_2",
       "label": "House with shops",
-      "shape": "box",
-      "size": [0.035, 0.02, 0.03],
-      "position": [0.09, 0.05],
-      "color": "#C2703D",
+      "model": "house",
+      "size": [
+        0.035,
+        0.026,
+        0.03
+      ],
+      "position": [
+        0.09,
+        0.05
+      ],
+      "color": "#E0B98A",
       "group": "houses",
       "info": "Many houses had small shops (tabernae) facing the street, rented out or run by the household."
     },
     {
       "id": "house_3",
       "label": "Bakery",
-      "shape": "box",
-      "size": [0.03, 0.022, 0.03],
-      "position": [0.04, 0.10],
-      "color": "#A84B33",
+      "model": "house",
+      "size": [
+        0.03,
+        0.026,
+        0.03
+      ],
+      "position": [
+        0.04,
+        0.1
+      ],
+      "color": "#C9A27A",
       "group": "houses",
       "info": "Bakeries had stone mills turned by donkeys and big brick ovens. Carbonised loaves of bread have been found in Pompeii."
     },
     {
       "id": "house_4",
       "label": "Town house",
-      "shape": "box",
-      "size": [0.035, 0.024, 0.04],
-      "position": [-0.11, 0.0],
-      "color": "#B8603F",
+      "model": "house",
+      "size": [
+        0.035,
+        0.028,
+        0.04
+      ],
+      "position": [
+        -0.11,
+        0.0
+      ],
+      "color": "#D8B48F",
       "group": "houses",
       "info": "Roofs were covered with clay tiles. During the eruption many roofs collapsed under the weight of the falling pumice."
     },
     {
       "id": "house_5",
       "label": "Inn (caupona)",
-      "shape": "box",
-      "size": [0.03, 0.02, 0.035],
-      "position": [-0.11, 0.09],
-      "color": "#C27A4A",
+      "model": "house",
+      "size": [
+        0.03,
+        0.024,
+        0.035
+      ],
+      "position": [
+        -0.11,
+        0.09
+      ],
+      "color": "#E3CFAE",
       "group": "houses",
       "info": "Food and drink were sold over masonry counters with jars set into them. Many such counters have been excavated."
     },
     {
       "id": "house_6",
       "label": "Workshop",
-      "shape": "box",
-      "size": [0.03, 0.018, 0.03],
-      "position": [0.11, 0.0],
-      "color": "#9E5A3A",
+      "model": "house",
+      "size": [
+        0.03,
+        0.022,
+        0.03
+      ],
+      "position": [
+        0.11,
+        0.0
+      ],
+      "color": "#C4956A",
       "group": "houses",
       "info": "Pompeii had workshops for cloth (fulleries), pottery and fish sauce (garum), sold across the region."
     },
     {
       "id": "cart",
       "label": "Cart",
-      "shape": "box",
-      "size": [0.016, 0.01, 0.009],
-      "position": [0.0, 0.07],
+      "model": "cart",
+      "size": [
+        0.02,
+        0.0095,
+        0.011
+      ],
+      "position": [
+        0.0,
+        0.075
+      ],
       "color": "#6B4F35",
       "info": "Cart wheels wore deep ruts into the stone streets. Raised stepping stones let people cross without stepping into the mud and waste."
     },
     {
       "id": "person_1",
       "label": "Townspeople",
-      "shape": "sphere",
-      "size": [0.008, 0.008, 0.008],
-      "position": [-0.055, 0.04],
+      "model": "person",
+      "size": [
+        0.006,
+        0.013,
+        0.0032
+      ],
+      "position": [
+        -0.055,
+        0.04
+      ],
       "elevation": 0.004,
       "color": "#E0C9A6",
       "group": "people",
@@ -174,20 +232,85 @@
     {
       "id": "person_2",
       "label": "Townspeople",
-      "shape": "sphere",
-      "size": [0.008, 0.008, 0.008],
-      "position": [-0.04, 0.07],
+      "model": "person",
+      "size": [
+        0.006,
+        0.013,
+        0.0032
+      ],
+      "position": [
+        -0.04,
+        0.07
+      ],
       "elevation": 0.004,
       "color": "#7A4E3A",
       "group": "people",
       "info": "Graffiti on the walls of Pompeii preserve election slogans, advertisements, jokes and greetings written by ordinary people."
     },
     {
+      "id": "person_3",
+      "label": "Townspeople",
+      "model": "person",
+      "size": [
+        0.006,
+        0.013,
+        0.0032
+      ],
+      "position": [
+        0.06,
+        0.075
+      ],
+      "color": "#4F6D8C",
+      "group": "people",
+      "info": "Many people tried to escape towards the coast. At nearby Herculaneum, hundreds of skeletons were found in boat sheds on the ancient shore."
+    },
+    {
+      "id": "tree_1",
+      "label": "Garden tree",
+      "model": "tree",
+      "size": [
+        0.018,
+        0.032,
+        0.018
+      ],
+      "position": [
+        -0.12,
+        -0.06
+      ],
+      "color": "#4F7A3A",
+      "group": "plants",
+      "info": "Gardens and vineyards grew inside and around the town. Archaeologists found root cavities in the ash and have replanted vines where they once grew."
+    },
+    {
+      "id": "tree_2",
+      "label": "Garden tree",
+      "model": "tree",
+      "size": [
+        0.018,
+        0.032,
+        0.018
+      ],
+      "position": [
+        0.0,
+        -0.03
+      ],
+      "color": "#4F7A3A",
+      "group": "plants",
+      "info": "Root cavities and pollen in the ash show which trees and plants grew in Pompeii's gardens in AD 79."
+    },
+    {
       "id": "sea",
       "label": "Bay of Naples",
       "shape": "box",
-      "size": [0.30, 0.003, 0.025],
-      "position": [0.0, 0.135],
+      "size": [
+        0.3,
+        0.003,
+        0.025
+      ],
+      "position": [
+        0.0,
+        0.135
+      ],
       "color": "#3D6E8C",
       "info": "In AD 79 the coast was much closer to Pompeii than today, near the mouth of the river Sarno, and the town served as a port. The eruption pushed the shoreline out."
     },
@@ -195,8 +318,15 @@
       "id": "ash_layer",
       "label": "Pumice and ash",
       "shape": "box",
-      "size": [0.28, 0.018, 0.17],
-      "position": [0.0, 0.04],
+      "size": [
+        0.28,
+        0.018,
+        0.17
+      ],
+      "position": [
+        0.0,
+        0.04
+      ],
       "color": "#9C968E",
       "group": "ash",
       "info": "Pompeii was buried under about 4 to 6 metres of pumice and ash. The deposits preserved the town, and even the shapes of its victims, for nearly 1,700 years."
@@ -204,9 +334,16 @@
     {
       "id": "excavators",
       "label": "Excavators, 1748",
-      "shape": "box",
-      "size": [0.006, 0.016, 0.006],
-      "position": [-0.05, 0.05],
+      "model": "person",
+      "size": [
+        0.006,
+        0.013,
+        0.0032
+      ],
+      "position": [
+        -0.05,
+        0.05
+      ],
       "elevation": 0.018,
       "color": "#2E3A59",
       "group": "excavation",
@@ -246,9 +383,15 @@
       "title": "An ordinary morning",
       "text": "Shops open, carts roll through the streets. Small tremors had been felt for days, but earthquakes were common in Campania and nobody was alarmed.",
       "changes": {
-        "eruption": { "visible": false },
-        "ash": { "visible": false },
-        "excavation": { "visible": false }
+        "eruption": {
+          "visible": false
+        },
+        "ash": {
+          "visible": false
+        },
+        "excavation": {
+          "visible": false
+        }
       }
     },
     {
@@ -256,8 +399,15 @@
       "title": "The eruption column",
       "text": "Vesuvius erupts. A huge column of gas, ash and pumice rises high above the mountain, shaped like an umbrella pine.",
       "changes": {
-        "eruption": { "visible": true },
-        "cart": { "offset": [0.03, 0.0] }
+        "eruption": {
+          "visible": true
+        },
+        "cart": {
+          "offset": [
+            0.03,
+            0.0
+          ]
+        }
       }
     },
     {
@@ -265,8 +415,18 @@
       "title": "Pumice falls on Pompeii",
       "text": "The wind carries the cloud over the town. Pumice falls for hours, roofs collapse, and many people flee along the roads and to the coast.",
       "changes": {
-        "people": { "offset": [0.05, 0.05] },
-        "cart": { "offset": [0.08, 0.0] }
+        "people": {
+          "offset": [
+            0.05,
+            0.05
+          ]
+        },
+        "cart": {
+          "offset": [
+            0.08,
+            0.0
+          ]
+        }
       }
     },
     {
@@ -274,10 +434,21 @@
       "title": "Buried",
       "text": "Pyroclastic surges, fast clouds of hot gas and ash, sweep into the town and kill those who stayed. Pompeii disappears under metres of ash and pumice.",
       "changes": {
-        "eruption": { "visible": false },
-        "ash": { "visible": true },
-        "people": { "visible": false },
-        "cart": { "visible": false }
+        "eruption": {
+          "visible": false
+        },
+        "ash": {
+          "visible": true
+        },
+        "people": {
+          "visible": false
+        },
+        "cart": {
+          "visible": false
+        },
+        "plants": {
+          "visible": false
+        }
       }
     },
     {
@@ -285,7 +456,9 @@
       "title": "Rediscovery",
       "text": "After almost 1,700 years, excavations begin. The ash had preserved streets, houses, paintings and the last moments of the town.",
       "changes": {
-        "excavation": { "visible": true }
+        "excavation": {
+          "visible": true
+        }
       }
     }
   ]

@@ -23,7 +23,8 @@ class ScenePlanParserTest {
         val result = ScenePlanParser.parse(file.readText())
         assertTrue("Expected valid plan, got $result", result is ScenePlanResult.Valid)
         val plan = (result as ScenePlanResult.Valid).plan
-        assertEquals(8, plan.objects.size)
+        assertEquals(6, plan.objects.size)
+        assertTrue("Ships are brigantine models", plan.objects.count { it.modelKind == ModelKind.BRIGANTINE } == 2)
         assertEquals(4, plan.sources.size)
         assertEquals(5, plan.moments.size)
         assertTrue("Every example object explains itself", plan.objects.all { !it.info.isNullOrBlank() })
