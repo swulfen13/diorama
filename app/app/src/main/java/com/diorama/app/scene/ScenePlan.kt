@@ -1,0 +1,134 @@
+package com.diorama.app.scene
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+import kotlin.math.abs
+
+/**
+ * Scene plan, format version 1. Describes a miniature scene on a square base plate.
+ *
+ * Units are meters on a [BASE_SIZE] x [BASE_SIZE] base before the scene is fitted into the window.
+ * Axes follow PICO: +X right, +Y up, +Z toward the viewer. `position` is [x, z] relative to the base
+ * center; every object stands on the base top, raised by `elevation`.
+ */
+@Serializable
+data class ScenePlan(
+    val version: Int,
+    val title: String,
+    val summary: String = "",
+    /** Who wrote the plan, e.g. "Hand-written example plan". Shown in the Sources window. */
+    val origin: String = "",
+    val ground: Ground = Ground(),
+    val objects: List<SceneObject>,
+    val sources: List<PlanSource> = emptyList(),
+) {
+    companion object {
+        const val FORMAT_VERSION = 1
+        const val BASE_SIZE = 0.30f
+        const val BASE_HALF = BASE_SIZE / 2f
+    }
+}
+
+@Serializable
+data class Ground(val color: String = "#5C4533")
+
+@Serializable
+data class SceneObject(
+    val id: String,
+    val label: String,
+    val shape: Shape,
+    /** [x, y, z] extent in meters. For `sphere` the diameter is size[0]. For `model` the largest of x/z is the footprint. */
+    val size: List<Float>,
+    /** [x, z] in meters relative to the base center. */
+    val position: List<Float> = listOf(0f, 0f),
+    /** Meters between the base top and the object's bottom. */
+    val elevation: Float = 0f,
+    /** Rotation around the vertical axis, degrees. */
+    val rotationY: Float = 0f,
+    val color: String = "#FFFFFF",
+    /** Asset path under src/main/assets, required for `model`. */
+    val asset: String? = null,
+)
+
+@Serializable
+enum class Shape {
+    @SerialName("box") BOX,
+    @SerialName("sphere") SPHERE,
+    @SerialName("model") MODEL,
+}
+
+@Serializable
+data class PlanSource(
+    val title: String,
+    val detail: String = "",
+    val url: String = "",
+)
+
+/** RGBA color in 0..1, parsed from "#RRGGBB" or "#RRGGBBAA". */
+data class Rgba(val r: Float, val g: Float, val b: Float, val a: Float) {
+    companion object {
+        fun parse(hex: String): Rgba? {
+            val digits = hex.removePrefix("#")
+            if (digits.length != 6 && digits.length != 8) return null
+            val value = digits.toLongOrNull(16) ?: return null
+            fun channel(shift: Int) = ((value shr shift) and 0xFF).toFloat() / 255f
+            return if (digits.length == 6) {
+                Rgba(channel(16), channel(8), channel(0), 1f)
+            } else {
+                Rgba(channel(24), channel(16), channel(8), channel(0))
+            }
+        }
+    }
+}
+
+sealed interface ScenePlanResult {
+    data class Valid(val plan: ScenePlan) : ScenePlanResult
+    data class Invalid(val errors: List<String>) : ScenePlanResult
+}
+
+object ScenePlanParser {
+    private val json = Json { ignoreUnknownKeys = true }
+
+    /** Parses and validates a plan. Never throws; problems are returned as [ScenePlanResult.Invalid]. */
+    fun parse(text: String): ScenePlanResult {
+        val plan = try {
+            json.decodeFromString(ScenePlan.serializer(), text)
+        } catch (e: SerializationException) {
+            return ScenePlanResult.Invalid(listOf("Not a valid scene plan: ${e.message}"))
+        } catch (e: IllegalArgumentException) {
+            return ScenePlanResult.Invalid(listOf("Not a valid scene plan: ${e.message}"))
+        }
+        val errors = validate(plan)
+        return if (errors.isEmpty()) ScenePlanResult.Valid(plan) else ScenePlanResult.Invalid(errors)
+    }
+
+    fun validate(plan: ScenePlan): List<String> {
+        val errors = mutableListOf<String>()
+        if (plan.version != ScenePlan.FORMAT_VERSION) {
+            errors += "Unsupported version ${plan.version}, expected ${ScenePlan.FORMAT_VERSION}"
+        }
+        if (plan.objects.isEmpty()) errors += "Plan has no objects"
+        if (Rgba.parse(plan.ground.color) == null) errors += "ground: invalid color '${plan.ground.color}'"
+
+        val seen = mutableSetOf<String>()
+        plan.objects.forEach { obj ->
+            val at = "object '${obj.id}'"
+            if (obj.id.isBlank()) errors += "An object has an empty id"
+            if (!seen.add(obj.id)) errors += "$at: duplicate id"
+            if (obj.size.size != 3 || obj.size.any { it <= 0f || !it.isFinite() }) {
+                errors += "$at: size must be three positive numbers"
+            }
+            if (obj.position.size != 2 || obj.position.any { !it.isFinite() }) {
+                errors += "$at: position must be [x, z]"
+            } else if (obj.position.any { abs(it) > ScenePlan.BASE_HALF }) {
+                errors += "$at: position ${obj.position} is outside the base (±${ScenePlan.BASE_HALF} m)"
+            }
+            if (obj.elevation < 0f || !obj.elevation.isFinite()) errors += "$at: elevation must be >= 0"
+            if (Rgba.parse(obj.color) == null) errors += "$at: invalid color '${obj.color}'"
+            if (obj.shape == Shape.MODEL && obj.asset.isNullOrBlank()) errors += "$at: model needs an asset"
+        }
+        return errors
+    }
+}

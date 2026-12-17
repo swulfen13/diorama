@@ -1,0 +1,100 @@
+package com.diorama.app.scene
+
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ScenePlanParserTest {
+
+    private fun plan(objects: String, extra: String = "") = """
+        { "version": 1, "title": "Test", $extra "objects": [ $objects ] }
+    """.trimIndent()
+
+    private val box = """{ "id": "a", "label": "A", "shape": "box", "size": [0.1, 0.1, 0.1] }"""
+
+    private fun errorsOf(text: String): List<String> =
+        (ScenePlanParser.parse(text) as ScenePlanResult.Invalid).errors
+
+    @Test
+    fun bundledExamplePlanIsValid() {
+        val file = File("src/main/assets/scenes/mary_celeste.json")
+        val result = ScenePlanParser.parse(file.readText())
+        assertTrue("Expected valid plan, got $result", result is ScenePlanResult.Valid)
+        val plan = (result as ScenePlanResult.Valid).plan
+        assertEquals(7, plan.objects.size)
+        assertEquals(3, plan.sources.size)
+    }
+
+    @Test
+    fun minimalPlanUsesDefaults() {
+        val result = ScenePlanParser.parse(plan(box)) as ScenePlanResult.Valid
+        val obj = result.plan.objects.single()
+        assertEquals(Shape.BOX, obj.shape)
+        assertEquals(listOf(0f, 0f), obj.position)
+        assertEquals(0f, obj.elevation)
+    }
+
+    @Test
+    fun unknownFieldsAreIgnored() {
+        val text = plan(box, extra = """ "futureField": 42, """)
+        assertTrue(ScenePlanParser.parse(text) is ScenePlanResult.Valid)
+    }
+
+    @Test
+    fun malformedJsonIsReportedNotThrown() {
+        assertTrue(errorsOf("{ not json").single().startsWith("Not a valid scene plan"))
+    }
+
+    @Test
+    fun unknownShapeIsRejected() {
+        val text = plan("""{ "id": "a", "label": "A", "shape": "pyramid", "size": [1, 1, 1] }""")
+        assertTrue(ScenePlanParser.parse(text) is ScenePlanResult.Invalid)
+    }
+
+    @Test
+    fun wrongVersionIsRejected() {
+        val text = """{ "version": 2, "title": "T", "objects": [ $box ] }"""
+        assertTrue(errorsOf(text).any { it.contains("Unsupported version") })
+    }
+
+    @Test
+    fun emptyObjectListIsRejected() {
+        assertTrue(errorsOf(plan("")).contains("Plan has no objects"))
+    }
+
+    @Test
+    fun positionOutsideBaseIsRejected() {
+        val text = plan("""{ "id": "a", "label": "A", "shape": "box", "size": [0.1, 0.1, 0.1], "position": [0.2, 0] }""")
+        assertTrue(errorsOf(text).single().contains("outside the base"))
+    }
+
+    @Test
+    fun badSizeAndDuplicateIdAreReported() {
+        val bad = """{ "id": "a", "label": "A", "shape": "box", "size": [0.1, -1, 0.1] }"""
+        val errors = errorsOf(plan("$box, $bad"))
+        assertTrue(errors.any { it.contains("duplicate id") })
+        assertTrue(errors.any { it.contains("size must be") })
+    }
+
+    @Test
+    fun modelWithoutAssetIsRejected() {
+        val text = plan("""{ "id": "m", "label": "M", "shape": "model", "size": [0.1, 0.1, 0.1] }""")
+        assertTrue(errorsOf(text).single().contains("needs an asset"))
+    }
+
+    @Test
+    fun colorsParse() {
+        assertEquals(Rgba(1f, 0f, 0f, 1f), Rgba.parse("#FF0000"))
+        assertEquals(Rgba(0f, 0f, 1f, 0f), Rgba.parse("0000FF00"))
+        assertNull(Rgba.parse("#12345"))
+        assertNull(Rgba.parse("#GGGGGG"))
+    }
+
+    @Test
+    fun invalidColorIsRejected() {
+        val text = plan("""{ "id": "a", "label": "A", "shape": "box", "size": [0.1, 0.1, 0.1], "color": "red" }""")
+        assertTrue(errorsOf(text).single().contains("invalid color"))
+    }
+}
