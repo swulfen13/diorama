@@ -14,7 +14,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -33,6 +35,8 @@ import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.foundation.content.SpatialView
+import com.pico.spatial.ui.foundation.gesture.TargetEntity
+import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import kotlin.math.abs
 import kotlin.math.min
 
@@ -52,6 +56,18 @@ private class DioramaSceneState {
     var pendingModels: List<SceneBuilder.PendingModel> = emptyList()
     var primitives: Map<String, Entity> = emptyMap()
     var fittedForSize: IntSize? = null
+
+    /** Plan object id of a tapped entity, or null if it is not a plan object (e.g. the base). */
+    fun idOf(entity: Entity?): String? =
+        entity?.let { e -> primitives.entries.firstOrNull { it.value == e }?.key }
+
+    /** Highlights the selected primitive and resets all others. */
+    fun applySelection(plan: ScenePlan, selectedId: String?) {
+        val builder = builder ?: return
+        plan.objects.forEach { obj ->
+            primitives[obj.id]?.let { builder.setHighlighted(it, obj, obj.id == selectedId) }
+        }
+    }
 
     /** Moves every object to the timeline position [t]. Models only after they are placed. */
     fun applyTimeline(resolved: List<Map<String, ObjectState>>, t: Float) {
@@ -80,9 +96,18 @@ private fun DioramaScene(plan: ScenePlan) {
     // Bumped when building finishes so that `update` runs again with everything attached.
     var builtRevision by remember { mutableIntStateOf(0) }
     val resolved = remember(plan) { Timeline.resolve(plan) }
+    val context = LocalContext.current
 
     SpatialView(
-        modifier = Modifier.fillMaxSize().onSizeChanged { viewSizePx = it },
+        modifier = Modifier
+            .fillMaxSize()
+            .onSizeChanged { viewSizePx = it }
+            .pointerInput(Unit) {
+                // Tap a ship part to see its info in the main window; tap it again to close.
+                detectSpatialTapGesture(context, TargetEntity.any()) { tap ->
+                    scene.idOf(tap.targetEntity)?.let { SelectionState.toggle(it) }
+                }
+            },
         initial = { content, _ ->
             val builder = SceneBuilder()
             val owner = Entity()
@@ -124,6 +149,10 @@ private fun DioramaScene(plan: ScenePlan) {
     LaunchedEffect(builtRevision) {
         if (builtRevision == 0) return@LaunchedEffect
         TimelineState.position.collect { t -> scene.applyTimeline(resolved, t) }
+    }
+    LaunchedEffect(builtRevision) {
+        if (builtRevision == 0) return@LaunchedEffect
+        SelectionState.selectedId.collect { id -> scene.applySelection(plan, id) }
     }
 
     DisposableEffect(Unit) {

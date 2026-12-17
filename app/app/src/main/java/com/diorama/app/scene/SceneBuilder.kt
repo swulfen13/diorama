@@ -1,11 +1,15 @@
 package com.diorama.app.scene
 
 import android.util.Log
+import com.pico.spatial.core.ecs.CollisionComponent
 import com.pico.spatial.core.ecs.Entity
+import com.pico.spatial.core.ecs.InteractableComponent
 import com.pico.spatial.core.ecs.ModelComponent
 import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.resource.Material
 import com.pico.spatial.core.ecs.resource.MeshResource
+import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
+import com.pico.spatial.core.ecs.resource.ShapeResource
 import com.pico.spatial.core.ecs.resource.UnlitMaterial
 import com.pico.spatial.core.math.Color4
 import com.pico.spatial.core.math.EulerAngles
@@ -18,6 +22,9 @@ private const val TAG = "DioramaScene"
 const val BASE_THICKNESS = 0.02f
 private const val BASE_TOP = BASE_THICKNESS / 2f
 
+/** Color of a tapped (selected) object. */
+private const val HIGHLIGHT_COLOR = "#F2C94C"
+
 /**
  * Turns a [ScenePlan] into Entities under a scene root. Meshes are reused per shape + size and
  * materials per color, for the lifetime of one built scene.
@@ -25,6 +32,7 @@ private const val BASE_TOP = BASE_THICKNESS / 2f
 class SceneBuilder {
     private val meshes = mutableMapOf<String, MeshResource>()
     private val materials = mutableMapOf<String, Material>()
+    private val physicsMaterial by lazy { PhysicsMaterialResource() }
 
     /**
      * A loaded model waiting for bounds-based placement once it is attached. After placement,
@@ -50,7 +58,16 @@ class SceneBuilder {
             Shape.MODEL -> return null
         }
         val height = if (obj.shape == Shape.SPHERE) sx else sy
-        val entity = Entity().apply { components.set(ModelComponent(mesh, material(obj.color))) }
+        val shape = when (obj.shape) {
+            Shape.SPHERE -> ShapeResource.createSphere(sx / 2f)
+            else -> ShapeResource.createBox(Vector3(sx, sy, sz))
+        }
+        val entity = Entity().apply {
+            components.set(ModelComponent(mesh, material(obj.color)))
+            // Tappable: the Diorama window shows the object's info when it is tapped.
+            components.set(InteractableComponent())
+            components.set(CollisionComponent(collisionShape = listOf(shape), physicsMaterial = physicsMaterial))
+        }
         entity.transform().apply {
             position = Vector3(obj.position[0], BASE_TOP + obj.elevation + height / 2f, obj.position[1])
             eulerAngles = EulerAngles(0f, obj.rotationY, 0f)
@@ -98,6 +115,12 @@ class SceneBuilder {
         val y = transform.position.y
         transform.position = Vector3(state.x + centerCorrection.first, y, state.z + centerCorrection.second)
         entity.enabled = state.visible
+    }
+
+    /** Shows a primitive in its planned color, or in the highlight color while it is selected. */
+    fun setHighlighted(entity: Entity, obj: SceneObject, highlighted: Boolean) {
+        val model = entity.components.get(ModelComponent::class.java) ?: return
+        model.materials[0] = material(if (highlighted) HIGHLIGHT_COLOR else obj.color)
     }
 
     private fun material(hex: String): Material = materials.getOrPut(hex) {

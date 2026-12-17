@@ -30,6 +30,7 @@ data class ScenePlan(
         const val FORMAT_VERSION = 1
         const val BASE_SIZE = 0.30f
         const val BASE_HALF = BASE_SIZE / 2f
+        const val MAX_INFO_LENGTH = 400
     }
 }
 
@@ -54,6 +55,8 @@ data class SceneObject(
     val asset: String? = null,
     /** Optional group id; moment changes addressed to the group apply to every member. */
     val group: String? = null,
+    /** Optional short explanation, shown when the object is tapped. */
+    val info: String? = null,
 )
 
 /** One point on the timeline. `changes` is keyed by object id or group id. */
@@ -151,6 +154,9 @@ object ScenePlanParser {
             if (obj.elevation < 0f || !obj.elevation.isFinite()) errors += "$at: elevation must be >= 0"
             if (Rgba.parse(obj.color) == null) errors += "$at: invalid color '${obj.color}'"
             if (obj.shape == Shape.MODEL && obj.asset.isNullOrBlank()) errors += "$at: model needs an asset"
+            if ((obj.info?.length ?: 0) > ScenePlan.MAX_INFO_LENGTH) {
+                errors += "$at: info is longer than ${ScenePlan.MAX_INFO_LENGTH} characters"
+            }
         }
         // Moment positions are only meaningful once every object itself is valid.
         if (errors.isEmpty()) errors += validateMoments(plan)

@@ -26,6 +26,14 @@ class ScenePlanParserTest {
         assertEquals(8, plan.objects.size)
         assertEquals(4, plan.sources.size)
         assertEquals(5, plan.moments.size)
+        assertTrue("Every example object explains itself", plan.objects.all { !it.info.isNullOrBlank() })
+    }
+
+    @Test
+    fun overlongInfoIsRejected() {
+        val info = "x".repeat(ScenePlan.MAX_INFO_LENGTH + 1)
+        val text = plan("""{ "id": "a", "label": "A", "shape": "box", "size": [0.1, 0.1, 0.1], "info": "$info" }""")
+        assertTrue(errorsOf(text).single().contains("info is longer"))
     }
 
     @Test

@@ -57,6 +57,7 @@ fun HomePage() {
         }
         (rememberScenePlan() as? ScenePlanResult.Valid)?.let { valid ->
             TimelinePanel(valid.plan.moments, Modifier.fillMaxWidth().padding(top = 16.dp))
+            InfoCard(valid.plan, Modifier.fillMaxWidth())
         }
     }
 }

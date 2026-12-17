@@ -23,6 +23,7 @@ and timeline need per-entity placement and animation. A volumetric window gives 
 ## Key files
 - `app/src/main/java/com/diorama/app/Main.kt` – app entry: window container + `PicoTheme`.
 - `app/src/main/java/com/diorama/app/content/HomePage.kt` – main window content (text, buttons, timeline).
+- `app/src/main/java/com/diorama/app/content/InfoCard.kt` – explains the object tapped in the Diorama window (`SelectionState`).
 - `app/src/main/java/com/diorama/app/content/TimelinePanel.kt` – timeline slider; writes `TimelineState.position` (0..moments-1), snaps on release.
 - `app/src/main/java/com/diorama/app/content/DioramaPage.kt` – Diorama window: build from plan, place models, fit, dispose.
 - `app/src/main/java/com/diorama/app/scene/` – plan format/parser (`ScenePlan.kt`), Entity builder (`SceneBuilder.kt`) and
@@ -31,7 +32,8 @@ and timeline need per-entity placement and animation. A volumetric window gives 
 - `app/src/main/java/com/diorama/app/content/SourcesPage.kt` – Sources window content.
 - `app/src/main/java/com/diorama/app/content/SceneContent.kt` – window IDs (`Main` must match the manifest) + current plan.
 - `app/src/main/java/com/diorama/app/platform/` – `SpatialApplication` (launches `mainApp`; debug builds accept
-  `am broadcast -a com.diorama.app.SET_TIMELINE -p com.diorama.app --ef t 2.5` to set the timeline) and `LaunchActivity`.
+  `am broadcast -a com.diorama.app.SET_TIMELINE -p com.diorama.app --ef t 2.5` to set the timeline and
+  `am broadcast -a com.diorama.app.SELECT -p com.diorama.app --es id mc_lifeboat` to select an object) and `LaunchActivity`.
 - `app/src/main/AndroidManifest.xml` – window container metadata (size, style, scale).
 - `app/build.gradle.kts` – Spatial BOM deps; `noCompress` for `usdz`/`glb`/`bundle`.
 

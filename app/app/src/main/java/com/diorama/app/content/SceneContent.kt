@@ -47,3 +47,13 @@ fun rememberScenePlan(): ScenePlanResult {
 object TimelineState {
     val position = MutableStateFlow(0f)
 }
+
+/** Id of the object tapped in the Diorama window, or null. Shown as an info card in the main window. */
+object SelectionState {
+    val selectedId = MutableStateFlow<String?>(null)
+
+    /** Tapping the selected object again deselects it. */
+    fun toggle(id: String) {
+        selectedId.value = if (selectedId.value == id) null else id
+    }
+}
