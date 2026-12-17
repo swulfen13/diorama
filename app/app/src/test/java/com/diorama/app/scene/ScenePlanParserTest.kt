@@ -23,8 +23,9 @@ class ScenePlanParserTest {
         val result = ScenePlanParser.parse(file.readText())
         assertTrue("Expected valid plan, got $result", result is ScenePlanResult.Valid)
         val plan = (result as ScenePlanResult.Valid).plan
-        assertEquals(7, plan.objects.size)
-        assertEquals(3, plan.sources.size)
+        assertEquals(8, plan.objects.size)
+        assertEquals(4, plan.sources.size)
+        assertEquals(5, plan.moments.size)
     }
 
     @Test

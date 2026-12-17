@@ -23,6 +23,8 @@ data class ScenePlan(
     val ground: Ground = Ground(),
     val objects: List<SceneObject>,
     val sources: List<PlanSource> = emptyList(),
+    /** Points on the timeline, in order. Empty = static scene. */
+    val moments: List<Moment> = emptyList(),
 ) {
     companion object {
         const val FORMAT_VERSION = 1
@@ -50,6 +52,27 @@ data class SceneObject(
     val color: String = "#FFFFFF",
     /** Asset path under src/main/assets, required for `model`. */
     val asset: String? = null,
+    /** Optional group id; moment changes addressed to the group apply to every member. */
+    val group: String? = null,
+)
+
+/** One point on the timeline. `changes` is keyed by object id or group id. */
+@Serializable
+data class Moment(
+    val date: String = "",
+    val title: String,
+    val text: String = "",
+    val changes: Map<String, ObjectChange> = emptyMap(),
+)
+
+/**
+ * Change relative to the planned layout. Values persist into later moments until changed again.
+ * `offset` is [dx, dz] in meters from the object's planned position.
+ */
+@Serializable
+data class ObjectChange(
+    val offset: List<Float>? = null,
+    val visible: Boolean? = null,
 )
 
 @Serializable
@@ -128,6 +151,35 @@ object ScenePlanParser {
             if (obj.elevation < 0f || !obj.elevation.isFinite()) errors += "$at: elevation must be >= 0"
             if (Rgba.parse(obj.color) == null) errors += "$at: invalid color '${obj.color}'"
             if (obj.shape == Shape.MODEL && obj.asset.isNullOrBlank()) errors += "$at: model needs an asset"
+        }
+        // Moment positions are only meaningful once every object itself is valid.
+        if (errors.isEmpty()) errors += validateMoments(plan)
+        return errors
+    }
+
+    private fun validateMoments(plan: ScenePlan): List<String> {
+        val errors = mutableListOf<String>()
+        val targets = plan.objects.map { it.id }.toSet() + plan.objects.mapNotNull { it.group }.toSet()
+        plan.moments.forEachIndexed { i, moment ->
+            val at = "moment ${i + 1} '${moment.title}'"
+            moment.changes.forEach { (key, change) ->
+                if (key !in targets) errors += "$at: unknown object or group '$key'"
+                val offset = change.offset
+                if (offset != null && (offset.size != 2 || offset.any { !it.isFinite() })) {
+                    errors += "$at: offset for '$key' must be [dx, dz]"
+                }
+            }
+        }
+        if (errors.isNotEmpty()) return errors
+
+        // Every object must stay on the base at every moment.
+        Timeline.resolve(plan).forEachIndexed { i, states ->
+            plan.objects.forEach { obj ->
+                val state = states.getValue(obj.id)
+                if (abs(state.x) > ScenePlan.BASE_HALF || abs(state.z) > ScenePlan.BASE_HALF) {
+                    errors += "moment ${i + 1}: object '${obj.id}' moves off the base to [${state.x}, ${state.z}]"
+                }
+            }
         }
         return errors
     }

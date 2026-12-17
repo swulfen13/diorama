@@ -3,32 +3,252 @@
   "title": "The Mary Celeste, December 1872",
   "summary": "The brigantine Mary Celeste drifting abandoned in the Atlantic, and the Dei Gratia that found her.",
   "origin": "Hand-written example plan (ships simplified to boxes)",
-  "ground": { "color": "#2F5D7C" },
+  "ground": {
+    "color": "#2F5D7C"
+  },
   "objects": [
-    { "id": "mc_hull", "label": "Mary Celeste – hull", "shape": "box",
-      "size": [0.16, 0.03, 0.045], "position": [-0.02, 0.03], "color": "#3B2A1E" },
-    { "id": "mc_cabin", "label": "Mary Celeste – deck cabin", "shape": "box",
-      "size": [0.035, 0.02, 0.03], "position": [-0.07, 0.03], "elevation": 0.03, "color": "#D9D2C3" },
-    { "id": "mc_foremast", "label": "Mary Celeste – foremast", "shape": "box",
-      "size": [0.006, 0.13, 0.006], "position": [0.03, 0.03], "elevation": 0.03, "color": "#6B4F35" },
-    { "id": "mc_mainmast", "label": "Mary Celeste – mainmast", "shape": "box",
-      "size": [0.006, 0.15, 0.006], "position": [-0.025, 0.03], "elevation": 0.03, "color": "#6B4F35" },
-    { "id": "mc_foresail", "label": "Mary Celeste – foresail", "shape": "box",
-      "size": [0.004, 0.06, 0.04], "position": [0.036, 0.03], "elevation": 0.07, "color": "#EDE6D6" },
-    { "id": "dg_hull", "label": "Dei Gratia – hull", "shape": "box",
-      "size": [0.10, 0.025, 0.035], "position": [0.08, -0.09], "rotationY": 30, "color": "#4A4A52" },
-    { "id": "dg_mast", "label": "Dei Gratia – mast", "shape": "box",
-      "size": [0.005, 0.10, 0.005], "position": [0.08, -0.09], "elevation": 0.025, "color": "#6B4F35" }
+    {
+      "id": "mc_hull",
+      "label": "Mary Celeste – hull",
+      "shape": "box",
+      "size": [
+        0.16,
+        0.03,
+        0.045
+      ],
+      "position": [
+        -0.02,
+        0.03
+      ],
+      "color": "#3B2A1E",
+      "group": "mary_celeste"
+    },
+    {
+      "id": "mc_cabin",
+      "label": "Mary Celeste – deck cabin",
+      "shape": "box",
+      "size": [
+        0.035,
+        0.02,
+        0.03
+      ],
+      "position": [
+        -0.07,
+        0.03
+      ],
+      "elevation": 0.03,
+      "color": "#D9D2C3",
+      "group": "mary_celeste"
+    },
+    {
+      "id": "mc_foremast",
+      "label": "Mary Celeste – foremast",
+      "shape": "box",
+      "size": [
+        0.006,
+        0.13,
+        0.006
+      ],
+      "position": [
+        0.03,
+        0.03
+      ],
+      "elevation": 0.03,
+      "color": "#6B4F35",
+      "group": "mary_celeste"
+    },
+    {
+      "id": "mc_mainmast",
+      "label": "Mary Celeste – mainmast",
+      "shape": "box",
+      "size": [
+        0.006,
+        0.15,
+        0.006
+      ],
+      "position": [
+        -0.025,
+        0.03
+      ],
+      "elevation": 0.03,
+      "color": "#6B4F35",
+      "group": "mary_celeste"
+    },
+    {
+      "id": "mc_foresail",
+      "label": "Mary Celeste – foresail",
+      "shape": "box",
+      "size": [
+        0.004,
+        0.06,
+        0.04
+      ],
+      "position": [
+        0.036,
+        0.03
+      ],
+      "elevation": 0.07,
+      "color": "#EDE6D6",
+      "group": "mary_celeste"
+    },
+    {
+      "id": "mc_lifeboat",
+      "label": "Mary Celeste – lifeboat",
+      "shape": "box",
+      "size": [
+        0.03,
+        0.01,
+        0.014
+      ],
+      "position": [
+        0.005,
+        0.03
+      ],
+      "elevation": 0.03,
+      "color": "#8B6A47",
+      "group": "mary_celeste"
+    },
+    {
+      "id": "dg_hull",
+      "label": "Dei Gratia – hull",
+      "shape": "box",
+      "size": [
+        0.1,
+        0.025,
+        0.035
+      ],
+      "position": [
+        0.08,
+        -0.09
+      ],
+      "rotationY": 30,
+      "color": "#4A4A52",
+      "group": "dei_gratia"
+    },
+    {
+      "id": "dg_mast",
+      "label": "Dei Gratia – mast",
+      "shape": "box",
+      "size": [
+        0.005,
+        0.1,
+        0.005
+      ],
+      "position": [
+        0.08,
+        -0.09
+      ],
+      "elevation": 0.025,
+      "color": "#6B4F35",
+      "group": "dei_gratia"
+    }
   ],
   "sources": [
-    { "title": "Found abandoned on 4 December 1872",
+    {
+      "title": "Found abandoned on 4 December 1872",
       "detail": "The Canadian brigantine Dei Gratia found the Mary Celeste adrift and deserted in the Atlantic, east of the Azores.",
-      "url": "https://en.wikipedia.org/wiki/Mary_Celeste" },
-    { "title": "Ten people were aboard",
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+    },
+    {
+      "title": "Ten people were aboard",
       "detail": "Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter Sophia and seven crew. None were ever seen again.",
-      "url": "https://en.wikipedia.org/wiki/Mary_Celeste" },
-    { "title": "Cargo intact, lifeboat missing",
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+    },
+    {
+      "title": "Cargo intact, lifeboat missing",
       "detail": "She carried 1,701 barrels of denatured alcohol. Her single lifeboat was gone.",
-      "url": "https://en.wikipedia.org/wiki/Mary_Celeste" }
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+    },
+    {
+      "title": "Voyage and salvage timeline",
+      "detail": "Departure 7 Nov 1872, last log entry 25 Nov, found 4 Dec, brought to Gibraltar 13 Dec.",
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+    }
+  ],
+  "moments": [
+    {
+      "date": "7 November 1872",
+      "title": "Departure from New York",
+      "text": "The Mary Celeste leaves New York for Genoa with ten people aboard and a cargo of alcohol.",
+      "changes": {
+        "mary_celeste": {
+          "offset": [
+            -0.04,
+            0.03
+          ]
+        },
+        "dei_gratia": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "date": "25 November 1872",
+      "title": "Last log entry",
+      "text": "The last entry on the log slate places the ship near Santa Maria island in the Azores.",
+      "changes": {
+        "mary_celeste": {
+          "offset": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "date": "4 December 1872",
+      "title": "Found adrift",
+      "text": "The Dei Gratia sights the Mary Celeste drifting between the Azores and Portugal. Her lifeboat is gone.",
+      "changes": {
+        "mary_celeste": {
+          "offset": [
+            0.01,
+            0.0
+          ]
+        },
+        "mc_lifeboat": {
+          "visible": false
+        },
+        "dei_gratia": {
+          "visible": true,
+          "offset": [
+            0.0,
+            -0.02
+          ]
+        }
+      }
+    },
+    {
+      "date": "4 December 1872",
+      "title": "Boarded – nobody aboard",
+      "text": "Crew from the Dei Gratia board her and find her deserted, with cargo and supplies still aboard.",
+      "changes": {
+        "dei_gratia": {
+          "offset": [
+            -0.04,
+            0.04
+          ]
+        }
+      }
+    },
+    {
+      "date": "13 December 1872",
+      "title": "Arrival in Gibraltar",
+      "text": "A salvage crew from the Dei Gratia sails the Mary Celeste to Gibraltar.",
+      "changes": {
+        "mary_celeste": {
+          "offset": [
+            0.05,
+            0.0
+          ]
+        },
+        "dei_gratia": {
+          "offset": [
+            0.0,
+            -0.03
+          ]
+        }
+      }
+    }
   ]
 }
