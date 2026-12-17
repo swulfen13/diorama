@@ -41,8 +41,17 @@ data class Ground(val color: String = "#5C4533")
 data class SceneObject(
     val id: String,
     val label: String,
-    val shape: Shape,
-    /** [x, y, z] extent in meters. For `sphere` the diameter is size[0]. For `model` the largest of x/z is the footprint. */
+    /** Primitive shape. Ignored when [model] is set; defaults to `box`. */
+    val shape: Shape = Shape.BOX,
+    /**
+     * Optional built-in model kind (see [ModelKind], e.g. "brigantine", "house", "person"). The model is
+     * stretched to `size` and drawn in `color`. Takes precedence over `shape`.
+     */
+    val model: String? = null,
+    /**
+     * [x, y, z] extent in meters. For `sphere` the diameter is size[0]. For `shape: model` the largest of
+     * x/z is the footprint. For a built-in [model] it is the model's box.
+     */
     val size: List<Float>,
     /** [x, z] in meters relative to the base center. */
     val position: List<Float> = listOf(0f, 0f),
@@ -57,7 +66,10 @@ data class SceneObject(
     val group: String? = null,
     /** Optional short explanation, shown when the object is tapped. */
     val info: String? = null,
-)
+) {
+    /** The built-in model kind, or null for primitives and asset models. Valid after [ScenePlanParser.validate]. */
+    val modelKind: ModelKind? get() = model?.let { ModelKind.fromId(it) }
+}
 
 /** One point on the timeline. `changes` is keyed by object id or group id. */
 @Serializable
@@ -153,7 +165,14 @@ object ScenePlanParser {
             }
             if (obj.elevation < 0f || !obj.elevation.isFinite()) errors += "$at: elevation must be >= 0"
             if (Rgba.parse(obj.color) == null) errors += "$at: invalid color '${obj.color}'"
-            if (obj.shape == Shape.MODEL && obj.asset.isNullOrBlank()) errors += "$at: model needs an asset"
+            if (obj.model != null) {
+                if (ModelKind.fromId(obj.model) == null) {
+                    errors += "$at: unknown model '${obj.model}' (known: ${ModelKind.ids.joinToString()})"
+                }
+                if (obj.shape == Shape.MODEL) errors += "$at: use either a built-in model or shape 'model' with an asset"
+            } else if (obj.shape == Shape.MODEL && obj.asset.isNullOrBlank()) {
+                errors += "$at: model needs an asset"
+            }
             if ((obj.info?.length ?: 0) > ScenePlan.MAX_INFO_LENGTH) {
                 errors += "$at: info is longer than ${ScenePlan.MAX_INFO_LENGTH} characters"
             }

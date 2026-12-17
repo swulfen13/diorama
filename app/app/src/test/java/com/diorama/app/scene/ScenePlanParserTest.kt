@@ -121,4 +121,33 @@ class ScenePlanParserTest {
         val text = plan("""{ "id": "a", "label": "A", "shape": "box", "size": [0.1, 0.1, 0.1], "color": "red" }""")
         assertTrue(errorsOf(text).single().contains("invalid color"))
     }
+
+    @Test
+    fun builtInModelIsParsed() {
+        val text = plan("""{ "id": "s", "label": "Ship", "model": "brigantine", "size": [0.16, 0.15, 0.05] }""")
+        val obj = (ScenePlanParser.parse(text) as ScenePlanResult.Valid).plan.objects.single()
+        assertEquals(ModelKind.BRIGANTINE, obj.modelKind)
+        assertEquals(Shape.BOX, obj.shape)
+    }
+
+    @Test
+    fun unknownModelIsRejected() {
+        val text = plan("""{ "id": "s", "label": "Ship", "model": "spaceship", "size": [0.1, 0.1, 0.1] }""")
+        val error = errorsOf(text).single()
+        assertTrue(error, error.contains("unknown model 'spaceship'") && error.contains("brigantine"))
+    }
+
+    @Test
+    fun builtInModelAndAssetModelAreExclusive() {
+        val text = plan("""{ "id": "s", "label": "S", "shape": "model", "asset": "a.usdz", "model": "house", "size": [0.1, 0.1, 0.1] }""")
+        assertTrue(errorsOf(text).single().contains("either a built-in model"))
+    }
+
+    @Test
+    fun objectsWithoutShapeOrModelAreBoxes() {
+        val text = plan("""{ "id": "a", "label": "A", "size": [0.1, 0.1, 0.1] }""")
+        val obj = (ScenePlanParser.parse(text) as ScenePlanResult.Valid).plan.objects.single()
+        assertEquals(Shape.BOX, obj.shape)
+        assertNull(obj.modelKind)
+    }
 }

@@ -18,7 +18,19 @@ Return only the JSON object. No prose, no Markdown, no code fences.
 - "position" is [x, z] of the object's center relative to the base center. Both values MUST be within -0.15 .. 0.15, and the whole object should stay on the base (|x| + size_x/2 <= 0.15, same for z).
 - Every object stands on the base top; "elevation" (meters, >= 0) raises its bottom, e.g. to stack a roof on a wall or a mast on a hull.
 - It is a miniature: buildings about 0.02-0.06 m, people about 0.008-0.012 m. Distances need not be to scale; say "not to scale" in "origin". Keep the whole scene under about 0.25 m tall.
-- Build recognisable things from several simple shapes (e.g. hull + cabin + masts + sails; walls + roof). 8 to 30 objects in total.
+- Prefer built-in models (see "Models") for ships, boats, buildings, temples, volcanoes, people, carts and trees: one object per thing. Use boxes and spheres for everything else (ground areas, roads, walls, smoke, cargo), or stack several to build things the models do not cover. 8 to 30 objects in total.
+
+# Models
+Set "model" to one of these kinds. The model is stretched to "size" (keep roughly the natural proportions) and drawn in "color"; "shape" is then ignored. Natural size is [x, y, z] in meters:
+- "brigantine": two-masted sailing ship with sails, bow points to +X. Natural [0.16, 0.15, 0.05]. Its deck is at 20 % of its height (elevation for things standing on deck). Color = hull.
+- "rowboat": small open boat with oars, bow to +X. Natural [0.03, 0.0065, 0.012]. Color = hull.
+- "house": house with door and low tiled roof, door faces +Z. Natural [0.04, 0.03, 0.035]. Color = walls.
+- "temple": classical temple on a podium with steps, columns and pediment, front faces +Z. Natural [0.035, 0.042, 0.05]. Color = stone.
+- "volcano": volcano cone with a glowing crater. Natural [0.13, 0.09, 0.10]. Color = lower slopes.
+- "person": standing figure. Natural [0.0075, 0.0158, 0.004]. Color = clothing.
+- "cart": two-wheeled cart with sacks, shaft to +X. Natural [0.022, 0.0105, 0.0124]. Color = wood.
+- "tree": tree with a round crown. Natural [0.02, 0.038, 0.02]. Color = foliage.
+Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
 
 # Schema
 {
@@ -31,8 +43,9 @@ Return only the JSON object. No prose, no Markdown, no code fences.
     {
       "id": string,                   // unique, lowercase_with_underscores
       "label": string,                // shown when tapped, e.g. "Mary Celeste – lifeboat"
-      "shape": "box" | "sphere",      // never "model"
-      "size": [x, y, z],              // three positive numbers in meters; for a sphere the diameter is size[0]
+      "model": string,                // optional, one of the kinds under "Models"; then omit "shape"
+      "shape": "box" | "sphere",      // optional, default "box"; never "model"
+      "size": [x, y, z],              // three positive numbers in meters; for a sphere the diameter is size[0]; for a model its box
       "position": [x, z],             // within -0.15 .. 0.15
       "elevation": number,            // optional, default 0, >= 0
       "rotationY": number,            // optional, degrees around the vertical axis
@@ -67,4 +80,4 @@ Return only the JSON object. No prose, no Markdown, no code fences.
 - Use groups so one change moves a whole ship or crowd.
 
 # Validation (the app rejects plans that break these)
-version is 1; at least one object; ids unique and non-empty; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; moment change keys name existing objects or groups; offsets have 2 numbers; no object leaves the base at any moment.`;
+version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; moment change keys name existing objects or groups; offsets have 2 numbers; no object leaves the base at any moment.`;
