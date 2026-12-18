@@ -4,7 +4,7 @@
 Scene plan -> three windows:
 - **Scene plan** (`scene/ScenePlan.kt`): JSON format v1, kotlinx.serialization, `ScenePlanParser.parse` never throws and
   validates (version, shapes box/sphere/model, built-in `model` kinds, positive sizes, position within ±0.15 m base, colors, model asset).
-  Examples: `assets/scenes/mary_celeste.json` (default) and `assets/scenes/pompeii.json`. The current plan is the `PlanStore.plan`
+  Examples: `assets/scenes/austerlitz.json` (default), `assets/scenes/mary_celeste.json` and `assets/scenes/pompeii.json`. The current plan is the `PlanStore.plan`
   StateFlow (`content/SceneContent.kt`); `PlanStore.ask` answers a question in the background and switches every window
   to the new plan (timeline reset to 0, selection cleared; the Diorama window gets a fresh `SpatialView` via `key(plan)`).
 - **Diorama** (`WindowContainer(id = "Diorama", form = Form.Volumetric)`, left of Main): `SpatialView` + ECS.
@@ -28,7 +28,7 @@ Scene plan -> three windows:
   SpatialUI `TextField`, *Build diorama*, suggestion `ButtonChip`s, loading/offline note), timeline, info card.
 - **Questions → plans** (`plan/`): `PlanRepository.answer` POSTs `{"question"}` to the proxy (`BuildConfig.PROXY_URL`) and
   validates the reply with `ScenePlanParser`; on any error, or without a proxy, `PlanMatcher` picks the bundled plan whose
-  keywords match best (`BundledPlans`, default Mary Celeste). Proxy code: `../proxy/` (Cloudflare Worker).
+  keywords match best (`BundledPlans`, default Austerlitz). Proxy code: `../proxy/` (Cloudflare Worker).
 - **Figures speak** (`scene/Speech.kt`, `content/FigureVoice.kt`): optional per-object `speaker` + `speech` (array aligned
   with `moments`, null/"" = silent, ≤200 chars, not more entries than moments). `Speech.lineAt(plan, resolved, id, t)` (pure,
   unit-tested) = line at the nearest moment, null while the object is hidden. `FigureVoice` (started in `SpatialApplication`)
@@ -93,6 +93,8 @@ and timeline need per-entity placement and animation. A volumetric window gives 
   `HologramBuilder.kt` the rim, projector, light pillar, scan ring and sparks; `SceneBuilder.buildIslandTop/Rock` the
   ground disc and rock. `IslandState` (zoom, yaw, wanted/shown) is shared by gestures, main-window controls and the
   broadcast; `HomePage` opens/closes the Stage and falls back to the volumetric window.
+  On the island there is no time dial (the console slider moves time); `elevation` cannot change over time,
+  so units that climb a hill are a second object that becomes visible (see Austerlitz `soult_low/high`).
   Island panels (`IslandPanels.kt`): console (`IslandConsole`) and info panel (`IslandInfoPanel`) are SpatialView
   attachments under an identity `worldRoot` in Stage space, placed every frame by `IslandLayout.consolePose` /
   `infoAnchor`; `HologramBuilder.buildLeader/applyLeader` draws the line from the tapped object to the panel. The
