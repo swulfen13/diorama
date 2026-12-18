@@ -78,6 +78,8 @@ data class Moment(
     val title: String,
     val text: String = "",
     val changes: Map<String, ObjectChange> = emptyMap(),
+    /** Mood of the scene at this moment (an [Ambience] id: day, dusk, night, storm, fog, ash, darkness). */
+    val ambience: String = Ambience.DEFAULT.id,
 )
 
 /**
@@ -195,6 +197,9 @@ object ScenePlanParser {
         val targets = plan.objects.map { it.id }.toSet() + plan.objects.mapNotNull { it.group }.toSet()
         plan.moments.forEachIndexed { i, moment ->
             val at = "moment ${i + 1} '${moment.title}'"
+            if (Ambience.fromId(moment.ambience) == null) {
+                errors += "$at: unknown ambience '${moment.ambience}' (known: ${Ambience.ids.joinToString()})"
+            }
             moment.changes.forEach { (key, change) ->
                 if (key !in targets) errors += "$at: unknown object or group '$key'"
                 val offset = change.offset

@@ -22,11 +22,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.diorama.app.R
+import com.diorama.app.scene.Ambience
 import com.diorama.app.scene.ObjectState
 import com.diorama.app.scene.SceneBuilder
 import com.diorama.app.scene.ScenePlan
 import com.diorama.app.scene.ScenePlanResult
 import com.diorama.app.scene.Shape
+import com.diorama.app.scene.SkyBuilder
 import com.diorama.app.scene.TimeDial
 import com.diorama.app.scene.Timeline
 import com.pico.spatial.core.container.SpatialViewContent
@@ -60,6 +62,8 @@ private class DioramaSceneState {
     var primitives: Map<String, Entity> = emptyMap()
     var fittedForSize: IntSize? = null
     var dial: SceneBuilder.Dial? = null
+    var skyBuilder: SkyBuilder? = null
+    var sky: SkyBuilder.Sky? = null
 
     /** Hand/controller roll at the previous drag event, for turning the dial by twisting the wrist. */
     var lastRoll: Float? = null
@@ -97,10 +101,18 @@ private class DioramaSceneState {
         }
     }
 
-    /** Moves every object to the timeline position [t]. Models only after they are placed. */
-    fun applyTimeline(resolved: List<Map<String, ObjectState>>, t: Float) {
+    /**
+     * Moves every object to the timeline position [t] and blends the ambience (colors, sky, sun,
+     * weather) between the neighbouring moments. Models move only after they are placed.
+     */
+    fun applyTimeline(plan: ScenePlan, resolved: List<Map<String, ObjectState>>, t: Float) {
         val builder = builder ?: return
         dial?.let { builder.applyDial(it, t, resolved.size) }
+        val look = Ambience.lookAt(plan.moments, t)
+        builder.applyAmbience(look)
+        val skyBuilder = skyBuilder
+        val sky = sky
+        if (skyBuilder != null && sky != null) skyBuilder.apply(sky, look)
         val states = Timeline.stateAt(resolved, t)
         primitives.forEach { (id, entity) -> builder.applyState(entity, states.getValue(id)) }
         if (fittedForSize != null) {
@@ -167,6 +179,9 @@ private fun DioramaScene(plan: ScenePlan) {
             content.addEntity(owner)
             owner.addChild(fittedRoot)
             fittedRoot.addChild(builder.buildBase(plan.ground))
+            val skyBuilder = SkyBuilder()
+            scene.sky = skyBuilder.build(plan).also { fittedRoot.addChild(it.root) }
+            scene.skyBuilder = skyBuilder
             scene.primitives = plan.objects.mapNotNull { obj ->
                 builder.buildObject(obj)?.let { entity ->
                     fittedRoot.addChild(entity)
@@ -196,14 +211,14 @@ private fun DioramaScene(plan: ScenePlan) {
             resetTransform(fittedRoot)
             if (!scene.pendingModels.all { builder.placeModel(it, owner) }) return@update
             if (fitIntoView(content, owner, fittedRoot)) scene.fittedForSize = viewSizePx
-            scene.applyTimeline(resolved, TimelineState.position.value)
+            scene.applyTimeline(plan, resolved, TimelineState.position.value)
         },
     )
 
     // Follow the timeline slider in the main window.
     LaunchedEffect(builtRevision) {
         if (builtRevision == 0) return@LaunchedEffect
-        TimelineState.position.collect { t -> scene.applyTimeline(resolved, t) }
+        TimelineState.position.collect { t -> scene.applyTimeline(plan, resolved, t) }
     }
     LaunchedEffect(builtRevision) {
         if (builtRevision == 0) return@LaunchedEffect
@@ -220,6 +235,8 @@ private fun DioramaScene(plan: ScenePlan) {
             scene.primitives = emptyMap()
             scene.fittedForSize = null
             scene.dial = null
+            scene.sky = null
+            scene.skyBuilder = null
         }
     }
 }

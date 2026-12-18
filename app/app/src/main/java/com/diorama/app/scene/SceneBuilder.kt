@@ -56,7 +56,15 @@ private const val EMISSIVE_SHARE = 0.15f
  */
 class SceneBuilder {
     private val meshes = mutableMapOf<String, MeshResource>()
+
+    /** Scene colors, one material per planned color; recolored in place when the ambience changes. */
     private val materials = mutableMapOf<String, Material>()
+
+    /** Colors that ignore the ambience: the time dial and the highlight of a selected object. */
+    private val fixedMaterials = mutableMapOf<String, Material>()
+
+    /** Mood the scene materials are currently shaded with. */
+    private var look: AmbienceLook = Ambience.DEFAULT.look
     private val physicsMaterial by lazy { PhysicsMaterialResource() }
 
     /** Part entities of every built-in model (keyed by the model's root), with their color roles. */
@@ -90,7 +98,7 @@ class SceneBuilder {
 
         val knobMesh = meshes.getOrPut("dial") { MeshResource.createCylinder(DIAL_HEIGHT, DIAL_RADIUS) }
         val knob = Entity().apply {
-            components.set(ModelComponent(knobMesh, material(DIAL_COLOR)))
+            components.set(ModelComponent(knobMesh, fixedMaterial(DIAL_COLOR)))
             components.set(InteractableComponent())
             components.set(
                 CollisionComponent(
@@ -106,7 +114,7 @@ class SceneBuilder {
         val pointerMesh = meshes.getOrPut("dial-pointer") {
             MeshResource.createBox(Vector3(0.003f, 0.002f, DIAL_RADIUS * 0.8f), 0.0005f)
         }
-        val pointer = Entity().apply { components.set(ModelComponent(pointerMesh, material(DIAL_POINTER_COLOR))) }
+        val pointer = Entity().apply { components.set(ModelComponent(pointerMesh, fixedMaterial(DIAL_POINTER_COLOR))) }
         pointer.transform().position = Vector3(0f, DIAL_HEIGHT / 2f + 0.001f, DIAL_RADIUS * 0.4f)
         knob.addChild(pointer)
 
@@ -116,7 +124,7 @@ class SceneBuilder {
             val angle = TimeDial.angleFor(i.toFloat(), momentCount)
             val rad = Math.toRadians(angle.toDouble())
             val r = DIAL_RADIUS + 0.007f
-            val tick = Entity().apply { components.set(ModelComponent(tickMesh, material(DIAL_POINTER_COLOR))) }
+            val tick = Entity().apply { components.set(ModelComponent(tickMesh, fixedMaterial(DIAL_POINTER_COLOR))) }
             tick.transform().apply {
                 // Clockwise seen from above = negative rotation around +Y.
                 position = Vector3((-sin(rad) * r).toFloat(), 0.001f, (cos(rad) * r).toFloat())
@@ -292,7 +300,7 @@ class SceneBuilder {
             return
         }
         val model = entity.components.get(ModelComponent::class.java) ?: return
-        model.materials[0] = material(if (highlighted) HIGHLIGHT_COLOR else obj.color)
+        model.materials[0] = if (highlighted) fixedMaterial(HIGHLIGHT_COLOR) else material(obj.color)
     }
 
     /** Material for a model part with color [role]; MAIN/DARK/LIGHT derive from the object's [mainHex]. */
@@ -304,28 +312,53 @@ class SceneBuilder {
             PartColor.LIGHT -> main.mix(Rgba(1f, 1f, 1f, 1f), 0.4f)
             else -> Rgba.parse(role.fixedHex!!)!!
         }
-        if (highlighted) c = c.mix(Rgba.parse(HIGHLIGHT_COLOR)!!, HIGHLIGHT_MIX)
+        if (highlighted) return fixedMaterial(c.mix(Rgba.parse(HIGHLIGHT_COLOR)!!, HIGHLIGHT_MIX).toHex())
         return material(c.toHex())
     }
 
+    /**
+     * Shades every scene material with [newLook] (see [AmbienceLook.shade]). Materials are shared per
+     * color, so this recolors the whole scene with one update per color, without creating materials.
+     */
+    fun applyAmbience(newLook: AmbienceLook) {
+        if (newLook == look) return
+        look = newLook
+        materials.forEach { (hex, material) -> setColor(material, look.shade(parseColor(hex))) }
+    }
+
+    /** Scene material for [hex], shaded with the current ambience. */
     private fun material(hex: String): Material = materials.getOrPut(hex) {
-        val c = Rgba.parse(hex) ?: Rgba(1f, 1f, 1f, 1f)
-        val color = Color4(c.r, c.g, c.b, c.a)
+        createMaterial().also { setColor(it, look.shade(parseColor(hex))) }
+    }
+
+    /** Material for [hex] that keeps its color in every ambience. */
+    private fun fixedMaterial(hex: String): Material = fixedMaterials.getOrPut(hex) {
+        createMaterial().also { setColor(it, parseColor(hex)) }
+    }
+
+    private fun parseColor(hex: String) = Rgba.parse(hex) ?: Rgba(1f, 1f, 1f, 1f)
+
+    private fun createMaterial(): Material =
         if (LIT_MATERIALS) {
             PhysicallyBasedMaterial.create().apply {
-                setBaseColor(color)
-                // A little self-light keeps colors close to the plan in dim rooms; shading still shows the form.
-                setEmissiveColor(Color4(c.r * EMISSIVE_SHARE, c.g * EMISSIVE_SHARE, c.b * EMISSIVE_SHARE, 1f))
                 setRoughness(0.85f)
                 setMetallic(0f)
                 // Sails and other thin parts are single surfaces: draw both sides.
                 setCullingMode(MaterialCullingMode.NONE)
             }
         } else {
-            UnlitMaterial.create().apply {
-                setBaseColor(color)
-                setCullingMode(MaterialCullingMode.NONE)
+            UnlitMaterial.create().apply { setCullingMode(MaterialCullingMode.NONE) }
+        }
+
+    private fun setColor(material: Material, c: Rgba) {
+        val color = Color4(c.r, c.g, c.b, c.a)
+        when (material) {
+            is PhysicallyBasedMaterial -> {
+                material.setBaseColor(color)
+                // A little self-light keeps colors close to the plan in dim rooms; shading still shows the form.
+                material.setEmissiveColor(Color4(c.r * EMISSIVE_SHARE, c.g * EMISSIVE_SHARE, c.b * EMISSIVE_SHARE, 1f))
             }
+            is UnlitMaterial -> material.setBaseColor(color)
         }
     }
 
