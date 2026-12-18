@@ -34,6 +34,8 @@ NARRATOR = ("am_onyx", 0.6, 0.35)
 # The documentary tours each have their own narrator (voices from docs/scenes).
 NARRATORS = {
     "troy": ("bm_george", 0.5, 0.4),
+    "titanic": ("bm_fable", 0.5, 0.4),
+    "hannibal": ("bm_george", 0.55, 0.4),
 }
 CAST = {
     "austerlitz": {
@@ -64,6 +66,24 @@ CAST = {
         "laocoon": ("bm_daniel", 0.9, 0.3),
         "cassandra": ("bf_isabella", 0.9, 0.3),
         "archaeologist": ("af_heart", 0.5, 0.45),
+    },
+    "titanic": {
+        "third_class": ("af_bella", 0.8, 0.3),
+        "phillips": ("am_michael", 0.75, 0.3),
+        "fleet": ("bm_lewis", 0.9, 0.3),
+        "andrews": ("bm_daniel", 0.6, 0.4),
+        "smith_late": ("bm_george", 0.55, 0.4),
+        "passenger": ("bf_emma", 0.8, 0.3),
+        "survivor": ("bf_isabella", 0.85, 0.3),
+    },
+    "hannibal": {
+        "hannibal": ("am_fenrir", 0.6, 0.35),
+        "hannibal_pass": ("am_fenrir", 0.7, 0.35),
+        "raft_elephant": ("am_adam", 0.65, 0.35),
+        "elephant_1": ("am_adam", 0.7, 0.35),
+        "guide": ("bm_lewis", 0.7, 0.35),
+        "soldier_1": ("am_puck", 0.8, 0.3),
+        "roman_scout": ("am_michael", 0.9, 0.3),
     },
 }
 DEFAULT_FIGURE = ("am_michael", 0.6, 0.4)
@@ -131,7 +151,7 @@ def spoken(text: str) -> str:
     t = re.sub(r"\bc\. ", "around ", t)
     month = "|".join(MONTHS)
     t = re.sub(rf"\b(\d{{1,2}}) ({month})\b", lambda m: f"the {ordinal(int(m.group(1)))} of {m.group(2)}", t)
-    t = re.sub(r"\b(\d),(\d{3})\b", lambda m: m.group(1) + m.group(2), t)
+    t = re.sub(r"\b(\d{1,3}),(\d{3})\b", lambda m: m.group(1) + m.group(2), t)
     t = re.sub(r"\b(1[0-9]{3})\b", lambda m: year(int(m.group(1))), t)
     t = re.sub(r"\b(\d{1,6})\b", lambda m: words(int(m.group(1))), t)
     return t
