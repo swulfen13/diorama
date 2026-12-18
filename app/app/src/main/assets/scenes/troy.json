@@ -1,0 +1,1312 @@
+{
+  "version": 1,
+  "title": "The Fall of Troy",
+  "summary": "Troy and the wooden horse: the legend told by Homer and Virgil, and what archaeologists found at Hisarlik.",
+  "origin": "Hand-written example plan (miniature models, distances not to scale). Half legend, half archaeology: watch the fact-check labels. People speak imagined lines based on the sources. Light and sky are a mood for each moment.",
+  "ground": {
+    "color": "#9C8F5E"
+  },
+  "objects": [
+    {
+      "id": "hill",
+      "label": "The hill of Troy",
+      "model": "hill",
+      "size": [
+        0.2,
+        0.028,
+        0.12
+      ],
+      "position": [
+        -0.02,
+        -0.08
+      ],
+      "color": "#8C8A55",
+      "info": "Troy stood on a low hill near the Dardanelles, the strait between the Aegean and the Black Sea, in today's Turkey. Ships and traders passing the strait made the city rich - and worth fighting over.",
+      "sourceIds": [
+        "unesco",
+        "wiki_troy"
+      ]
+    },
+    {
+      "id": "citadel",
+      "label": "Citadel of Troy",
+      "model": "town",
+      "size": [
+        0.075,
+        0.034,
+        0.05
+      ],
+      "position": [
+        -0.02,
+        -0.08
+      ],
+      "elevation": 0.025,
+      "color": "#C9B48A",
+      "info": "In the stories, King Priam ruled from a palace on top of the hill. Archaeologists found a fortified citadel there with houses of mudbrick on stone foundations; a larger lower town spread out below it.",
+      "sourceIds": [
+        "unesco",
+        "wiki_troy"
+      ]
+    },
+    {
+      "id": "walls",
+      "label": "Walls of Troy",
+      "model": "city_wall",
+      "size": [
+        0.17,
+        0.034,
+        0.022
+      ],
+      "position": [
+        -0.02,
+        -0.004
+      ],
+      "color": "#B5A68A",
+      "info": "The Troy VI walls were up to 5 m thick, with a sloping stone base and towers - impressive even today. In the legend they were built by the gods Poseidon and Apollo, which is why no army could break them.",
+      "sourceIds": [
+        "unesco",
+        "korfmann"
+      ]
+    },
+    {
+      "id": "guard",
+      "label": "Trojan guard",
+      "model": "warrior",
+      "size": [
+        0.011,
+        0.016,
+        0.006
+      ],
+      "position": [
+        0.03,
+        -0.008
+      ],
+      "elevation": 0.0234,
+      "color": "#8A3324",
+      "info": "An imagined Trojan guard on the wall. His lines are invented for this tour, based on the story told by Homer and Virgil.",
+      "speaker": "A Trojan guard on the wall (imagined)",
+      "speech": [
+        "Ten years on this wall. Every morning, the same ships on the beach. Every night, their fires.",
+        null,
+        null,
+        null,
+        null,
+        "The gate... who opened the gate?",
+        null,
+        null
+      ],
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "beach",
+      "label": "Beach",
+      "shape": "box",
+      "size": [
+        0.3,
+        0.002,
+        0.07
+      ],
+      "position": [
+        0,
+        0.065
+      ],
+      "color": "#D8C690",
+      "info": "The Greeks camped on the beach below the city for ten years, according to the legend, with their ships pulled up on the sand.",
+      "sourceIds": [
+        "iliad"
+      ]
+    },
+    {
+      "id": "sea",
+      "label": "Aegean Sea",
+      "shape": "box",
+      "size": [
+        0.3,
+        0.003,
+        0.04
+      ],
+      "position": [
+        0,
+        0.13
+      ],
+      "color": "#3E6E8E",
+      "info": "The sea brought the Greek fleet - in the Iliad more than a thousand ships. Today the old bay has silted up, and the ruins lie several kilometres inland.",
+      "sourceIds": [
+        "iliad",
+        "wiki_troy"
+      ]
+    },
+    {
+      "id": "ship_1",
+      "label": "Greek ship",
+      "model": "galley",
+      "size": [
+        0.08,
+        0.05,
+        0.021
+      ],
+      "position": [
+        -0.09,
+        0.128
+      ],
+      "elevation": 0.002,
+      "color": "#22201E",
+      "group": "fleet",
+      "info": "Homer's 'Catalogue of Ships' lists over a thousand Greek ships. Bronze Age warships were long, low galleys with oars and one square sail; their hulls were often tarred black.",
+      "sourceIds": [
+        "iliad"
+      ]
+    },
+    {
+      "id": "ship_2",
+      "label": "Greek ship",
+      "model": "galley",
+      "size": [
+        0.08,
+        0.05,
+        0.021
+      ],
+      "position": [
+        0.0,
+        0.131
+      ],
+      "elevation": 0.002,
+      "color": "#22201E",
+      "group": "fleet",
+      "info": "When the Greeks pretended to leave, the fleet only sailed to the nearby island of Tenedos and hid behind it until night.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "ship_3",
+      "label": "Greek ship",
+      "model": "galley",
+      "size": [
+        0.08,
+        0.05,
+        0.021
+      ],
+      "position": [
+        0.09,
+        0.128
+      ],
+      "elevation": 0.002,
+      "color": "#22201E",
+      "group": "fleet",
+      "info": "A black-hulled galley: Homer often calls them 'the black ships'.",
+      "sourceIds": [
+        "iliad"
+      ]
+    },
+    {
+      "id": "tent_1",
+      "label": "Greek camp",
+      "model": "tent",
+      "size": [
+        0.018,
+        0.013,
+        0.018
+      ],
+      "position": [
+        0.065,
+        0.07
+      ],
+      "color": "#D9CDB0",
+      "group": "camp",
+      "info": "The Greek camp on the beach. Before they 'left', the Greeks burned their tents so that the Trojans would believe the war was over.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "tent_2",
+      "label": "Greek camp",
+      "model": "tent",
+      "size": [
+        0.018,
+        0.013,
+        0.018
+      ],
+      "position": [
+        0.09,
+        0.058
+      ],
+      "color": "#CDBF9F",
+      "group": "camp",
+      "info": "Ten years of camping, according to the legend - so long that, in the Iliad, the ships' timbers have started to rot.",
+      "sourceIds": [
+        "iliad"
+      ]
+    },
+    {
+      "id": "tent_3",
+      "label": "Greek camp",
+      "model": "tent",
+      "size": [
+        0.018,
+        0.013,
+        0.018
+      ],
+      "position": [
+        0.115,
+        0.074
+      ],
+      "color": "#D9CDB0",
+      "group": "camp",
+      "info": "A tent of the Greek camp.",
+      "sourceIds": [
+        "iliad"
+      ]
+    },
+    {
+      "id": "campfire",
+      "label": "Campfire",
+      "model": "fire",
+      "size": [
+        0.012,
+        0.022,
+        0.012
+      ],
+      "position": [
+        0.09,
+        0.085
+      ],
+      "color": "#6B6259",
+      "group": "camp",
+      "info": "The camp fires: the Trojans watched them from their walls every night.",
+      "sourceIds": [
+        "iliad"
+      ]
+    },
+    {
+      "id": "odysseus",
+      "label": "Odysseus",
+      "model": "warrior",
+      "size": [
+        0.011,
+        0.016,
+        0.006
+      ],
+      "position": [
+        0.02,
+        0.07
+      ],
+      "color": "#5B2C6F",
+      "info": "Odysseus, king of Ithaca, known for cunning rather than strength. The idea of the wooden horse is credited to him in the Odyssey. His lines here are imagined.",
+      "speaker": "Odysseus, king of Ithaca (imagined)",
+      "speech": [
+        null,
+        "Walls stop armies. They do not stop gifts.",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "odyssey"
+      ]
+    },
+    {
+      "id": "greeks",
+      "label": "Greek warriors",
+      "model": "warrior",
+      "size": [
+        0.011,
+        0.016,
+        0.006
+      ],
+      "position": [
+        0.04,
+        0.085
+      ],
+      "color": "#2F4F7F",
+      "info": "The Greeks - Homer calls them Achaeans - came from many small kingdoms, led by Agamemnon of Mycenae.",
+      "sourceIds": [
+        "iliad"
+      ]
+    },
+    {
+      "id": "horse",
+      "label": "The wooden horse",
+      "model": "wooden_horse",
+      "size": [
+        0.05,
+        0.057,
+        0.02
+      ],
+      "position": [
+        0.045,
+        0.045
+      ],
+      "color": "#9C7A4E",
+      "info": "The horse appears only briefly in Homer's Odyssey (Book 8); the full story is told by the Roman poet Virgil in the Aeneid (Book 2), about 1,100 years after the supposed war. No trace of it has ever been found.",
+      "sourceIds": [
+        "odyssey",
+        "aeneid"
+      ]
+    },
+    {
+      "id": "reeds",
+      "label": "Reeds",
+      "shape": "box",
+      "size": [
+        0.03,
+        0.012,
+        0.02
+      ],
+      "position": [
+        0.13,
+        0.035
+      ],
+      "color": "#7C8F45",
+      "info": "Reeds at the edge of the beach - where, in Virgil's story, Sinon hid until the Trojans found him.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "crowd_1",
+      "label": "Trojans",
+      "model": "person",
+      "size": [
+        0.0068,
+        0.0145,
+        0.0036
+      ],
+      "position": [
+        0.005,
+        0.05
+      ],
+      "color": "#B0703A",
+      "group": "crowd",
+      "info": "Trojans streaming out of their city for the first time in years. Their lines are imagined.",
+      "speaker": "A Trojan in the crowd (imagined)",
+      "speech": [
+        null,
+        null,
+        "They're gone! They're really gone!",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "crowd_2",
+      "label": "Trojans",
+      "model": "person",
+      "size": [
+        0.0068,
+        0.0145,
+        0.0036
+      ],
+      "position": [
+        0.02,
+        0.07
+      ],
+      "color": "#6E7F4E",
+      "group": "crowd",
+      "info": "Some wanted to bring the horse into the city as an offering to Athena; others wanted to burn it or push it into the sea.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "crowd_3",
+      "label": "Trojans",
+      "model": "person",
+      "size": [
+        0.0068,
+        0.0145,
+        0.0036
+      ],
+      "position": [
+        0.08,
+        0.075
+      ],
+      "color": "#8E5E7A",
+      "group": "crowd",
+      "info": "A Trojan looking at the strange gift.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "sinon",
+      "label": "Sinon",
+      "model": "person",
+      "size": [
+        0.0068,
+        0.0145,
+        0.0036
+      ],
+      "position": [
+        0.128,
+        0.05
+      ],
+      "color": "#7D7D7D",
+      "info": "Sinon, a Greek left behind on purpose. In Virgil's Aeneid he tells the Trojans the horse is an offering to Athena - and that it was built huge so they could not take it into their city. His lines here are imagined.",
+      "speaker": "Sinon, a Greek left behind (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        "Why would I lie? My own people wanted me dead. Take the horse - it is too big for your gates anyway... isn't it?",
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "laocoon",
+      "label": "Laocoön",
+      "model": "person",
+      "size": [
+        0.0068,
+        0.0145,
+        0.0036
+      ],
+      "position": [
+        0.012,
+        0.035
+      ],
+      "color": "#E8E4DA",
+      "info": "Laocoön, a Trojan priest. In the Aeneid he throws a spear into the horse's side and says: 'I fear the Greeks, even when they bring gifts.' His lines here are imagined, based on Virgil.",
+      "speaker": "Laocoön, priest of Troy (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        "I fear the Greeks, even when they bring gifts!",
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "serpent_1",
+      "label": "Sea serpent",
+      "model": "serpent",
+      "size": [
+        0.05,
+        0.029,
+        0.014
+      ],
+      "position": [
+        -0.065,
+        0.126
+      ],
+      "elevation": 0.002,
+      "color": "#3F6B4F",
+      "info": "In Virgil's version, two giant serpents come out of the sea and kill Laocoön and his sons. The Trojans take it as a sign that he insulted the goddess. This is myth, not history.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "serpent_2",
+      "label": "Sea serpent",
+      "model": "serpent",
+      "size": [
+        0.045,
+        0.026,
+        0.013
+      ],
+      "position": [
+        -0.115,
+        0.12
+      ],
+      "elevation": 0.002,
+      "color": "#4A7A58",
+      "info": "The second serpent of the myth.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "cassandra",
+      "label": "Cassandra",
+      "model": "person",
+      "size": [
+        0.0068,
+        0.0145,
+        0.0036
+      ],
+      "position": [
+        -0.065,
+        -0.008
+      ],
+      "elevation": 0.0234,
+      "color": "#B03A48",
+      "info": "Cassandra, daughter of King Priam. In Greek myth she was cursed by Apollo: she would always foresee the truth, and nobody would ever believe her. Her lines here are imagined.",
+      "speaker": "Cassandra, princess of Troy (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        "Burn it. Please. You will all see - and then it will be too late.",
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "aeneid",
+        "wiki_horse"
+      ]
+    },
+    {
+      "id": "raider_1",
+      "label": "Greek warriors from the horse",
+      "model": "warrior",
+      "size": [
+        0.011,
+        0.016,
+        0.006
+      ],
+      "position": [
+        -0.045,
+        0.035
+      ],
+      "color": "#2F4F7F",
+      "group": "raiders",
+      "info": "In the Aeneid, the warriors climb down a rope from the horse at night, kill the guards and open the gates for the returning army.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "raider_2",
+      "label": "Greek warriors from the horse",
+      "model": "warrior",
+      "size": [
+        0.011,
+        0.016,
+        0.006
+      ],
+      "position": [
+        0.012,
+        0.04
+      ],
+      "color": "#2F4F7F",
+      "group": "raiders",
+      "info": "How many men fit into the horse? Later writers guessed anything from about 30 to several thousand.",
+      "sourceIds": [
+        "wiki_horse"
+      ]
+    },
+    {
+      "id": "fire_1",
+      "label": "Troy burning",
+      "model": "fire",
+      "size": [
+        0.026,
+        0.05,
+        0.026
+      ],
+      "position": [
+        -0.04,
+        -0.088
+      ],
+      "elevation": 0.025,
+      "color": "#4A4440",
+      "group": "fires",
+      "info": "Within hours, the legend says, Troy was burning. Archaeologists did find a city layer at Troy (Troy VIIa) destroyed around 1180 BC, with traces of fire - but whether war caused it is disputed.",
+      "sourceIds": [
+        "aeneid",
+        "britannica"
+      ]
+    },
+    {
+      "id": "fire_2",
+      "label": "Troy burning",
+      "model": "fire",
+      "size": [
+        0.022,
+        0.044,
+        0.022
+      ],
+      "position": [
+        0.0,
+        -0.072
+      ],
+      "elevation": 0.025,
+      "color": "#4A4440",
+      "group": "fires",
+      "info": "Fire spreading through the citadel.",
+      "sourceIds": [
+        "aeneid"
+      ]
+    },
+    {
+      "id": "siege_tower",
+      "label": "A siege engine?",
+      "shape": "box",
+      "size": [
+        0.022,
+        0.05,
+        0.02
+      ],
+      "position": [
+        0.1,
+        0.03
+      ],
+      "color": "#6B5034",
+      "info": "One theory: the 'horse' remembers a siege engine - a wooden tower covered in wet horse hides against fire arrows. Others link it to an earthquake, since the god Poseidon ruled both horses and earthquakes. Both are theories.",
+      "sourceIds": [
+        "wiki_horse",
+        "cline"
+      ]
+    },
+    {
+      "id": "ruins",
+      "label": "Hisarlik today",
+      "model": "ruins",
+      "size": [
+        0.17,
+        0.03,
+        0.12
+      ],
+      "position": [
+        -0.02,
+        -0.07
+      ],
+      "color": "#9B8662",
+      "info": "The mound of Hisarlik in Turkey holds about ten cities built on top of each other (Troy I to IX) over 4,000 years. The cut-away shows the layers; the dark band is a burnt destruction layer. A UNESCO World Heritage Site since 1998.",
+      "sourceIds": [
+        "unesco",
+        "korfmann"
+      ]
+    },
+    {
+      "id": "schliemann",
+      "label": "Schliemann's diggers",
+      "model": "person",
+      "size": [
+        0.0068,
+        0.0145,
+        0.0036
+      ],
+      "position": [
+        0.06,
+        -0.015
+      ],
+      "color": "#6E5B45",
+      "group": "dig",
+      "info": "Heinrich Schliemann dug at Hisarlik from 1871. He cut a huge trench through the mound and destroyed parts of the very layers he was looking for; he believed a much older layer (Troy II) was Homer's Troy.",
+      "sourceIds": [
+        "wiki_troy",
+        "britannica"
+      ]
+    },
+    {
+      "id": "barrow",
+      "label": "Wheelbarrow",
+      "model": "cart",
+      "size": [
+        0.016,
+        0.008,
+        0.009
+      ],
+      "position": [
+        0.08,
+        -0.005
+      ],
+      "color": "#7A5A3A",
+      "group": "dig",
+      "info": "Schliemann's workers moved huge amounts of earth - excavation methods were still rough in the 1870s.",
+      "sourceIds": [
+        "wiki_troy"
+      ]
+    },
+    {
+      "id": "archaeologist",
+      "label": "Archaeologist",
+      "model": "person",
+      "size": [
+        0.0068,
+        0.0145,
+        0.0036
+      ],
+      "position": [
+        -0.075,
+        0.01
+      ],
+      "color": "#2E7D6B",
+      "info": "Modern excavations (Carl Blegen in the 1930s, Manfred Korfmann from 1988) dated the layers carefully and found a large lower town around the citadel. Her lines here are imagined.",
+      "speaker": "An archaeologist at Troy today (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Every layer here is a different century. We read this hill like pages in a book."
+      ],
+      "sourceIds": [
+        "korfmann",
+        "unesco"
+      ]
+    },
+    {
+      "id": "tree_1",
+      "label": "Olive tree",
+      "model": "tree",
+      "size": [
+        0.018,
+        0.03,
+        0.018
+      ],
+      "position": [
+        0.12,
+        -0.1
+      ],
+      "color": "#6B7F4A",
+      "info": "Olive trees grow on the plain around Troy.",
+      "sourceIds": [
+        "wiki_troy"
+      ]
+    },
+    {
+      "id": "tree_2",
+      "label": "Olive tree",
+      "model": "tree",
+      "size": [
+        0.016,
+        0.028,
+        0.016
+      ],
+      "position": [
+        -0.135,
+        0.0
+      ],
+      "color": "#6B7F4A",
+      "info": "An olive tree.",
+      "sourceIds": [
+        "wiki_troy"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "iliad",
+      "title": "Homer, Iliad",
+      "detail": "Epic poem (8th-7th century BC); ends with Hector's funeral, before the horse",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0134",
+      "status": "legend"
+    },
+    {
+      "id": "odyssey",
+      "title": "Homer, Odyssey, Book 8",
+      "detail": "The singer Demodocus tells briefly of the wooden horse",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0136:book=8",
+      "status": "legend"
+    },
+    {
+      "id": "aeneid",
+      "title": "Virgil, Aeneid, Book 2",
+      "detail": "Roman epic (29-19 BC): the full story of Sinon, Laocoön and the fall of Troy",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0055:book=2",
+      "status": "legend"
+    },
+    {
+      "id": "unesco",
+      "title": "Archaeological Site of Troy",
+      "detail": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/849",
+      "status": "established"
+    },
+    {
+      "id": "korfmann",
+      "title": "Manfred Korfmann",
+      "detail": "Wikipedia: the Tübingen Troia excavations, 1988-2005, and the lower town",
+      "url": "https://en.wikipedia.org/wiki/Manfred_Korfmann"
+    },
+    {
+      "id": "wiki_troy",
+      "title": "Troy",
+      "detail": "Wikipedia: site, layers, excavation history",
+      "url": "https://en.wikipedia.org/wiki/Troy"
+    },
+    {
+      "id": "wiki_horse",
+      "title": "Trojan Horse",
+      "detail": "Wikipedia: ancient sources and modern interpretations",
+      "url": "https://en.wikipedia.org/wiki/Trojan_Horse"
+    },
+    {
+      "id": "britannica",
+      "title": "Troy, ancient city",
+      "detail": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Troy-ancient-city-Turkey"
+    },
+    {
+      "id": "cline",
+      "title": "Eric H. Cline, The Trojan War: A Very Short Introduction",
+      "detail": "Oxford University Press, 2013",
+      "url": "https://global.oup.com/academic/product/the-trojan-war-a-very-short-introduction-9780199760275"
+    }
+  ],
+  "moments": [
+    {
+      "date": "c. 1180 BC (legend)",
+      "title": "Ten years of war",
+      "ambience": "dusk",
+      "text": "Troy on its hill above the sea, besieged by a Greek army camped on the beach below.",
+      "narration": "Picture a city on a hill above the sea. Its walls are so strong that an army has camped outside them for ten years and still cannot get in. This is Troy - at least, the Troy of the stories. According to Greek legend, the war began when the Trojan prince Paris took Helen, wife of the Spartan king Menelaus. The Greeks sailed with a thousand ships to bring her back. But a story this old is told by poets, not reporters. As we explore, watch the panel on your right: it will tell you what archaeologists can actually prove - and what is legend.",
+      "focus": [
+        "walls",
+        "citadel",
+        "fleet"
+      ],
+      "sourceIds": [
+        "iliad",
+        "unesco"
+      ],
+      "changes": {
+        "odysseus": {
+          "visible": false
+        },
+        "horse": {
+          "visible": false
+        },
+        "crowd_1": {
+          "visible": false
+        },
+        "crowd_2": {
+          "visible": false
+        },
+        "crowd_3": {
+          "visible": false
+        },
+        "sinon": {
+          "visible": false
+        },
+        "laocoon": {
+          "visible": false
+        },
+        "serpent_1": {
+          "visible": false
+        },
+        "serpent_2": {
+          "visible": false
+        },
+        "cassandra": {
+          "visible": false
+        },
+        "raider_1": {
+          "visible": false
+        },
+        "raider_2": {
+          "visible": false
+        },
+        "fire_1": {
+          "visible": false
+        },
+        "fire_2": {
+          "visible": false
+        },
+        "siege_tower": {
+          "visible": false
+        },
+        "ruins": {
+          "visible": false
+        },
+        "schliemann": {
+          "visible": false
+        },
+        "barrow": {
+          "visible": false
+        },
+        "archaeologist": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "date": "The tenth year (legend)",
+      "title": "A plan made of wood",
+      "ambience": "day",
+      "text": "Odysseus has the Greeks build a giant wooden horse and hide warriors inside it.",
+      "narration": "Force has failed, so the Greeks try a trick. The idea is credited to Odysseus, king of Ithaca, the most cunning of their leaders. They build an enormous wooden horse - a sacred animal to the Trojans - and hide their best warriors inside its hollow belly. Then the rest of the army does something strange: they burn their tents, board their ships and sail away, as if the war is over. Interestingly, Homer's Iliad ends before any of this happens. The horse appears only briefly in his Odyssey, and the full story is told centuries later by the Roman poet Virgil.",
+      "focus": [
+        "odysseus",
+        "horse",
+        "camp"
+      ],
+      "sourceIds": [
+        "odyssey",
+        "aeneid",
+        "iliad"
+      ],
+      "changes": {
+        "odysseus": {
+          "visible": true
+        },
+        "horse": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "Next morning (legend)",
+      "title": "The empty beach",
+      "ambience": "day",
+      "text": "The Greeks are gone. Only the horse remains, and the Trojans come out to look at it.",
+      "narration": "Morning. The Trojans look down from their walls and cannot believe it. The beach is empty. Ten years of war, and the enemy is simply gone. Only one thing remains: a giant wooden horse. The gates open for the first time in years, and people stream out to look at it. Some say it is an offering to the goddess Athena. Others want to burn it, or throw it into the sea. And then soldiers find a Greek, hiding in the reeds.",
+      "focus": [
+        "horse",
+        "crowd",
+        "sinon"
+      ],
+      "sourceIds": [
+        "aeneid"
+      ],
+      "changes": {
+        "ship_1": {
+          "visible": false
+        },
+        "ship_2": {
+          "visible": false
+        },
+        "ship_3": {
+          "visible": false
+        },
+        "tent_1": {
+          "visible": false
+        },
+        "tent_2": {
+          "visible": false
+        },
+        "tent_3": {
+          "visible": false
+        },
+        "campfire": {
+          "visible": false
+        },
+        "odysseus": {
+          "visible": false
+        },
+        "greeks": {
+          "visible": false
+        },
+        "crowd_1": {
+          "visible": true
+        },
+        "crowd_2": {
+          "visible": true
+        },
+        "crowd_3": {
+          "visible": true
+        },
+        "sinon": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "The same day (legend)",
+      "title": "The liar",
+      "ambience": "day",
+      "text": "Sinon claims the horse is a gift to Athena that will protect Troy if it enters the city.",
+      "narration": "His name is Sinon. He tells the Trojans that the Greeks wanted to sacrifice him and that he escaped. The horse, he says, is a gift to Athena - built so big on purpose, so that the Trojans could never bring it into their city. Because if they did, Athena would protect Troy forever. It is a perfect lie: it makes the Trojans want exactly what the Greeks want.",
+      "focus": [
+        "sinon",
+        "horse"
+      ],
+      "sourceIds": [
+        "aeneid"
+      ],
+      "changes": {
+        "sinon": {
+          "offset": [
+            -0.05,
+            0.005
+          ]
+        }
+      }
+    },
+    {
+      "date": "The same day (legend)",
+      "title": "Warnings nobody hears",
+      "ambience": "storm",
+      "text": "Laocoön and Cassandra warn the Trojans. Serpents from the sea kill Laocoön.",
+      "narration": "Not everyone believes him. The priest Laocoön strikes the horse with a spear and warns: beware of Greeks bearing gifts. In Virgil's version, two giant serpents then rise from the sea and kill him and his sons - and the Trojans take it as a sign that he insulted the goddess. The princess Cassandra also warns them. According to the myth, she was cursed to always tell the truth and never be believed.",
+      "focus": [
+        "laocoon",
+        "serpent_1",
+        "cassandra"
+      ],
+      "sourceIds": [
+        "aeneid"
+      ],
+      "changes": {
+        "sinon": {
+          "visible": false
+        },
+        "laocoon": {
+          "visible": true
+        },
+        "serpent_1": {
+          "visible": true
+        },
+        "serpent_2": {
+          "visible": true
+        },
+        "cassandra": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "That night (legend)",
+      "title": "Night",
+      "ambience": "night",
+      "text": "The horse is pulled into the city. At night the warriors climb out, open the gates, and Troy burns.",
+      "narration": "The Trojans tear down part of their own wall to pull the horse inside. They celebrate until late into the night. When the city is asleep, the hatch opens. The warriors climb down, kill the guards and open the gates. The Greek fleet, which had only been hiding behind a nearby island, has sailed back in the dark. Within hours, Troy is burning.",
+      "focus": [
+        "horse",
+        "raiders",
+        "fires"
+      ],
+      "sourceIds": [
+        "aeneid"
+      ],
+      "changes": {
+        "ship_1": {
+          "visible": true
+        },
+        "ship_2": {
+          "visible": true
+        },
+        "ship_3": {
+          "visible": true
+        },
+        "horse": {
+          "offset": [
+            -0.065,
+            -0.02
+          ]
+        },
+        "crowd_1": {
+          "visible": false
+        },
+        "crowd_2": {
+          "visible": false
+        },
+        "crowd_3": {
+          "visible": false
+        },
+        "laocoon": {
+          "visible": false
+        },
+        "serpent_1": {
+          "visible": false
+        },
+        "serpent_2": {
+          "visible": false
+        },
+        "cassandra": {
+          "visible": false
+        },
+        "raider_1": {
+          "visible": true
+        },
+        "raider_2": {
+          "visible": true
+        },
+        "fire_1": {
+          "visible": true
+        },
+        "fire_2": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "Legend or history?",
+      "title": "What was the horse?",
+      "ambience": "fog",
+      "text": "No evidence of a wooden horse has been found. Historians suggest a siege engine, an earthquake - or a story.",
+      "narration": "So - did a wooden horse really exist? Nobody knows. There is no archaeological evidence for it, and historians have suggested other explanations. Maybe the 'horse' was a memory of a siege engine covered in wet horse hides. Maybe it stands for an earthquake - the god Poseidon was linked to both horses and earthquakes. Maybe it was simply a great story. What matters is that the trick has survived for three thousand years. Today, we even call a certain kind of computer virus a Trojan.",
+      "focus": [
+        "horse",
+        "siege_tower"
+      ],
+      "sourceIds": [
+        "wiki_horse",
+        "cline"
+      ],
+      "changes": {
+        "ship_1": {
+          "visible": false
+        },
+        "ship_2": {
+          "visible": false
+        },
+        "ship_3": {
+          "visible": false
+        },
+        "raider_1": {
+          "visible": false
+        },
+        "raider_2": {
+          "visible": false
+        },
+        "fire_1": {
+          "visible": false
+        },
+        "fire_2": {
+          "visible": false
+        },
+        "siege_tower": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "1870s to today",
+      "title": "The real Troy",
+      "ambience": "day",
+      "text": "Excavations at Hisarlik in Turkey found about ten cities on top of each other; one burned around 1180 BC.",
+      "narration": "For a long time, people thought Troy itself was a myth. Then, in the 1870s, the businessman and amateur archaeologist Heinrich Schliemann dug into a hill called Hisarlik in today's Turkey - digging so carelessly that he destroyed parts of the very layers he was looking for. Later excavations found not one city, but around ten, built on top of each other over thousands of years. One of them, called Troy VII, was destroyed around 1180 BC, with signs of fire and fighting. Was that the Troy of the legend? Maybe. The hill is real. The war may be. The horse - we may never know.",
+      "focus": [
+        "ruins",
+        "dig",
+        "archaeologist"
+      ],
+      "sourceIds": [
+        "unesco",
+        "korfmann",
+        "britannica"
+      ],
+      "changes": {
+        "hill": {
+          "visible": false
+        },
+        "citadel": {
+          "visible": false
+        },
+        "walls": {
+          "visible": false
+        },
+        "guard": {
+          "visible": false
+        },
+        "horse": {
+          "visible": false
+        },
+        "reeds": {
+          "visible": false
+        },
+        "siege_tower": {
+          "visible": false
+        },
+        "ruins": {
+          "visible": true
+        },
+        "schliemann": {
+          "visible": true
+        },
+        "barrow": {
+          "visible": true
+        },
+        "archaeologist": {
+          "visible": true
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "text": "A city existed at Hisarlik in Turkey, widely identified as Troy.",
+      "status": "established",
+      "sourceIds": [
+        "unesco",
+        "wiki_troy"
+      ]
+    },
+    {
+      "text": "The site has around ten city layers, Troy I to IX, built over about 4,000 years.",
+      "status": "established",
+      "sourceIds": [
+        "unesco",
+        "korfmann"
+      ]
+    },
+    {
+      "text": "A city layer (Troy VI/VIIa) was destroyed around 1200-1180 BC.",
+      "status": "established",
+      "sourceIds": [
+        "britannica",
+        "wiki_troy"
+      ]
+    },
+    {
+      "text": "That destruction was caused by the war Homer describes.",
+      "status": "disputed",
+      "sourceIds": [
+        "cline",
+        "britannica"
+      ]
+    },
+    {
+      "text": "The war started because Paris took Helen.",
+      "status": "legend",
+      "sourceIds": [
+        "iliad"
+      ]
+    },
+    {
+      "text": "The Greeks hid warriors in a wooden horse.",
+      "status": "legend",
+      "sourceIds": [
+        "odyssey",
+        "aeneid"
+      ]
+    },
+    {
+      "text": "Homer's Iliad does not include the wooden horse; it ends with Hector's funeral.",
+      "status": "established",
+      "sourceIds": [
+        "iliad",
+        "wiki_horse"
+      ]
+    },
+    {
+      "text": "The 'horse' was a siege engine, or a symbol of an earthquake.",
+      "status": "theory",
+      "sourceIds": [
+        "wiki_horse",
+        "cline"
+      ]
+    },
+    {
+      "text": "Schliemann damaged layers with his rough excavation methods.",
+      "status": "established",
+      "sourceIds": [
+        "wiki_troy",
+        "britannica"
+      ]
+    }
+  ]
+}
