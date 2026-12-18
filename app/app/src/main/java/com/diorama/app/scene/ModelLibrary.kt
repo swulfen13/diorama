@@ -53,6 +53,8 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     ASTRONAUT("astronaut", V3(0.008f, 0.0158f, 0.0062f), "Apollo astronaut in a white spacesuit with backpack and gold visor; faces +Z; color is the suit"),
     FLAG("flag", V3(0.012f, 0.02f, 0.0016f), "flag on a pole held out by a horizontal rod (as on the Moon): red and white stripes; color is the canton"),
     SPACECRAFT("spacecraft", V3(0.027f, 0.0096f, 0.013f), "Apollo command and service module (Columbia) in space, lying along X with the cone-shaped capsule at +X; color is the capsule"),
+    CRATER("crater", V3(0.054f, 0.0067f, 0.054f), "moon crater: raised grey rim around a darker floor, with boulders; color is the rim"),
+    CAPSULE("capsule", V3(0.018f, 0.0095f, 0.013f), "Apollo capsule floating after splashdown, with flotation collar and an orange raft; color is the capsule"),
     ;
 
     companion object {
@@ -146,6 +148,8 @@ object ModelLibrary {
             ModelKind.ASTRONAUT -> astronaut()
             ModelKind.FLAG -> flag()
             ModelKind.SPACECRAFT -> spacecraft()
+            ModelKind.CAPSULE -> capsule()
+            ModelKind.CRATER -> crater()
         }
     }.parts
 
@@ -1020,6 +1024,47 @@ object ModelLibrary {
         // High-gain antenna on a boom at the back.
         tube(V3(-0.007f, 0.0015f, -0.003f), V3(-0.009f, 0.0005f, -0.0055f), 0.00015f, 0.00015f, PartColor.STEEL, seg = 3)
         ellipsoid(V3(-0.009f, 0.0009f, -0.0058f), V3(0.0008f, 0.0008f, 0.0004f), PartColor.WHITE, seg = 8, rings = 4)
+    }
+
+    private fun Recipe.capsule() = sculpt {
+        // Apollo capsule after splashdown: cone in its flotation collar, three white uprighting bags on top,
+        // an orange life raft alongside.
+        tube(V3(0f, 0f, 0f), V3(0f, 0.0015f, 0f), 0.006f, 0.006f, PartColor.FLAME, seg = 16)
+        tube(V3(0f, 0.0008f, 0f), V3(0f, 0.0068f, 0f), 0.0048f, 0.0012f, PartColor.MAIN, seg = 16)
+        tube(V3(0f, 0.0068f, 0f), V3(0f, 0.0076f, 0f), 0.0012f, 0.0009f, PartColor.MAIN, seg = 8)
+        for (k in 0 until 3) {
+            val a = 2 * PI.toFloat() * k / 3
+            ellipsoid(V3(cos(a) * 0.001f, 0.0082f, sin(a) * 0.001f), V3(0.0009f, 0.0009f, 0.0009f), PartColor.WHITE, seg = 6, rings = 4)
+        }
+        ellipsoid(V3(-0.0065f, 0.0004f, 0.0f), V3(0.0018f, 0.0004f, 0.0012f), PartColor.FLAME, seg = 8, rings = 4)
+    }
+
+    private fun Recipe.crater() {
+        // Moon crater: a raised rim around a darker floor, revolved from a profile (radius, height).
+        val profile = listOf(0.025f to 0f, 0.021f to 0.0035f, 0.019f to 0.006f, 0.0175f to 0.0046f, 0.0155f to 0.0008f, 0.0f to 0.0003f)
+        val n = 24
+        val rim = mutableListOf<V3>()
+        val floor = mutableListOf<V3>()
+        fun p(r: Float, y: Float, j: Int): V3 {
+            val a = 2 * PI.toFloat() * j / n
+            val wobble = 1f + 0.05f * sin(j * 1.7f) + 0.03f * cos(j * 3.3f)
+            return V3(cos(a) * r * wobble, y, sin(a) * r * wobble)
+        }
+        for (i in 0 until profile.size - 1) {
+            val (r0, y0) = profile[i]; val (r1, y1) = profile[i + 1]
+            val out = if (i == profile.size - 2) floor else rim
+            for (j in 0 until n) {
+                out += p(r0, y0, j); out += p(r1, y1, j + 1); out += p(r0, y0, j + 1)
+                if (r1 > 0f) { out += p(r0, y0, j); out += p(r1, y1, j); out += p(r1, y1, j + 1) }
+            }
+        }
+        mesh(rim, PartColor.MAIN)
+        mesh(floor, PartColor.DARK)
+        // Two boulders thrown out onto the rim.
+        sculpt {
+            ellipsoid(V3(0.02f, 0.0055f, 0.006f), V3(0.0016f, 0.0012f, 0.0014f), PartColor.MAIN, seg = 6, rings = 4)
+            ellipsoid(V3(-0.012f, 0.0055f, -0.0155f), V3(0.0012f, 0.001f, 0.0011f), PartColor.DARK, seg = 6, rings = 4)
+        }
     }
 
     // ---- Geometry helpers (natural coordinates) ----

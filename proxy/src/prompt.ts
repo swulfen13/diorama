@@ -68,6 +68,8 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "astronaut": Apollo astronaut in a white spacesuit with backpack and gold visor, faces +Z. Natural [0.008, 0.0158, 0.0062]. Color = suit.
 - "flag": flag on a pole held out by a horizontal rod (as on the Moon), red and white stripes. Natural [0.012, 0.02, 0.0016]. Color = canton.
 - "spacecraft": Apollo command and service module (Columbia) in space, lying along X, capsule cone at +X. Natural [0.027, 0.0096, 0.013]. Color = capsule.
+- "crater": moon crater, raised rim around a darker floor with boulders. Natural [0.054, 0.0067, 0.054]. Color = rim.
+- "capsule": Apollo capsule floating after splashdown with flotation collar and orange raft. Natural [0.018, 0.0095, 0.013]. Color = capsule.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema
