@@ -30,6 +30,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     POND("pond", V3(0.08f, 0.002f, 0.05f), "flat pond or lake with an irregular shore; color is the water or ice"),
     CITY_WALL("city_wall", V3(0.12f, 0.032f, 0.02f), "stretch of city wall: sloping stone base, battlements, a wooden gate between two towers; front faces +Z; color is the stone"),
     TOWN("town", V3(0.07f, 0.0335f, 0.06f), "ancient town: flat-roofed mudbrick houses around a palace with a red-columned porch facing +Z; color is the house walls"),
+    TENT("tent", V3(0.016f, 0.012f, 0.016f), "ridge tent with poles and an open door flap at +X; color is the canvas"),
     ;
 
     companion object {
@@ -99,6 +100,7 @@ object ModelLibrary {
             ModelKind.POND -> pond()
             ModelKind.CITY_WALL -> cityWall()
             ModelKind.TOWN -> town()
+            ModelKind.TENT -> tent()
         }
     }.parts
 
@@ -461,6 +463,15 @@ object ModelLibrary {
         box(-0.003f, 0.032f, -0.005f, 0.015f, 0.0015f, 0.013f, PartColor.DARK)
         listOf(-0.009f, -0.003f, 0.003f, 0.009f).forEach { x -> cylinder(x, 0.006f, 0.0095f, 0.0022f, 0.016f, PartColor.RED) }
         box(0f, 0.006f, 0.007f, 0.004f, 0.009f, 0.0006f, PartColor.BLACK)
+    }
+
+    private fun Recipe.tent() {
+        // Ridge tent: canvas over a pole at each end, door flap open on the +X end, guy lines to the ground.
+        mesh(prismAlongX(listOf(-0.0072f to 0f, 0.0072f to 0f, 0f to 0.0108f), -0.0072f, 0.0072f), PartColor.MAIN)
+        mesh(tri(V3(0.00725f, 0f, -0.0035f), V3(0.00725f, 0f, 0.0035f), V3(0.00725f, 0.0054f, 0f)), PartColor.DARK)
+        listOf(-0.0074f, 0.0074f).forEach { x -> rod(V3(x, 0f, 0f), V3(x, 0.0118f, 0f), 0.0003f, PartColor.DARK_WOOD) }
+        rod(V3(-0.0074f, 0.0118f, 0f), V3(-0.0078f, 0f, -0.0076f), 0.00012f, PartColor.WHITE)
+        rod(V3(0.0074f, 0.0118f, 0f), V3(0.0078f, 0f, 0.0076f), 0.00012f, PartColor.WHITE)
     }
 
     // ---- Geometry helpers (natural coordinates) ----
