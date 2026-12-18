@@ -22,7 +22,11 @@
       ],
       "color": "#5E6B3F",
       "group": "vesuvius",
-      "info": "Vesuvius lies about 10 km northwest of Pompeii (much closer here). Its slopes were covered with vineyards, and after centuries of quiet few people saw it as a dangerous volcano. Today's cone grew later inside the remains of an older, larger volcano (Monte Somma)."
+      "info": "Vesuvius lies about 10 km northwest of Pompeii (much closer here). Its slopes were covered with vineyards, and after centuries of quiet few people saw it as a dangerous volcano. Today's cone grew later inside the remains of an older, larger volcano (Monte Somma).",
+      "sourceIds": [
+        "eruption",
+        "pompeii"
+      ]
     },
     {
       "id": "eruption_column",
@@ -40,7 +44,10 @@
       "elevation": 0.085,
       "color": "#8C8580",
       "group": "eruption",
-      "info": "Pliny the Younger watched from Misenum, across the bay. He compared the cloud to an umbrella pine: a tall trunk that spread out into branches at the top."
+      "info": "Pliny the Younger watched from Misenum, across the bay. He compared the cloud to an umbrella pine: a tall trunk that spread out into branches at the top.",
+      "sourceIds": [
+        "pliny"
+      ]
     },
     {
       "id": "eruption_cloud",
@@ -58,7 +65,10 @@
       "elevation": 0.145,
       "color": "#6F6A66",
       "group": "eruption",
-      "info": "Wind carried the cloud to the southeast, straight over Pompeii. Pumice and ash rained down on the town for many hours."
+      "info": "Wind carried the cloud to the southeast, straight over Pompeii. Pumice and ash rained down on the town for many hours.",
+      "sourceIds": [
+        "eruption"
+      ]
     },
     {
       "id": "forum",
@@ -74,7 +84,10 @@
         0.05
       ],
       "color": "#D8CFBF",
-      "info": "The forum was the town's main square, closed to carts. Around it stood temples, the basilica (used for law courts and business) and market buildings."
+      "info": "The forum was the town's main square, closed to carts. Around it stood temples, the basilica (used for law courts and business) and market buildings.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "temple_cella",
@@ -91,7 +104,10 @@
       ],
       "color": "#E8E0D0",
       "group": "temple",
-      "info": "The Temple of Jupiter stood on a high podium at the north end of the forum, with Vesuvius behind it. It was badly damaged by the earthquake of AD 62 and apparently still not fully repaired when Vesuvius erupted 17 years later."
+      "info": "The Temple of Jupiter stood on a high podium at the north end of the forum, with Vesuvius behind it. It was badly damaged by the earthquake of AD 62 and apparently still not fully repaired when Vesuvius erupted 17 years later.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "house_1",
@@ -108,7 +124,10 @@
       ],
       "color": "#D9C7A7",
       "group": "houses",
-      "info": "Wealthier families lived in a domus built around an atrium, an open hall with a pool that collected rainwater. Many had painted walls and mosaic floors."
+      "info": "Wealthier families lived in a domus built around an atrium, an open hall with a pool that collected rainwater. Many had painted walls and mosaic floors.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "house_2",
@@ -125,7 +144,10 @@
       ],
       "color": "#E0B98A",
       "group": "houses",
-      "info": "Many houses had small shops (tabernae) facing the street, rented out or run by the household."
+      "info": "Many houses had small shops (tabernae) facing the street, rented out or run by the household.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "house_3",
@@ -142,7 +164,10 @@
       ],
       "color": "#C9A27A",
       "group": "houses",
-      "info": "Bakeries had stone mills turned by donkeys and big brick ovens. Carbonised loaves of bread have been found in Pompeii."
+      "info": "Bakeries had stone mills turned by donkeys and big brick ovens. Carbonised loaves of bread have been found in Pompeii.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "house_4",
@@ -159,7 +184,10 @@
       ],
       "color": "#D8B48F",
       "group": "houses",
-      "info": "Roofs were covered with clay tiles. During the eruption many roofs collapsed under the weight of the falling pumice."
+      "info": "Roofs were covered with clay tiles. During the eruption many roofs collapsed under the weight of the falling pumice.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "house_5",
@@ -176,7 +204,10 @@
       ],
       "color": "#E3CFAE",
       "group": "houses",
-      "info": "Food and drink were sold over masonry counters with jars set into them. Many such counters have been excavated."
+      "info": "Food and drink were sold over masonry counters with jars set into them. Many such counters have been excavated.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "house_6",
@@ -193,7 +224,10 @@
       ],
       "color": "#C4956A",
       "group": "houses",
-      "info": "Pompeii had workshops for cloth (fulleries), pottery and fish sauce (garum), sold across the region."
+      "info": "Pompeii had workshops for cloth (fulleries), pottery and fish sauce (garum), sold across the region.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "cart",
@@ -209,7 +243,10 @@
         0.075
       ],
       "color": "#6B4F35",
-      "info": "Cart wheels wore deep ruts into the stone streets. Raised stepping stones let people cross without stepping into the mud and waste."
+      "info": "Cart wheels wore deep ruts into the stone streets. Raised stepping stones let people cross without stepping into the mud and waste.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "person_1",
@@ -235,6 +272,10 @@
         "Pumice is raining down and it does not stop. The roofs groan under the weight. We are leaving now.",
         null,
         null
+      ],
+      "sourceIds": [
+        "pompeii",
+        "eruption"
       ]
     },
     {
@@ -261,6 +302,9 @@
         "It is dark as night in the middle of the afternoon. I have my lamp and my purse, and we are taking the road out of town.",
         null,
         null
+      ],
+      "sourceIds": [
+        "pompeii"
       ]
     },
     {
@@ -286,6 +330,9 @@
         "The road to the coast is full of people. Some hope to escape by boat, but the boats can hardly get near the shore.",
         null,
         null
+      ],
+      "sourceIds": [
+        "eruption"
       ]
     },
     {
@@ -303,7 +350,11 @@
       ],
       "color": "#4F7A3A",
       "group": "plants",
-      "info": "Gardens and vineyards grew inside and around the town. Archaeologists found root cavities in the ash and have replanted vines where they once grew."
+      "info": "Gardens and vineyards grew inside and around the town. Archaeologists found root cavities in the ash and have replanted vines where they once grew.",
+      "sourceIds": [
+        "pompeii",
+        "park"
+      ]
     },
     {
       "id": "tree_2",
@@ -320,7 +371,10 @@
       ],
       "color": "#4F7A3A",
       "group": "plants",
-      "info": "Root cavities and pollen in the ash show which trees and plants grew in Pompeii's gardens in AD 79."
+      "info": "Root cavities and pollen in the ash show which trees and plants grew in Pompeii's gardens in AD 79.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "sea",
@@ -336,7 +390,10 @@
         0.135
       ],
       "color": "#3D6E8C",
-      "info": "In AD 79 the coast was much closer to Pompeii than today, near the mouth of the river Sarno, and the town served as a port. The eruption pushed the shoreline out."
+      "info": "In AD 79 the coast was much closer to Pompeii than today, near the mouth of the river Sarno, and the town served as a port. The eruption pushed the shoreline out.",
+      "sourceIds": [
+        "pompeii"
+      ]
     },
     {
       "id": "ash_layer",
@@ -353,7 +410,11 @@
       ],
       "color": "#9C968E",
       "group": "ash",
-      "info": "Pompeii was buried under about 4 to 6 metres of pumice and ash. The deposits preserved the town, and even the shapes of its victims, for nearly 1,700 years."
+      "info": "Pompeii was buried under about 4 to 6 metres of pumice and ash. The deposits preserved the town, and even the shapes of its victims, for nearly 1,700 years.",
+      "sourceIds": [
+        "eruption",
+        "pompeii"
+      ]
     },
     {
       "id": "excavators",
@@ -379,34 +440,47 @@
         null,
         null,
         "We dig through metres of hardened ash and find walls, paintings and everyday things. We are not even sure yet which ancient town this is."
+      ],
+      "sourceIds": [
+        "pompeii"
       ]
     }
   ],
   "sources": [
     {
+      "id": "pompeii",
       "title": "Pompeii",
       "detail": "Roman town near Naples, buried by the eruption of Vesuvius in AD 79 and excavated since 1748; now a UNESCO World Heritage Site.",
-      "url": "https://en.wikipedia.org/wiki/Pompeii"
+      "url": "https://en.wikipedia.org/wiki/Pompeii",
+      "status": "established"
     },
     {
+      "id": "eruption",
       "title": "Eruption of Mount Vesuvius in 79 AD",
       "detail": "Phases of the eruption: an eruption column and many hours of pumice fall, followed by pyroclastic surges that reached Pompeii the next morning.",
-      "url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"
+      "url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD",
+      "status": "established"
     },
     {
+      "id": "date",
       "title": "The date is debated",
       "detail": "Manuscripts of Pliny's letter give 24 August AD 79 (used here). A charcoal inscription found in 2018 and finds such as autumn fruit suggest mid-October or later, and many scholars now favour 24 October.",
-      "url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"
+      "url": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD",
+      "status": "disputed"
     },
     {
+      "id": "pliny",
       "title": "Pliny the Younger, letters 6.16 and 6.20 to Tacitus",
       "detail": "The only eyewitness account. He describes the umbrella-pine-shaped cloud and the death of his uncle, Pliny the Elder, who sailed across the bay to help.",
-      "url": "https://en.wikipedia.org/wiki/Pliny_the_Younger"
+      "url": "https://en.wikipedia.org/wiki/Pliny_the_Younger",
+      "status": "established"
     },
     {
+      "id": "park",
       "title": "Archaeological Park of Pompeii",
       "detail": "The official site of the excavations today.",
-      "url": "https://pompeiisites.org/en/"
+      "url": "https://pompeiisites.org/en/",
+      "status": "established"
     }
   ],
   "moments": [
@@ -425,7 +499,11 @@
         "excavation": {
           "visible": false
         }
-      }
+      },
+      "sourceIds": [
+        "date",
+        "pompeii"
+      ]
     },
     {
       "date": "24 August AD 79, about 1 pm",
@@ -442,7 +520,11 @@
             0.0
           ]
         }
-      }
+      },
+      "sourceIds": [
+        "pliny",
+        "eruption"
+      ]
     },
     {
       "date": "24 August AD 79, afternoon and night",
@@ -462,7 +544,10 @@
             0.0
           ]
         }
-      }
+      },
+      "sourceIds": [
+        "eruption"
+      ]
     },
     {
       "date": "25 August AD 79, morning",
@@ -485,7 +570,10 @@
         "plants": {
           "visible": false
         }
-      }
+      },
+      "sourceIds": [
+        "eruption"
+      ]
     },
     {
       "date": "1748",
@@ -496,7 +584,48 @@
         "excavation": {
           "visible": true
         }
-      }
+      },
+      "sourceIds": [
+        "pompeii"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "Vesuvius erupted in AD 79 and buried Pompeii under metres of pumice and ash.",
+      "status": "established",
+      "sourceIds": [
+        "eruption",
+        "pompeii"
+      ]
+    },
+    {
+      "text": "Pliny the Younger watched from Misenum and wrote the only eyewitness account.",
+      "status": "established",
+      "sourceIds": [
+        "pliny"
+      ]
+    },
+    {
+      "text": "Excavations began in 1748; plaster casts of victims were made from 1863.",
+      "status": "established",
+      "sourceIds": [
+        "pompeii"
+      ]
+    },
+    {
+      "text": "The eruption began on 24 August AD 79. Newer finds point to October or later.",
+      "status": "disputed",
+      "sourceIds": [
+        "date"
+      ]
+    },
+    {
+      "text": "Those who stayed were killed by the pyroclastic surges: by the heat, some studies say, others point to suffocation by ash.",
+      "status": "theory",
+      "sourceIds": [
+        "eruption"
+      ]
     }
   ]
 }

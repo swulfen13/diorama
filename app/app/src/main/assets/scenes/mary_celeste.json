@@ -22,7 +22,11 @@
       ],
       "color": "#3B2A1E",
       "group": "mary_celeste",
-      "info": "Built in 1861 in Nova Scotia as the Amazon, renamed Mary Celeste in 1868. A brigantine: square sails on the foremast, fore-and-aft sails on the mainmast. When found, some sails were set and others torn or missing, yet she was seaworthy, with about six months of food and water aboard."
+      "info": "Built in 1861 in Nova Scotia as the Amazon, renamed Mary Celeste in 1868. A brigantine: square sails on the foremast, fore-and-aft sails on the mainmast. When found, some sails were set and others torn or missing, yet she was seaworthy, with about six months of food and water aboard.",
+      "sourceIds": [
+        "found",
+        "cargo"
+      ]
     },
     {
       "id": "mc_cabin",
@@ -40,7 +44,10 @@
       "elevation": 0.0305,
       "color": "#D9D2C3",
       "group": "mary_celeste",
-      "info": "The ship's papers were gone, except the captain's logbook. The last entry, dated 25 November 1872, placed her near Santa Maria island in the Azores."
+      "info": "The ship's papers were gone, except the captain's logbook. The last entry, dated 25 November 1872, placed her near Santa Maria island in the Azores.",
+      "sourceIds": [
+        "timeline"
+      ]
     },
     {
       "id": "mc_lifeboat",
@@ -58,7 +65,11 @@
       "elevation": 0.031,
       "color": "#8B6A47",
       "group": "mary_celeste",
-      "info": "Her single lifeboat was missing. Most likely all ten people left in it. None of them were ever seen again."
+      "info": "Her single lifeboat was missing. Most likely all ten people left in it. None of them were ever seen again.",
+      "sourceIds": [
+        "cargo",
+        "aboard"
+      ]
     },
     {
       "id": "mc_crew_1",
@@ -84,6 +95,9 @@
         null,
         null,
         null
+      ],
+      "sourceIds": [
+        "aboard"
       ]
     },
     {
@@ -110,6 +124,10 @@
         null,
         null,
         null
+      ],
+      "sourceIds": [
+        "aboard",
+        "cargo"
       ]
     },
     {
@@ -128,7 +146,11 @@
       "rotationY": 30,
       "color": "#4A4A52",
       "group": "dei_gratia",
-      "info": "Canadian brigantine under Captain David Morehouse. She left New York about a week after the Mary Celeste, bound for Gibraltar. Her crew found the Mary Celeste on 4 December 1872 and sailed her to Gibraltar to claim salvage."
+      "info": "Canadian brigantine under Captain David Morehouse. She left New York about a week after the Mary Celeste, bound for Gibraltar. Her crew found the Mary Celeste on 4 December 1872 and sailed her to Gibraltar to claim salvage.",
+      "sourceIds": [
+        "found",
+        "salvage_hearing"
+      ]
     },
     {
       "id": "dg_morehouse",
@@ -154,6 +176,10 @@
         "A brigantine off our bow, her sails in disorder and nobody at the wheel. No one answers us. I am sending my first mate across.",
         "Deveau says she is deserted, yet still seaworthy. If we bring her in, we can claim salvage.",
         "We reached Gibraltar on 12 December, a day ahead of Deveau and the Mary Celeste."
+      ],
+      "sourceIds": [
+        "found",
+        "salvage_hearing"
       ]
     },
     {
@@ -180,29 +206,62 @@
         null,
         "Nobody aboard. Over a metre of water in the hold, the lifeboat gone, the papers missing except the log. Yet her cargo and six months of food and water are still here.",
         "With just two seamen I sailed her here to Gibraltar. Now the court will decide on the salvage."
+      ],
+      "sourceIds": [
+        "found",
+        "cargo"
       ]
     }
   ],
   "sources": [
     {
+      "id": "found",
       "title": "Found abandoned on 4 December 1872",
       "detail": "The Canadian brigantine Dei Gratia found the Mary Celeste adrift and deserted in the Atlantic, east of the Azores.",
-      "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "status": "established"
     },
     {
+      "id": "aboard",
       "title": "Ten people were aboard",
       "detail": "Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter Sophia and seven crew. None were ever seen again.",
-      "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "status": "established"
     },
     {
+      "id": "cargo",
       "title": "Cargo intact, lifeboat missing",
       "detail": "She carried 1,701 barrels of denatured alcohol. Her single lifeboat was gone.",
-      "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "status": "established"
     },
     {
+      "id": "timeline",
       "title": "Voyage and salvage timeline",
       "detail": "Departure 7 Nov 1872, last log entry 25 Nov, found 4 Dec, brought to Gibraltar 13 Dec.",
-      "url": "https://en.wikipedia.org/wiki/Mary_Celeste"
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "status": "established"
+    },
+    {
+      "id": "theory_alcohol",
+      "title": "Why they left: theories",
+      "detail": "Nine of the 1,701 barrels were found empty. A popular explanation is that Briggs feared fumes or an explosion from the alcohol and ordered everyone into the lifeboat. Another is that a faulty sounding made him think the ship was sinking.",
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "status": "theory"
+    },
+    {
+      "id": "salvage_hearing",
+      "title": "Salvage hearing in Gibraltar",
+      "detail": "Attorney General Frederick Solly-Flood suspected foul play, by the crew or together with the Dei Gratia's men. No evidence was found, and the salvors were awarded about a sixth of the ship's and cargo's value.",
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "status": "disputed"
+    },
+    {
+      "id": "doyle",
+      "title": "Conan Doyle’s story, 1884",
+      "detail": "Arthur Conan Doyle's short story “J. Habakuk Jephson's Statement” made the “Marie Celeste” famous. Fiction and retellings added myths, such as meals left untouched on the table, that the boarding party never reported.",
+      "url": "https://en.wikipedia.org/wiki/J._Habakuk_Jephson%27s_Statement",
+      "status": "legend"
     }
   ],
   "moments": [
@@ -224,7 +283,11 @@
         "dg_deveau": {
           "visible": false
         }
-      }
+      },
+      "sourceIds": [
+        "timeline",
+        "aboard"
+      ]
     },
     {
       "date": "25 November 1872",
@@ -238,7 +301,10 @@
             0.0
           ]
         }
-      }
+      },
+      "sourceIds": [
+        "timeline"
+      ]
     },
     {
       "date": "4 December 1872",
@@ -268,7 +334,11 @@
         "mc_crew_2": {
           "visible": false
         }
-      }
+      },
+      "sourceIds": [
+        "found",
+        "cargo"
+      ]
     },
     {
       "date": "4 December 1872",
@@ -285,7 +355,11 @@
         "dg_deveau": {
           "visible": true
         }
-      }
+      },
+      "sourceIds": [
+        "found",
+        "cargo"
+      ]
     },
     {
       "date": "13 December 1872",
@@ -305,7 +379,63 @@
             -0.03
           ]
         }
-      }
+      },
+      "sourceIds": [
+        "timeline",
+        "salvage_hearing"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "She was found adrift and deserted on 4 December 1872.",
+      "status": "established",
+      "sourceIds": [
+        "found"
+      ]
+    },
+    {
+      "text": "None of the ten people aboard were ever seen again.",
+      "status": "established",
+      "sourceIds": [
+        "aboard"
+      ]
+    },
+    {
+      "text": "Her cargo of alcohol was almost intact; her only lifeboat was missing.",
+      "status": "established",
+      "sourceIds": [
+        "cargo",
+        "theory_alcohol"
+      ]
+    },
+    {
+      "text": "The crew left in the lifeboat because the captain feared the alcohol cargo might explode.",
+      "status": "theory",
+      "sourceIds": [
+        "theory_alcohol"
+      ]
+    },
+    {
+      "text": "A faulty sounding made the captain believe the ship was sinking.",
+      "status": "theory",
+      "sourceIds": [
+        "theory_alcohol"
+      ]
+    },
+    {
+      "text": "The Dei Gratia's crew were involved in foul play.",
+      "status": "disputed",
+      "sourceIds": [
+        "salvage_hearing"
+      ]
+    },
+    {
+      "text": "A half-eaten breakfast was still on the table.",
+      "status": "legend",
+      "sourceIds": [
+        "doyle"
+      ]
     }
   ]
 }

@@ -25,6 +25,8 @@ data class ScenePlan(
     val sources: List<PlanSource> = emptyList(),
     /** Points on the timeline, in order. Empty = static scene. */
     val moments: List<Moment> = emptyList(),
+    /** Optional fact check: key statements with their [FactStatus] and the sources behind them. */
+    val claims: List<Claim> = emptyList(),
 ) {
     companion object {
         const val FORMAT_VERSION = 1
@@ -33,6 +35,7 @@ data class ScenePlan(
         const val MAX_INFO_LENGTH = 400
         const val MAX_SPEECH_LENGTH = 200
         const val MAX_SPEAKER_LENGTH = 80
+        const val MAX_CLAIM_LENGTH = 200
     }
 }
 
@@ -76,6 +79,8 @@ data class SceneObject(
      * entry 0 is the line. See [Speech].
      */
     val speech: List<String?> = emptyList(),
+    /** Ids of the [PlanSource]s that back [info]; shown as markers like "[1]". */
+    val sourceIds: List<String> = emptyList(),
 ) {
     /** The built-in model kind, or null for primitives and asset models. Valid after [ScenePlanParser.validate]. */
     val modelKind: ModelKind? get() = model?.let { ModelKind.fromId(it) }
@@ -90,6 +95,8 @@ data class Moment(
     val changes: Map<String, ObjectChange> = emptyMap(),
     /** Mood of the scene at this moment (an [Ambience] id: day, dusk, night, storm, fog, ash, darkness). */
     val ambience: String = Ambience.DEFAULT.id,
+    /** Ids of the [PlanSource]s that back [text]. */
+    val sourceIds: List<String> = emptyList(),
 )
 
 /**
@@ -111,9 +118,22 @@ enum class Shape {
 
 @Serializable
 data class PlanSource(
+    /** Optional id that objects, moments and claims use to cite this source (see [Citations]). */
+    val id: String = "",
     val title: String,
     val detail: String = "",
     val url: String = "",
+    /** How well established what this source supports is: a [FactStatus] id, default "established". */
+    val status: String = FactStatus.DEFAULT.id,
+)
+
+/** One statement of the fact check, e.g. a popular theory or a legend, with the sources behind it. */
+@Serializable
+data class Claim(
+    val text: String,
+    /** A [FactStatus] id, default "established". */
+    val status: String = FactStatus.DEFAULT.id,
+    val sourceIds: List<String> = emptyList(),
 )
 
 /** RGBA color in 0..1, parsed from "#RRGGBB" or "#RRGGBBAA". */
@@ -198,10 +218,38 @@ object ScenePlanParser {
             }
             errors += validateSpeech(plan, obj, at)
         }
+        errors += validateSources(plan)
         // Moment positions are only meaningful once every object itself is valid.
         if (errors.isEmpty()) errors += validateMoments(plan)
         return errors
     }
+
+    private fun validateSources(plan: ScenePlan): List<String> {
+        val errors = mutableListOf<String>()
+        val ids = mutableSetOf<String>()
+        plan.sources.forEachIndexed { i, source ->
+            val at = "source ${i + 1} '${source.title}'"
+            if (source.id.isNotEmpty() && !ids.add(source.id)) errors += "$at: duplicate source id '${source.id}'"
+            if (FactStatus.fromId(source.status) == null) errors += "$at: ${unknownStatus(source.status)}"
+        }
+        fun checkRefs(at: String, refs: List<String>) {
+            refs.filter { it !in ids }.forEach { errors += "$at: unknown source id '$it'" }
+        }
+        plan.objects.forEach { checkRefs("object '${it.id}'", it.sourceIds) }
+        plan.moments.forEachIndexed { i, moment -> checkRefs("moment ${i + 1} '${moment.title}'", moment.sourceIds) }
+        plan.claims.forEachIndexed { i, claim ->
+            val at = "claim ${i + 1}"
+            if (claim.text.isBlank()) errors += "$at: empty text"
+            if (claim.text.length > ScenePlan.MAX_CLAIM_LENGTH) {
+                errors += "$at: text is longer than ${ScenePlan.MAX_CLAIM_LENGTH} characters"
+            }
+            if (FactStatus.fromId(claim.status) == null) errors += "$at: ${unknownStatus(claim.status)}"
+            checkRefs(at, claim.sourceIds)
+        }
+        return errors
+    }
+
+    private fun unknownStatus(id: String) = "unknown status '$id' (known: ${FactStatus.ids.joinToString()})"
 
     private fun validateSpeech(plan: ScenePlan, obj: SceneObject, at: String): List<String> {
         val errors = mutableListOf<String>()
