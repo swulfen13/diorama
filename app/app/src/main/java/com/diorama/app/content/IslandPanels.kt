@@ -42,9 +42,10 @@ val HoloCyan = Color(0xFF5BE6FF)
 val HoloTeal = Color(0xFF0E93BA)
 
 /**
- * The console in front of the hologram island, on frosted glass: the current moment, the timeline slider
- * with Play, and one row of icon buttons (smaller, bigger, turn, walk in, reset, main window, leave).
- * It replaces the main window while the island is open.
+ * The console in front of the hologram island, on frosted glass: the current moment's date and title in
+ * large type (the narrator's words while the tour plays), the timeline slider with Play, and a few small
+ * icon buttons (smaller, bigger, walk in, main window, leave). It replaces the main window while the island
+ * is open; turning works by dragging the island itself.
  */
 @Composable
 fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit) {
@@ -55,33 +56,31 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
     val walkedIn = zoom >= IslandLayout.WALK_IN_ZOOM
 
     Column(
-        modifier = Modifier.width(660.dp).padding(horizontal = 28.dp, vertical = 22.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.width(820.dp).padding(horizontal = 36.dp, vertical = 26.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (moments.size >= 2) {
             val index = Timeline.nearestMoment(moments.size, position)
             val current = moments[index]
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Dot()
                 Text(
                     text = current.date.uppercase(),
-                    style = PicoTheme.typography.labelMedium,
+                    style = PicoTheme.typography.labelLarge,
                     color = HoloTeal,
                 )
                 Spacer(Modifier.weight(1f))
                 Text(
                     text = stringResource(R.string.moment_counter, index + 1, moments.size),
-                    style = PicoTheme.typography.labelMedium,
+                    style = PicoTheme.typography.labelLarge,
                     color = PicoTheme.colorScheme.labelTertiary,
                 )
             }
-            Text(text = current.title, style = PicoTheme.typography.titleMedium, color = PicoTheme.colorScheme.labelPrimary)
-            Text(
-                text = tour.narration ?: Citations.cite(plan, current.text, current.sourceIds),
-                style = PicoTheme.typography.bodyMedium,
-                color = PicoTheme.colorScheme.labelSecondary,
-            )
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = current.title, style = PicoTheme.typography.titleLarge, color = PicoTheme.colorScheme.labelPrimary)
+            tour.narration?.let {
+                Text(text = it, style = PicoTheme.typography.bodyLargeMultiline, color = PicoTheme.colorScheme.labelSecondary)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ConsoleIcon(
                     icon = if (tour.playing) R.drawable.ic_pause else R.drawable.ic_play,
                     label = stringResource(if (tour.playing) R.string.stop_tour else R.string.play_tour),
@@ -97,27 +96,21 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
                         TimelineState.position.value = Timeline.nearestMoment(moments.size, TimelineState.position.value).toFloat()
                     },
                 )
+                ConsoleIcon(R.drawable.ic_zoom_out, stringResource(R.string.island_smaller), enabled = zoom > IslandLayout.MIN_ZOOM, small = true) {
+                    IslandState.zoomBy(1f / IslandLayout.ZOOM_STEP)
+                }
+                ConsoleIcon(R.drawable.ic_zoom_in, stringResource(R.string.island_bigger), enabled = zoom < IslandLayout.MAX_ZOOM, small = true) {
+                    IslandState.zoomBy(IslandLayout.ZOOM_STEP)
+                }
+                ConsoleIcon(
+                    icon = if (walkedIn) R.drawable.ic_float else R.drawable.ic_walk,
+                    label = stringResource(if (walkedIn) R.string.island_float else R.string.island_walk_in),
+                    small = true,
+                    onClick = IslandState::toggleWalkIn,
+                )
+                ConsoleIcon(R.drawable.ic_menu, stringResource(R.string.island_menu), small = true, onClick = onToggleMenu)
+                ConsoleIcon(R.drawable.ic_exit, stringResource(R.string.leave_island), small = true, onClick = onLeave)
             }
-        }
-        // Thin divider between the story and the island controls.
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.12f)))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            ConsoleIcon(R.drawable.ic_zoom_out, stringResource(R.string.island_smaller), enabled = zoom > IslandLayout.MIN_ZOOM) {
-                IslandState.zoomBy(1f / IslandLayout.ZOOM_STEP)
-            }
-            ConsoleIcon(R.drawable.ic_zoom_in, stringResource(R.string.island_bigger), enabled = zoom < IslandLayout.MAX_ZOOM) {
-                IslandState.zoomBy(IslandLayout.ZOOM_STEP)
-            }
-            ConsoleIcon(R.drawable.ic_turn, stringResource(R.string.island_turn)) { IslandState.turnBy(IslandLayout.TURN_STEP) }
-            ConsoleIcon(
-                icon = if (walkedIn) R.drawable.ic_float else R.drawable.ic_walk,
-                label = stringResource(if (walkedIn) R.string.island_float else R.string.island_walk_in),
-                onClick = IslandState::toggleWalkIn,
-            )
-            ConsoleIcon(R.drawable.ic_reset, stringResource(R.string.island_reset), onClick = IslandState::reset)
-            Spacer(Modifier.weight(1f))
-            ConsoleIcon(R.drawable.ic_menu, stringResource(R.string.island_menu), onClick = onToggleMenu)
-            ConsoleIcon(R.drawable.ic_exit, stringResource(R.string.leave_island), onClick = onLeave)
         }
     }
 }
@@ -192,11 +185,18 @@ private fun Dot() {
 
 /** Round icon button with a tooltip naming the action; [accent] fills it with the hologram color (Play). */
 @Composable
-private fun ConsoleIcon(icon: Int, label: String, enabled: Boolean = true, accent: Boolean = false, onClick: () -> Unit) {
+private fun ConsoleIcon(
+    icon: Int,
+    label: String,
+    enabled: Boolean = true,
+    accent: Boolean = false,
+    small: Boolean = false,
+    onClick: () -> Unit,
+) {
     IconButton(
         onClick = onClick,
         enabled = enabled,
-        size = IconButtonDefaults.Regular,
+        size = if (small) IconButtonDefaults.Small else IconButtonDefaults.Regular,
         colors = if (accent) IconButtonDefaults.iconButtonColors(HoloTeal, Color.White) else IconButtonDefaults.iconButtonColors(),
         modifier = Modifier.tooltip(text = label),
     ) {
