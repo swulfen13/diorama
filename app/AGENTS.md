@@ -13,7 +13,10 @@ Scene plan -> three windows:
   `scene/ModelLibrary.kt`: brigantine, rowboat, house, temple, volcano, person, cart, tree) are one root Entity at the
   object's center with an Interactable + collision box over the whole `size`, and one child Entity per part (unit
   box/sphere/cylinder scaled, rods rotated with a quaternion, custom meshes via `MeshModel` with normals/tangents/UVs/colors –
-  `RawMesh` without them rendered garbage colors). Part colors: MAIN = plan color, DARK/LIGHT shades, fixed sail/wood/roof….
+  `RawMesh` without them rendered garbage colors). `regiment` and `horseman` are sculpted (`Recipe.sculpt { … }`:
+  ellipsoids, tapered tubes, boxes, X-lofts, two-sided cloth) and merged into one mesh per color with smooth per-vertex
+  normals (`PartShape.Mesh.normals`, CCW outward; stretched by the inverse scale) – ~7 entities per regiment instead of ~100.
+  Part colors: MAIN = plan color, DARK/LIGHT shades, fixed sail/wood/roof….
   Selection tints all parts toward gold. Boxes/spheres are placed directly; `shape: model` objects are loaded with
   `Entity.loadSuspend`, scaled to their planned footprint, stood on the base via visual bounds and given a collision box
   (code path still not exercised by an example plan). `fitIntoView` scales the whole scene to 85 % of the SpatialView. Log tag `DioramaScene`.
@@ -32,9 +35,14 @@ Scene plan -> three windows:
 - **Figures speak** (`scene/Speech.kt`, `content/FigureVoice.kt`): optional per-object `speaker` + `speech` (array aligned
   with `moments`, null/"" = silent, ≤200 chars, not more entries than moments). `Speech.lineAt(plan, resolved, id, t)` (pure,
   unit-tested) = line at the nearest moment, null while the object is hidden. `FigureVoice` (started in `SpatialApplication`)
-  derives `line` from plan + `SelectionState` + `TimelineState` and reads it with `android.speech.tts.TextToSpeech`
-  (QUEUE_FLUSH; stops on null line / voice off). The emulator has no TTS engine: init fails with -1, logged as
-  `FigureVoice: TextToSpeech init failed`, UI shows text only. Bubble: `SpatialView(attachments = { AttachmentPanel("speech",
+  derives `line` from plan + `SelectionState` + `TimelineState` and speaks it: a recorded clip
+  `assets/voice/<VoiceKey.of(text)>.mp3` (first 16 hex of SHA-1 over the trimmed text) via `MediaPlayer` if bundled, else
+  `android.speech.tts.TextToSpeech` (QUEUE_FLUSH; stops on null line / voice off). Clips come from
+  `../tools/voice/generate_voices.py` (Chatterbox in `C:\Users\Admin\claude projekts\tools\tts-chatterbox\.venv`, one
+  cloned Kokoro voice per object id in `CAST`, narrator am_onyx; skips existing clips, `--force` remakes) and are checked by
+  `check_voices.py` (local Whisper, `--delete` drops mismatches). Changing a narration or line text needs a new clip
+  (otherwise TTS). The emulator has no TTS engine (init -1, `FigureVoice: TextToSpeech init failed`) but plays the clips;
+  logs `FigureVoice: N recorded voice clips` and `Playing clip <key> for <id> (ms)`. Bubble: `SpatialView(attachments = { AttachmentPanel("speech",
   AttachmentPanelStyle(Material.Regular, 20.dp), alignment = BOTTOM_CENTER) })`; the panel entity is a child of the
   unscaled `placementOwner` (not `fittedRoot`, so text keeps its size), placed by `DioramaSceneState.placeBubble` at the
   figure's top (visual bounds in owner space) and the scene's front edge z. InfoCard shows the quote + speaker + voice toggle.
@@ -50,7 +58,8 @@ Scene plan -> three windows:
 - **Narrator tour** (`scene/Tour.kt` pure schedule, `content/NarratorTour.kt` player): moments have optional `narration`
   (≤300 chars; missing = "title. text") and `focus` (object/group ids, validated; groups expand to members, hidden ones are
   skipped). Per moment: ease `TimelineState.position` there (`Tour.MOVE_MS` 3 s cubic ease-in-out, 33 ms frames), then
-  `FigureVoice.narrate` (suspends until `UtteranceProgressListener.onDone`; false without engine / voice off / interrupted)
+  `FigureVoice.narrate` (suspends until the clip's completion or `UtteranceProgressListener.onDone`; false without clip and
+  engine / voice off / interrupted)
   while `Tour.highlightAt` cycles the focus steps (2.5 s each); without speech the stop lasts `Tour.dwellMs` (reading time
   60 ms/char, min 4 s), then a 0.6 s pause. `NarratorTour.status` (playing, moment, subtitle `narration`, `highlightIds`) drives
   the Play/Stop button + subtitle in `TimelinePanel` and the highlight in `DioramaPage` (a tapped object wins). Stop triggers:
