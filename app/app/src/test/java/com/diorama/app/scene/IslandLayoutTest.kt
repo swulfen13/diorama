@@ -135,4 +135,46 @@ class IslandLayoutTest {
         val close = IslandLayout.movedConsole(start, -start.x, 0f, -start.z)
         assertEquals(IslandLayout.CONSOLE_MIN_DISTANCE, kotlin.math.hypot(close.x, close.z), 1e-4f)
     }
+
+    @Test
+    fun noWallsKeepsTheIslandStraightAhead() {
+        assertEquals(IslandLayout.HOME, IslandLayout.clearSpot(emptyList()))
+        // A wall far away does not move it either.
+        assertEquals(IslandLayout.HOME, IslandLayout.clearSpot(listOf(IslandLayout.Wall(-3f, -3f, 3f, -3f))))
+    }
+
+    @Test
+    fun wallAheadMovesTheIslandOutOfIt() {
+        // The user faces a wall 1.2 m ahead that is only 2 m wide: the island at 1.1 m would stand in it.
+        val wall = IslandLayout.Wall(-1f, -1.2f, 1f, -1.2f)
+        assertFalse(IslandLayout.isClear(IslandLayout.HOME, listOf(wall)))
+        val spot = IslandLayout.clearSpot(listOf(wall))
+        assertTrue("$spot", IslandLayout.isClear(spot, listOf(wall)))
+        assertTrue(IslandLayout.distanceToWall(spot.x, spot.z, wall) >= IslandLayout.radiusAt(1f) + IslandLayout.WALL_MARGIN)
+        assertTrue("not behind the user: $spot", spot.z < 0.5f)
+    }
+
+    @Test
+    fun wideWallAheadTurnsTheIslandToTheFreeSide() {
+        // A long wall 0.9 m ahead and one 0.7 m to the left: the island goes to the right.
+        val walls = listOf(IslandLayout.Wall(-5f, -0.9f, 5f, -0.9f), IslandLayout.Wall(-0.7f, -5f, -0.7f, 5f))
+        val spot = IslandLayout.clearSpot(walls)
+        assertTrue("$spot", IslandLayout.isClear(spot, walls))
+        assertTrue("right of the user: $spot", spot.x > 0.5f)
+    }
+
+    @Test
+    fun spotBehindAWallIsNotClear() {
+        val wall = IslandLayout.Wall(-0.2f, -0.4f, 0.2f, -0.4f)
+        assertTrue(IslandLayout.behindWall(0f, -1.1f, wall))
+        assertFalse(IslandLayout.behindWall(1f, -1.1f, wall))
+    }
+
+    @Test
+    fun consoleAndInfoFollowAMovedIsland() {
+        val spot = IslandLayout.Spot(1.1f, 0f)
+        val c = IslandLayout.consolePose(1f, spot)
+        assertTrue("console between user and island: $c", c.x > 0f && c.x < 1.1f && kotlin.math.abs(c.z) < 1e-4f)
+        assertEquals(-90f, spot.facingYaw, 1e-3f)
+    }
 }
