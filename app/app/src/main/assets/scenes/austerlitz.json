@@ -464,46 +464,6 @@
       ]
     },
     {
-      "id": "smoke_guns",
-      "label": "Gun smoke",
-      "shape": "sphere",
-      "size": [
-        0.03,
-        0.03,
-        0.03
-      ],
-      "elevation": 0.012,
-      "color": "#D8D4CCAA",
-      "position": [
-        -0.06,
-        -0.065
-      ],
-      "info": "Black-powder guns and muskets covered the battlefield in thick white smoke within minutes.",
-      "sourceIds": [
-        "britannica"
-      ]
-    },
-    {
-      "id": "smoke_ice",
-      "label": "Smoke over the ponds",
-      "shape": "sphere",
-      "size": [
-        0.034,
-        0.034,
-        0.034
-      ],
-      "elevation": 0.01,
-      "color": "#CFCBC2AA",
-      "position": [
-        0.06,
-        0.1
-      ],
-      "info": "Smoke from the bombardment drifting over the ponds as the Allied left wing tried to escape.",
-      "sourceIds": [
-        "wiki"
-      ]
-    },
-    {
       "id": "kutuzov",
       "label": "Mikhail Kutuzov",
       "model": "horseman",
@@ -869,12 +829,6 @@
         },
         "fr_guns_ice": {
           "visible": false
-        },
-        "smoke_guns": {
-          "visible": false
-        },
-        "smoke_ice": {
-          "visible": false
         }
       }
     },
@@ -904,9 +858,6 @@
           "visible": true
         },
         "fr_soldier": {
-          "visible": true
-        },
-        "smoke_guns": {
           "visible": true
         }
       }
@@ -1001,9 +952,6 @@
         "fr_guns_ice": {
           "visible": true
         },
-        "smoke_ice": {
-          "visible": true
-        },
         "ru_cavalry": {
           "offset": [
             -0.02,
@@ -1043,12 +991,6 @@
           "visible": false
         },
         "ru_command": {
-          "visible": false
-        },
-        "smoke_guns": {
-          "visible": false
-        },
-        "smoke_ice": {
           "visible": false
         },
         "fr_cavalry": {
