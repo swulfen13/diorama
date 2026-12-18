@@ -1,0 +1,1218 @@
+{
+  "version": 1,
+  "title": "Titanic: The Last Night",
+  "summary": "The sinking of the RMS Titanic, 14-15 April 1912, from the ice warnings to the discovery of the wreck in 1985.",
+  "origin": "Hand-written example plan (miniature models, people enlarged, distances not to scale). People speak imagined lines based on testimony and survivors' accounts. Light and sky are a mood for each moment.",
+  "ground": {
+    "color": "#1E3448"
+  },
+  "objects": [
+    {
+      "id": "titanic",
+      "label": "RMS Titanic",
+      "model": "liner",
+      "size": [
+        0.2,
+        0.05,
+        0.025
+      ],
+      "position": [
+        0.0,
+        0.0
+      ],
+      "color": "#1A1A1C",
+      "info": "The largest moving object ever built: 269 m long, 46,000 tons. On her first voyage, Southampton to New York, with more than 2,200 people on board. 20 lifeboats - room for about 1,178 people, about half. That was legal in 1912.",
+      "sourceIds": [
+        "britannica",
+        "inquiry_br"
+      ]
+    },
+    {
+      "id": "third_class",
+      "label": "Third-class passenger",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.075,
+        0.0
+      ],
+      "elevation": 0.016,
+      "color": "#7A5C3E",
+      "info": "Hundreds of emigrants travelled in third class, hoping for a new life in America. Their words here are imagined.",
+      "speaker": "A third-class passenger (imagined)",
+      "speech": [
+        "Five more days and we'll see New York. My brother says there is work for everyone.",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "smith",
+      "label": "Captain Edward Smith",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        0.041,
+        0.0
+      ],
+      "elevation": 0.0295,
+      "color": "#1F2A44",
+      "info": "Captain Edward Smith, 62, one of the White Star Line's most experienced captains. He went down with his ship.",
+      "sourceIds": [
+        "britannica",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "phillips",
+      "label": "Jack Phillips, radio operator",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.022,
+        0.0
+      ],
+      "elevation": 0.0285,
+      "color": "#3C4A5C",
+      "info": "Senior wireless operator Jack Phillips, 25. That evening he was busy sending passengers' private telegrams to the station at Cape Race. He kept sending distress calls almost until the end and died in the sinking.",
+      "speaker": "Jack Phillips, senior radio operator (imagined, based on a reported reply)",
+      "speech": [
+        null,
+        "Shut up, I'm busy - I'm working Cape Race!",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "inquiry_us",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "warning_1",
+      "label": "Ice warning",
+      "shape": "box",
+      "size": [
+        0.012,
+        0.0006,
+        0.008
+      ],
+      "position": [
+        -0.04,
+        -0.04
+      ],
+      "elevation": 0.06,
+      "color": "#F2EEDD",
+      "group": "warnings",
+      "info": "On 14 April several ships radioed ice warnings, among them the Caronia, Baltic, Amerika, Mesaba and Californian. Not all of them reached the bridge.",
+      "sourceIds": [
+        "inquiry_br",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "warning_2",
+      "label": "Ice warning",
+      "shape": "box",
+      "size": [
+        0.012,
+        0.0006,
+        0.008
+      ],
+      "position": [
+        0.0,
+        -0.05
+      ],
+      "elevation": 0.072,
+      "color": "#F2EEDD",
+      "group": "warnings",
+      "info": "Mesaba, 9:40 p.m.: 'Saw much heavy pack ice and great number large icebergs, also field ice.' This warning apparently never reached the bridge.",
+      "sourceIds": [
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "fleet",
+      "label": "Lookout Frederick Fleet",
+      "model": "person",
+      "size": [
+        0.0045,
+        0.009,
+        0.0025
+      ],
+      "position": [
+        0.0684,
+        0.0
+      ],
+      "elevation": 0.0385,
+      "color": "#2B2B2B",
+      "info": "Frederick Fleet in the crow's nest. The lookouts had no binoculars: the key to their locker had stayed with an officer who left the ship before the voyage. Whether binoculars would have helped is debated.",
+      "speaker": "Frederick Fleet, lookout (imagined, based on his testimony)",
+      "speech": [
+        null,
+        null,
+        "Iceberg, right ahead!",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "inquiry_us",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "iceberg",
+      "label": "The iceberg",
+      "model": "iceberg",
+      "size": [
+        0.05,
+        0.04,
+        0.036
+      ],
+      "position": [
+        0.085,
+        0.045
+      ],
+      "color": "#DCEEF5",
+      "info": "The iceberg scraped along the starboard (right) side below the waterline for about 10 seconds. The night was clear and the sea flat - with no waves breaking at its base, the ice was very hard to see.",
+      "sourceIds": [
+        "inquiry_br",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "andrews",
+      "label": "Thomas Andrews",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        0.022,
+        0.0
+      ],
+      "elevation": 0.0285,
+      "color": "#5A4A3A",
+      "info": "Thomas Andrews, the ship's designer, inspected the damage and told the captain the ship would sink within about an hour to an hour and a half. He died in the sinking. His words here are imagined.",
+      "speaker": "Thomas Andrews, the ship's designer (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        "She is going to sink, Captain. It is a mathematical certainty.",
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "wiki_sinking",
+        "lord"
+      ]
+    },
+    {
+      "id": "flooding",
+      "label": "Flooded compartments",
+      "shape": "box",
+      "size": [
+        0.06,
+        0.008,
+        0.003
+      ],
+      "position": [
+        0.055,
+        0.0135
+      ],
+      "elevation": 0.001,
+      "color": "#2E8BC0",
+      "info": "The ship could stay afloat with four of her forward compartments flooded. At least five were open to the sea. The bulkheads did not reach high enough: water spilled over from one compartment into the next.",
+      "sourceIds": [
+        "inquiry_br",
+        "britannica"
+      ]
+    },
+    {
+      "id": "sinking",
+      "label": "Titanic sinking",
+      "model": "sinking_liner",
+      "size": [
+        0.2,
+        0.07,
+        0.025
+      ],
+      "position": [
+        0.0,
+        0.0
+      ],
+      "color": "#1A1A1C",
+      "info": "The bow slowly goes down. Distress rockets go up, the radio sends 'CQD' and the new signal 'SOS'. The first lifeboats leave half empty: many passengers do not believe the ship is in danger.",
+      "sourceIds": [
+        "inquiry_us",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "smith_late",
+      "label": "Captain Edward Smith",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        0.046,
+        0.0
+      ],
+      "elevation": 0.023,
+      "color": "#1F2A44",
+      "info": "Survivors later reported different last words of Captain Smith; none can be confirmed. His words here are imagined from one of those reports.",
+      "speaker": "Captain Edward Smith (imagined, from an unconfirmed report)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        "Well, boys, do your best for the women and children, and look out for yourselves.",
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "lord",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "rocket",
+      "label": "Distress rocket",
+      "shape": "sphere",
+      "size": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "position": [
+        -0.01,
+        -0.02
+      ],
+      "elevation": 0.12,
+      "color": "#FFF4C2",
+      "info": "Titanic fired eight white distress rockets. Officers on the Californian saw rockets but did not wake their radio operator.",
+      "sourceIds": [
+        "inquiry_br",
+        "californian"
+      ]
+    },
+    {
+      "id": "boat_1",
+      "label": "Lifeboat",
+      "model": "rowboat",
+      "size": [
+        0.03,
+        0.0065,
+        0.012
+      ],
+      "position": [
+        -0.04,
+        0.05
+      ],
+      "color": "#F0EEE8",
+      "group": "boats",
+      "info": "Lifeboat 7, the first to leave, carried only about 28 people - it had room for 65.",
+      "sourceIds": [
+        "inquiry_us",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "passenger",
+      "label": "First-class passenger",
+      "model": "person",
+      "size": [
+        0.0045,
+        0.009,
+        0.0025
+      ],
+      "position": [
+        -0.04,
+        0.05
+      ],
+      "elevation": 0.003,
+      "color": "#7B2E4A",
+      "info": "Many first-class passengers at first refused to leave the warm, brightly lit ship for a small boat on the black sea. Her words here are imagined.",
+      "speaker": "A first-class passenger (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        "Leave the ship? For a little wooden boat? On a night like this?",
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "lord"
+      ]
+    },
+    {
+      "id": "boat_2",
+      "label": "Lifeboat",
+      "model": "rowboat",
+      "size": [
+        0.03,
+        0.0065,
+        0.012
+      ],
+      "position": [
+        0.03,
+        0.06
+      ],
+      "color": "#F0EEE8",
+      "group": "boats",
+      "info": "'Women and children first': on the port side officers let only women and children into the boats; on the starboard side men were allowed in when there was room.",
+      "sourceIds": [
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "boat_3",
+      "label": "Lifeboat",
+      "model": "rowboat",
+      "size": [
+        0.03,
+        0.0065,
+        0.012
+      ],
+      "position": [
+        -0.1,
+        0.045
+      ],
+      "color": "#F0EEE8",
+      "group": "boats",
+      "info": "Of the lifeboats near the sinking ship, only very few went back for people in the water.",
+      "sourceIds": [
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "californian",
+      "label": "SS Californian",
+      "model": "steamer",
+      "size": [
+        0.06,
+        0.022,
+        0.009
+      ],
+      "position": [
+        -0.11,
+        -0.125
+      ],
+      "color": "#202022",
+      "info": "The Californian had stopped for the night in the ice, perhaps 10 to 20 miles away. Her radio operator had gone to bed. The 1912 inquiries blamed her captain; a 1992 reappraisal was more nuanced.",
+      "sourceIds": [
+        "californian",
+        "inquiry_br"
+      ]
+    },
+    {
+      "id": "carpathia",
+      "label": "RMS Carpathia",
+      "model": "steamer",
+      "size": [
+        0.09,
+        0.033,
+        0.013
+      ],
+      "position": [
+        0.06,
+        -0.075
+      ],
+      "color": "#1E1E20",
+      "info": "The Carpathia heard the distress call almost 60 miles away. Her captain, Arthur Rostron, turned her around at full speed through the ice. She arrived at about 4 a.m. and took on about 700 survivors.",
+      "sourceIds": [
+        "inquiry_us",
+        "britannica"
+      ]
+    },
+    {
+      "id": "stern",
+      "label": "The stern rises",
+      "model": "liner_stern",
+      "size": [
+        0.085,
+        0.08,
+        0.025
+      ],
+      "position": [
+        -0.04,
+        0.0
+      ],
+      "color": "#1A1A1C",
+      "info": "At about 2:20 a.m. the lights went out, the ship broke in two between the third and fourth funnel, and the stern sank. Some survivors said it broke; the inquiries of 1912 concluded it sank in one piece. The wreck proved it broke.",
+      "sourceIds": [
+        "ballard",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "band",
+      "label": "The ship's band",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        0.036,
+        0.004
+      ],
+      "elevation": 0.023,
+      "color": "#111111",
+      "info": "The band played to calm the passengers until near the end; all eight musicians died. Which song they played last is unknown - 'Nearer, My God, to Thee' is the famous story, but survivors' accounts contradict each other.",
+      "sourceIds": [
+        "wiki_sinking",
+        "lord"
+      ]
+    },
+    {
+      "id": "survivor",
+      "label": "Survivor in a lifeboat",
+      "model": "person",
+      "size": [
+        0.0045,
+        0.009,
+        0.0025
+      ],
+      "position": [
+        0.05,
+        0.085
+      ],
+      "elevation": 0.003,
+      "color": "#4E5D6C",
+      "info": "About 700 people were rescued. Your chance of survival depended heavily on your class and sex. Her words here are imagined, based on survivors' accounts of the dawn.",
+      "speaker": "A survivor in a lifeboat (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "When the sun came up, there was ice everywhere. Like a field. And so quiet.",
+        null
+      ],
+      "sourceIds": [
+        "inquiry_br",
+        "wiki_sinking"
+      ]
+    },
+    {
+      "id": "ice_1",
+      "label": "Ice field",
+      "model": "iceberg",
+      "size": [
+        0.03,
+        0.024,
+        0.022
+      ],
+      "position": [
+        -0.11,
+        0.1
+      ],
+      "color": "#DCEEF5",
+      "group": "icefield",
+      "info": "At dawn the survivors saw icebergs all around them, some 60 m high, and a field of pack ice.",
+      "sourceIds": [
+        "lord"
+      ]
+    },
+    {
+      "id": "ice_2",
+      "label": "Ice field",
+      "model": "iceberg",
+      "size": [
+        0.026,
+        0.02,
+        0.02
+      ],
+      "position": [
+        0.12,
+        0.09
+      ],
+      "color": "#DCEEF5",
+      "group": "icefield",
+      "info": "Icebergs in the morning light.",
+      "sourceIds": [
+        "lord"
+      ]
+    },
+    {
+      "id": "ice_3",
+      "label": "Ice field",
+      "model": "iceberg",
+      "size": [
+        0.036,
+        0.03,
+        0.026
+      ],
+      "position": [
+        -0.12,
+        -0.07
+      ],
+      "color": "#DCEEF5",
+      "group": "icefield",
+      "info": "Icebergs in the morning light.",
+      "sourceIds": [
+        "lord"
+      ]
+    },
+    {
+      "id": "seafloor",
+      "label": "Sea floor, 3,800 m deep",
+      "shape": "box",
+      "size": [
+        0.28,
+        0.004,
+        0.22
+      ],
+      "position": [
+        0.0,
+        0.0
+      ],
+      "color": "#4E4536",
+      "info": "The wreck lies about 3,800 m deep, some 600 km south-east of Newfoundland. The bow and stern are about 600 m apart, with a field of debris between them.",
+      "sourceIds": [
+        "ballard",
+        "britannica"
+      ]
+    },
+    {
+      "id": "wreck",
+      "label": "The bow on the sea floor",
+      "model": "wreck",
+      "size": [
+        0.11,
+        0.026,
+        0.025
+      ],
+      "position": [
+        0.04,
+        -0.02
+      ],
+      "elevation": 0.003,
+      "color": "#6E3B22",
+      "info": "The bow section, found in 1985, stands upright on the sea floor. 'Rusticles' - formations of iron-eating bacteria - hang from it; the wreck is slowly being eaten away.",
+      "sourceIds": [
+        "ballard",
+        "britannica"
+      ]
+    },
+    {
+      "id": "stern_wreck",
+      "label": "The stern on the sea floor",
+      "shape": "box",
+      "size": [
+        0.045,
+        0.012,
+        0.026
+      ],
+      "position": [
+        -0.08,
+        0.05
+      ],
+      "elevation": 0.003,
+      "color": "#5A3420",
+      "info": "The stern section lies some 600 m from the bow, badly crushed - proof that the ship broke in two as it sank.",
+      "sourceIds": [
+        "ballard"
+      ]
+    },
+    {
+      "id": "argo",
+      "label": "Argo camera sled",
+      "shape": "box",
+      "size": [
+        0.018,
+        0.01,
+        0.012
+      ],
+      "position": [
+        -0.02,
+        -0.06
+      ],
+      "elevation": 0.05,
+      "color": "#E8C547",
+      "info": "A joint French-American team led by Jean-Louis Michel and Robert Ballard found the wreck on 1 September 1985 with Argo, a camera sled towed far below a ship.",
+      "sourceIds": [
+        "ballard"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "inquiry_us",
+      "title": "United States Senate Inquiry, 1912",
+      "detail": "Testimony of survivors and crew - Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/",
+      "status": "established"
+    },
+    {
+      "id": "inquiry_br",
+      "title": "British Wreck Commissioner's Inquiry, 1912",
+      "detail": "Report on the loss of the Titanic - Titanic Inquiry Project",
+      "url": "https://www.titanicinquiry.org/",
+      "status": "established"
+    },
+    {
+      "id": "britannica",
+      "title": "Titanic",
+      "detail": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/Titanic"
+    },
+    {
+      "id": "wiki_sinking",
+      "title": "Sinking of the Titanic",
+      "detail": "Wikipedia: timeline, warnings, lifeboats, casualties",
+      "url": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic"
+    },
+    {
+      "id": "lord",
+      "title": "Walter Lord, A Night to Remember",
+      "detail": "Classic account from survivors' interviews (1955)",
+      "url": "https://en.wikipedia.org/wiki/A_Night_to_Remember_(book)",
+      "status": "disputed"
+    },
+    {
+      "id": "ballard",
+      "title": "Wreck of the Titanic",
+      "detail": "Wikipedia: discovery in 1985 by Ballard and Michel, condition of the wreck",
+      "url": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic"
+    },
+    {
+      "id": "californian",
+      "title": "SS Californian",
+      "detail": "Wikipedia: the ship that saw the rockets; 1992 reappraisal",
+      "url": "https://en.wikipedia.org/wiki/SS_Californian"
+    },
+    {
+      "id": "iip",
+      "title": "International Ice Patrol",
+      "detail": "Wikipedia: founded after the disaster; SOLAS convention 1914",
+      "url": "https://en.wikipedia.org/wiki/International_Ice_Patrol"
+    }
+  ],
+  "moments": [
+    {
+      "date": "14 April 1912, evening",
+      "title": "The unsinkable ship",
+      "ambience": "dusk",
+      "text": "The Titanic on her first voyage, Southampton to New York, with more than 2,200 people on board.",
+      "narration": "April 1912. The largest moving object ever built is crossing the Atlantic: the RMS Titanic, on her very first voyage from Southampton to New York. On board are more than 2,200 people - some of the richest people in the world in first class, and hundreds of emigrants in third class hoping for a new life in America. The ship has watertight compartments and is said to be practically unsinkable. She also carries only 20 lifeboats - enough for about half the people on board. That was legal at the time.",
+      "focus": [
+        "titanic",
+        "third_class"
+      ],
+      "sourceIds": [
+        "britannica",
+        "inquiry_br"
+      ],
+      "changes": {
+        "phillips": {
+          "visible": false
+        },
+        "warning_1": {
+          "visible": false
+        },
+        "warning_2": {
+          "visible": false
+        },
+        "fleet": {
+          "visible": false
+        },
+        "iceberg": {
+          "visible": false
+        },
+        "andrews": {
+          "visible": false
+        },
+        "flooding": {
+          "visible": false
+        },
+        "sinking": {
+          "visible": false
+        },
+        "smith_late": {
+          "visible": false
+        },
+        "rocket": {
+          "visible": false
+        },
+        "boat_1": {
+          "visible": false
+        },
+        "passenger": {
+          "visible": false
+        },
+        "boat_2": {
+          "visible": false
+        },
+        "boat_3": {
+          "visible": false
+        },
+        "californian": {
+          "visible": false
+        },
+        "carpathia": {
+          "visible": false
+        },
+        "stern": {
+          "visible": false
+        },
+        "band": {
+          "visible": false
+        },
+        "survivor": {
+          "visible": false
+        },
+        "ice_1": {
+          "visible": false
+        },
+        "ice_2": {
+          "visible": false
+        },
+        "ice_3": {
+          "visible": false
+        },
+        "seafloor": {
+          "visible": false
+        },
+        "wreck": {
+          "visible": false
+        },
+        "stern_wreck": {
+          "visible": false
+        },
+        "argo": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "date": "14 April 1912, all day",
+      "title": "Warnings",
+      "ambience": "night",
+      "text": "Other ships radio ice warnings. Not every warning reaches the bridge. The sea is flat, the night clear.",
+      "narration": "All day, other ships send radio messages warning of ice ahead. The radio operators are busy - they are also sending private telegrams for passengers. Not every warning reaches the bridge. The night is unusually clear and the sea is completely flat. That sounds good, but it makes icebergs harder to see: there are no waves breaking at their base. And the lookouts in the crow's nest have no binoculars.",
+      "focus": [
+        "warnings",
+        "phillips",
+        "californian"
+      ],
+      "sourceIds": [
+        "inquiry_br",
+        "wiki_sinking"
+      ],
+      "changes": {
+        "third_class": {
+          "visible": false
+        },
+        "phillips": {
+          "visible": true
+        },
+        "warning_1": {
+          "visible": true
+        },
+        "warning_2": {
+          "visible": true
+        },
+        "californian": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "14 April 1912, 11:40 p.m.",
+      "title": "Iceberg, right ahead",
+      "ambience": "night",
+      "text": "Lookout Frederick Fleet sees the iceberg. The ship turns, but scrapes along it below the waterline.",
+      "narration": "At 11:40 p.m., lookout Frederick Fleet sees a dark shape directly ahead. He rings the bell three times and calls the bridge: iceberg, right ahead. The officer orders a hard turn. The ship begins to swing - but it is too big and too fast. The iceberg scrapes along the right side below the waterline. Many passengers barely notice. Some play with chunks of ice that fell on the deck.",
+      "focus": [
+        "fleet",
+        "iceberg"
+      ],
+      "sourceIds": [
+        "inquiry_us",
+        "inquiry_br"
+      ],
+      "changes": {
+        "phillips": {
+          "visible": false
+        },
+        "warning_1": {
+          "visible": false
+        },
+        "warning_2": {
+          "visible": false
+        },
+        "fleet": {
+          "visible": true
+        },
+        "iceberg": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "15 April 1912, around midnight",
+      "title": "The calculation",
+      "ambience": "night",
+      "text": "Five compartments are open to the sea. Thomas Andrews tells the captain the ship will sink.",
+      "narration": "The designer Thomas Andrews inspects the damage. The ship can float with four compartments flooded. Five are open to the sea. He tells Captain Smith that the Titanic will sink - probably within an hour or two. Shortly after midnight, the order is given: uncover the lifeboats. The radio operators begin sending distress calls.",
+      "focus": [
+        "andrews",
+        "flooding",
+        "smith"
+      ],
+      "sourceIds": [
+        "inquiry_br",
+        "wiki_sinking"
+      ],
+      "changes": {
+        "fleet": {
+          "visible": false
+        },
+        "andrews": {
+          "visible": true
+        },
+        "flooding": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "15 April 1912, 12:45 a.m.",
+      "title": "Half-empty boats",
+      "ambience": "night",
+      "text": "The first lifeboats leave half empty. Rockets go up; the Californian does not come. The Carpathia races to help.",
+      "narration": "The first lifeboats leave half empty - many passengers do not believe the ship is in danger and prefer to stay in the warm. The rule is 'women and children first'. On the horizon, the lights of another ship can be seen: probably the SS Californian. Her radio operator has gone to bed. Distress rockets are fired, but the Californian does not come. The ship that answers is the Carpathia - almost 60 miles away. Her captain turns around at full speed, dodging icebergs in the dark.",
+      "focus": [
+        "boats",
+        "rocket",
+        "californian",
+        "carpathia"
+      ],
+      "sourceIds": [
+        "inquiry_us",
+        "inquiry_br",
+        "californian"
+      ],
+      "changes": {
+        "titanic": {
+          "visible": false
+        },
+        "smith": {
+          "visible": false
+        },
+        "andrews": {
+          "visible": false
+        },
+        "flooding": {
+          "visible": false
+        },
+        "sinking": {
+          "visible": true
+        },
+        "smith_late": {
+          "visible": true
+        },
+        "rocket": {
+          "visible": true
+        },
+        "boat_1": {
+          "visible": true
+        },
+        "passenger": {
+          "visible": true
+        },
+        "boat_2": {
+          "visible": true
+        },
+        "boat_3": {
+          "visible": true
+        },
+        "carpathia": {
+          "visible": true,
+          "offset": [
+            0.05,
+            -0.06
+          ]
+        },
+        "band": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "15 April 1912, 2:20 a.m.",
+      "title": "The end",
+      "ambience": "night",
+      "text": "The stern rises, the lights go out, the ship breaks in two and sinks. More than 1,500 people are in the freezing water.",
+      "narration": "The bow sinks deeper and the stern rises out of the water. The ship's band keeps playing to calm the passengers. At about 2:20 a.m., the lights go out, the ship breaks in two, and the Titanic disappears. More than 1,500 people end up in water close to freezing. Most of them die within minutes. The lifeboats nearby have space for hundreds more - but only very few go back.",
+      "focus": [
+        "stern",
+        "boats"
+      ],
+      "sourceIds": [
+        "inquiry_us",
+        "wiki_sinking"
+      ],
+      "changes": {
+        "iceberg": {
+          "visible": false
+        },
+        "sinking": {
+          "visible": false
+        },
+        "smith_late": {
+          "visible": false
+        },
+        "rocket": {
+          "visible": false
+        },
+        "passenger": {
+          "visible": false
+        },
+        "stern": {
+          "visible": true
+        },
+        "band": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "date": "15 April 1912, 4:10 a.m.",
+      "title": "Waiting for dawn",
+      "ambience": "dusk",
+      "text": "The Carpathia arrives at dawn among the icebergs and rescues about 700 people.",
+      "narration": "The survivors wait in the dark for almost two hours. At about 4 a.m., the Carpathia arrives. In the dawn light, the survivors see icebergs all around them. About 700 people are rescued. Of the more than 2,200 on board, around 1,500 died. Your chance of surviving depended heavily on your class: most women and children in first class survived; most men in third class did not.",
+      "focus": [
+        "carpathia",
+        "survivor",
+        "icefield"
+      ],
+      "sourceIds": [
+        "inquiry_br",
+        "britannica"
+      ],
+      "changes": {
+        "boat_1": {
+          "offset": [
+            0.03,
+            0.03
+          ]
+        },
+        "boat_2": {
+          "offset": [
+            0.02,
+            0.025
+          ]
+        },
+        "boat_3": {
+          "offset": [
+            0.02,
+            0.04
+          ]
+        },
+        "californian": {
+          "visible": false
+        },
+        "carpathia": {
+          "offset": [
+            0.0,
+            0.0
+          ]
+        },
+        "stern": {
+          "visible": false
+        },
+        "survivor": {
+          "visible": true
+        },
+        "ice_1": {
+          "visible": true
+        },
+        "ice_2": {
+          "visible": true
+        },
+        "ice_3": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "1 September 1985",
+      "title": "Found again",
+      "ambience": "darkness",
+      "text": "New rules: lifeboats for all, a radio watch around the clock, an ice patrol. In 1985 the wreck is found 3,800 m deep, in two pieces.",
+      "narration": "The disaster changed the rules of the sea. New laws required lifeboat space for everyone on board, and a 24-hour radio watch on passenger ships. An international ice patrol was set up. In 1985, a team led by Robert Ballard found the wreck almost four kilometres deep, broken in two - proving that the ship split apart as it sank. The Titanic now lies there in the dark, slowly being eaten away by bacteria.",
+      "focus": [
+        "wreck",
+        "stern_wreck",
+        "argo"
+      ],
+      "sourceIds": [
+        "ballard",
+        "iip",
+        "britannica"
+      ],
+      "changes": {
+        "boat_1": {
+          "visible": false
+        },
+        "boat_2": {
+          "visible": false
+        },
+        "boat_3": {
+          "visible": false
+        },
+        "carpathia": {
+          "visible": false
+        },
+        "survivor": {
+          "visible": false
+        },
+        "ice_1": {
+          "visible": false
+        },
+        "ice_2": {
+          "visible": false
+        },
+        "ice_3": {
+          "visible": false
+        },
+        "seafloor": {
+          "visible": true
+        },
+        "wreck": {
+          "visible": true
+        },
+        "stern_wreck": {
+          "visible": true
+        },
+        "argo": {
+          "visible": true
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "text": "Titanic struck an iceberg at about 11:40 p.m. on 14 April 1912.",
+      "status": "established",
+      "sourceIds": [
+        "inquiry_us",
+        "inquiry_br"
+      ]
+    },
+    {
+      "text": "She sank at about 2:20 a.m. on 15 April 1912.",
+      "status": "established",
+      "sourceIds": [
+        "inquiry_us",
+        "inquiry_br"
+      ]
+    },
+    {
+      "text": "Around 1,500 people died and about 700 were rescued (figures vary slightly).",
+      "status": "established",
+      "sourceIds": [
+        "inquiry_br",
+        "britannica"
+      ]
+    },
+    {
+      "text": "She carried 20 lifeboats with room for about 1,178 people.",
+      "status": "established",
+      "sourceIds": [
+        "inquiry_br"
+      ]
+    },
+    {
+      "text": "The ship broke in two while sinking.",
+      "status": "established",
+      "sourceIds": [
+        "ballard"
+      ]
+    },
+    {
+      "text": "The Californian was close enough to see the rockets and could have helped.",
+      "status": "disputed",
+      "sourceIds": [
+        "californian",
+        "inquiry_br"
+      ]
+    },
+    {
+      "text": "White Star Line advertised the ship as 'unsinkable'.",
+      "status": "disputed",
+      "sourceIds": [
+        "wiki_sinking"
+      ]
+    },
+    {
+      "text": "The band played 'Nearer, My God, to Thee' last.",
+      "status": "legend",
+      "sourceIds": [
+        "wiki_sinking",
+        "lord"
+      ]
+    },
+    {
+      "text": "A missing binoculars key contributed to the collision.",
+      "status": "theory",
+      "sourceIds": [
+        "wiki_sinking"
+      ]
+    },
+    {
+      "text": "New rules followed: lifeboats for all, a 24-hour radio watch and the International Ice Patrol.",
+      "status": "established",
+      "sourceIds": [
+        "iip",
+        "britannica"
+      ]
+    }
+  ]
+}
