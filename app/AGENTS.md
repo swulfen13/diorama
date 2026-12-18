@@ -99,6 +99,11 @@ and timeline need per-entity placement and animation. A volumetric window gives 
   --ef yaw 90`) for the hologram island – and `LaunchActivity`.
 - Hologram island: `Stage` id `Island` (`Main.kt`), content `DioramaPage(SceneMode.ISLAND)`. Stage space has its
   origin at the user's feet, -Z forward. `IslandLayout.kt` (pure, tested) owns position, zoom, height and walk-in;
+  the island stands at `IslandState.spot` (default `IslandLayout.HOME`, 1.1 m ahead). `RoomWalls` (needs the runtime
+  permission `com.picovr.permission.SPATIAL_DATA`, asked by `HomePage` before the Stage opens) reads VERTICAL plane
+  anchors via `PlaneTrackingManager`, flattens each to a floor segment and moves the spot with
+  `IslandLayout.clearSpot` when a wall is within rim + 0.15 m or between user and island. The emulator room has
+  walls too. Debug: `ISLAND --ef wall_z <m> [--ef wall_half <m>]` adds a test wall ahead (`wall_z 0` clears);
   `HologramBuilder.kt` the rim, projector, light pillar, scan ring and sparks; `SceneBuilder.buildIslandTop/Rock` the
   ground disc and rock. `IslandState` (zoom, yaw, wanted/shown) is shared by gestures, main-window controls and the
   broadcast; `HomePage` opens/closes the Stage and falls back to the volumetric window.
