@@ -59,8 +59,11 @@ class SkyBuilder {
         var ashRate = -1f
     }
 
-    /** Builds the sky for [plan]; its height follows the tallest object so it never dwarfs the scene. */
-    fun build(plan: ScenePlan): Sky {
+    /**
+     * Builds the sky for [plan]; its height follows the tallest object so it never dwarfs the scene.
+     * Without [backdrop] (the hologram island, seen from all sides) only the sun and the weather are shown.
+     */
+    fun build(plan: ScenePlan, backdrop: Boolean = true): Sky {
         val baseTop = BASE_THICKNESS / 2f
         val tallest = plan.objects.maxOfOrNull { obj ->
             obj.elevation + if (obj.modelKind == null && obj.shape == Shape.SPHERE) obj.size[0] else obj.size[1]
@@ -75,6 +78,7 @@ class SkyBuilder {
             val material = UnlitMaterial.create().apply { setCullingMode(MaterialCullingMode.NONE) }
             val band = Entity().apply { components.set(ModelComponent(bandMesh, material)) }
             band.transform().position = Vector3(0f, baseTop + bandHeight * (i + 0.5f), backZ)
+            band.enabled = backdrop
             root.addChild(band)
             material
         }

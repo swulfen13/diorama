@@ -1,0 +1,38 @@
+package com.diorama.app.content
+
+import com.diorama.app.scene.IslandLayout
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
+/** Stage id of the hologram island (Full Space). */
+const val ISLAND_STAGE = "Island"
+
+/**
+ * Shared state of the hologram island: whether it should be open, its zoom and its turn. The main window's
+ * controls, the island's own gestures and the debug broadcast all change it; the island follows.
+ */
+object IslandState {
+    /** True when the island (Stage) should be open; the main window opens or closes the Stage to match. */
+    val wanted = MutableStateFlow(false)
+
+    /** True while the island's content is on screen. */
+    val shown = MutableStateFlow(false)
+
+    /** Zoom factor, see [IslandLayout]: 1 = table-sized hologram, [IslandLayout.WALK_IN_ZOOM] = walk-in size. */
+    val zoom = MutableStateFlow(1f)
+
+    /** Turn of the island around its vertical axis, in degrees. */
+    val yaw = MutableStateFlow(0f)
+
+    fun zoomBy(factor: Float) = zoom.update { IslandLayout.clampZoom(it * factor) }
+
+    fun turnBy(degrees: Float) = yaw.update { IslandLayout.wrapYaw(it + degrees) }
+
+    /** Toggles between the table-sized hologram and walking into the scene. */
+    fun toggleWalkIn() = zoom.update { if (it >= IslandLayout.WALK_IN_ZOOM) 1f else IslandLayout.WALK_IN_ZOOM }
+
+    fun reset() {
+        zoom.value = 1f
+        yaw.value = 0f
+    }
+}

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import com.diorama.app.content.FigureVoice
+import com.diorama.app.content.IslandState
 import com.diorama.app.content.NarratorTour
 import com.diorama.app.content.PlanStore
 import com.diorama.app.content.SelectionState
@@ -28,6 +29,8 @@ class SpatialApplication : Application() {
      * `adb shell am broadcast -a com.diorama.app.SELECT -p com.diorama.app --es id mc_lifeboat`
      * `adb shell am broadcast -a com.diorama.app.ASK -p com.diorama.app --es q "pompeii"` (asks a question)
      * `adb shell am broadcast -a com.diorama.app.TOUR -p com.diorama.app --es action start` (or `stop`: narrator tour)
+     * `adb shell am broadcast -a com.diorama.app.ISLAND -p com.diorama.app --es action open` (or `close`; or
+     *  `--ef zoom 2 --ef yaw 90`: hologram island)
      */
     private fun registerDebugTimeline() {
         val receiver = object : BroadcastReceiver() {
@@ -36,6 +39,14 @@ class SpatialApplication : Application() {
                     ACTION_SET_TIMELINE -> TimelineState.position.value = intent.getFloatExtra("t", 0f)
                     ACTION_SELECT -> SelectionState.selectedId.value = intent.getStringExtra("id")
                     ACTION_ASK -> intent.getStringExtra("q")?.let { PlanStore.ask(context, it) }
+                    ACTION_ISLAND -> {
+                        when (intent.getStringExtra("action")) {
+                            "open" -> IslandState.wanted.value = true
+                            "close" -> IslandState.wanted.value = false
+                        }
+                        if (intent.hasExtra("zoom")) IslandState.zoom.value = com.diorama.app.scene.IslandLayout.clampZoom(intent.getFloatExtra("zoom", 1f))
+                        if (intent.hasExtra("yaw")) IslandState.yaw.value = com.diorama.app.scene.IslandLayout.wrapYaw(intent.getFloatExtra("yaw", 0f))
+                    }
                     ACTION_TOUR -> when (intent.getStringExtra("action")) {
                         "stop" -> NarratorTour.stop("debug broadcast")
                         else -> NarratorTour.startCurrent(context)
@@ -47,6 +58,7 @@ class SpatialApplication : Application() {
             addAction(ACTION_SELECT)
             addAction(ACTION_ASK)
             addAction(ACTION_TOUR)
+            addAction(ACTION_ISLAND)
         }
         registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED)
     }
@@ -56,5 +68,6 @@ class SpatialApplication : Application() {
         const val ACTION_SELECT = "com.diorama.app.SELECT"
         const val ACTION_ASK = "com.diorama.app.ASK"
         const val ACTION_TOUR = "com.diorama.app.TOUR"
+        const val ACTION_ISLAND = "com.diorama.app.ISLAND"
     }
 }

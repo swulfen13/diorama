@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -25,6 +26,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.diorama.app.R
 import com.diorama.app.scene.Ambience
+import com.diorama.app.scene.BASE_THICKNESS
+import com.diorama.app.scene.HologramBuilder
+import com.diorama.app.scene.IslandLayout
 import com.diorama.app.scene.ObjectState
 import com.diorama.app.scene.SceneBuilder
 import com.diorama.app.scene.ScenePlan
@@ -41,17 +45,20 @@ import com.pico.spatial.core.container.SpatialViewContent
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.ViewCoordinateSpace
+import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
+import com.pico.spatial.ui.foundation.gesture.detectSpatialScaleGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.abs
 import kotlin.math.min
+import kotlin.math.sin
 
 private const val TAG = "DioramaScene"
 
@@ -75,6 +82,16 @@ private class DioramaSceneState {
     var pendingModels: List<SceneBuilder.PendingModel> = emptyList()
     var primitives: Map<String, Entity> = emptyMap()
     var fittedForSize: IntSize? = null
+
+    /** True once the models are placed and the scene has its final transform (window fit or island pose). */
+    var placed = false
+
+    /** Hologram island only: rock under the ground disc, rim glow and the floor projector. */
+    var islandRock: SceneBuilder.IslandRock? = null
+    var hologram: HologramBuilder? = null
+    var rim: HologramBuilder.Rim? = null
+    var projector: HologramBuilder.Projector? = null
+    var poseZoom = Float.NaN
     var dial: SceneBuilder.Dial? = null
     var skyBuilder: SkyBuilder? = null
     var sky: SkyBuilder.Sky? = null
@@ -121,7 +138,7 @@ private class DioramaSceneState {
         val panel = speechPanel ?: return
         val owner = owner ?: return
         val entity = line?.let { l -> primitives[l.objectId] ?: pendingModels.firstOrNull { it.obj.id == l.objectId }?.entity }
-        if (entity == null || fittedForSize == null) {
+        if (entity == null || !placed) {
             panel.enabled = false
             return
         }
@@ -133,6 +150,37 @@ private class DioramaSceneState {
         panel.components.get(TransformComponent::class.java)?.position =
             Vector3(bounds.center.x, bounds.max.y + BUBBLE_GAP, maxOf(bounds.max.z, frontZ) + BUBBLE_GAP)
         panel.enabled = true
+    }
+
+    /**
+     * Hologram island: floats the scene at [IslandLayout] height in front of the user, turned by [yaw] and
+     * scaled by [zoom], bobbing by [bob] meters while it floats. The owner carries position and turn (it
+     * stays unscaled for the speech bubble); fittedRoot carries the scale.
+     */
+    fun applyIslandPose(zoom: Float, yaw: Float, bob: Float) {
+        val owner = owner ?: return
+        val fittedRoot = fittedRoot ?: return
+        val s = IslandLayout.worldScale(zoom)
+        val surface = IslandLayout.surfaceHeight(zoom)
+        val floating = IslandLayout.undersideVisible(zoom)
+        owner.components.get(TransformComponent::class.java)?.apply {
+            position = Vector3(0f, surface + if (floating) bob else 0f, -IslandLayout.DISTANCE)
+            eulerAngles = EulerAngles(0f, yaw, 0f)
+        }
+        fittedRoot.components.get(TransformComponent::class.java)?.apply {
+            scaleVector = Vector3(s, s, s)
+            position = Vector3(0f, -BASE_THICKNESS / 2f * s, 0f)
+        }
+        islandRock?.root?.enabled = floating
+        val hologram = hologram
+        val projector = projector
+        if (hologram != null && projector != null) {
+            hologram.applyProjector(projector, 0f, -IslandLayout.DISTANCE, IslandLayout.ISLAND_RADIUS * s, surface, floating)
+        }
+        if (zoom != poseZoom) {
+            poseZoom = zoom
+            placeBubble(FigureVoice.line.value)
+        }
     }
 
     /** Highlights the given primitives (the tapped object, or the narrator tour's focus) and resets all others. */
@@ -157,25 +205,29 @@ private class DioramaSceneState {
         if (skyBuilder != null && sky != null) skyBuilder.apply(sky, look)
         val states = Timeline.stateAt(resolved, t)
         primitives.forEach { (id, entity) -> builder.applyState(entity, states.getValue(id)) }
-        if (fittedForSize != null) {
+        if (placed) {
             pendingModels.forEach { builder.applyState(it.entity, states.getValue(it.obj.id), it.centerCorrection) }
         }
         placeBubble(FigureVoice.line.value)
     }
 }
 
-/** Volumetric diorama built from the current scene plan. */
+/** How the diorama is shown: fitted into the volumetric window, or as a hologram island in the Stage. */
+enum class SceneMode { WINDOW, ISLAND }
+
+/** Diorama built from the current scene plan: in the volumetric window or as the hologram island. */
 @Composable
-fun DioramaPage() {
+fun DioramaPage(mode: SceneMode = SceneMode.WINDOW) {
     when (val result = rememberScenePlan()) {
         // A new plan gets a fresh SpatialView and scene; the old one is destroyed in onDispose.
-        is ScenePlanResult.Valid -> key(result.plan) { DioramaScene(result.plan) }
+        is ScenePlanResult.Valid -> key(result.plan) { DioramaScene(result.plan, mode) }
         is ScenePlanResult.Invalid -> PlanErrors(result.errors)
     }
 }
 
 @Composable
-private fun DioramaScene(plan: ScenePlan) {
+private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
+    val island = mode == SceneMode.ISLAND
     val scene = remember { DioramaSceneState() }
     var viewSizePx by remember { mutableStateOf(IntSize.Zero) }
     // Bumped when building finishes so that `update` runs again with everything attached.
@@ -215,6 +267,22 @@ private fun DioramaScene(plan: ScenePlan) {
                     val delta = twist + drag.dragAmount.x * TimeDial.DEGREES_PER_PIXEL
                     TimelineState.position.value = TimeDial.turn(TimelineState.position.value, count, delta)
                 }
+            }
+            .pointerInput(Unit) {
+                if (!island) return@pointerInput
+                // Island: drag anywhere on it (not the dial) to turn it and see it from every side.
+                detectSpatialDragGesture(
+                    context,
+                    targetedToEntity = TargetEntity.any { !scene.isDial(it) },
+                    onDragStart = { _, _ -> },
+                    onDragEnd = { _ -> },
+                    onDragCancel = { _ -> },
+                ) { drag -> IslandState.turnBy(drag.dragAmount.x * IslandLayout.DEGREES_PER_PIXEL) }
+            }
+            .pointerInput(Unit) {
+                if (!island) return@pointerInput
+                // Island: pinch with both hands and pull apart / together to make it bigger or smaller.
+                detectSpatialScaleGesture(context) { IslandState.zoomBy(it.scaleValue) }
             },
         attachments = {
             AttachmentPanel(SPEECH_PANEL, bubbleStyle, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
@@ -227,9 +295,22 @@ private fun DioramaScene(plan: ScenePlan) {
             val fittedRoot = Entity()
             content.addEntity(owner)
             owner.addChild(fittedRoot)
-            fittedRoot.addChild(builder.buildBase(plan.ground))
+            if (island) {
+                // Hologram island: round ground disc, rock underneath, glowing rim and a floor projector.
+                fittedRoot.addChild(builder.buildIslandTop(plan.ground))
+                scene.islandRock = builder.buildIslandRock().also { fittedRoot.addChild(it.root) }
+                val hologram = HologramBuilder()
+                scene.hologram = hologram
+                scene.rim = hologram.buildRim().also { fittedRoot.addChild(it.root) }
+                scene.projector = hologram.buildProjector().also {
+                    content.addEntity(it.root)
+                    content.addEntity(it.sparkEmitter)
+                }
+            } else {
+                fittedRoot.addChild(builder.buildBase(plan.ground))
+            }
             val skyBuilder = SkyBuilder()
-            scene.sky = skyBuilder.build(plan).also { fittedRoot.addChild(it.root) }
+            scene.sky = skyBuilder.build(plan, backdrop = !island).also { fittedRoot.addChild(it.root) }
             scene.skyBuilder = skyBuilder
             scene.primitives = plan.objects.mapNotNull { obj ->
                 builder.buildObject(obj)?.let { entity ->
@@ -256,7 +337,23 @@ private fun DioramaScene(plan: ScenePlan) {
             builtRevision++
         },
         update = update@{ content, _ ->
-            if (builtRevision == 0 || viewSizePx == IntSize.Zero) return@update
+            if (builtRevision == 0) return@update
+            if (island) {
+                if (scene.placed) return@update
+                val owner = scene.owner ?: return@update
+                val fittedRoot = scene.fittedRoot ?: return@update
+                val builder = scene.builder ?: return@update
+                resetTransform(fittedRoot)
+                if (!scene.pendingModels.all { builder.placeModel(it, owner) }) return@update
+                scene.placed = true
+                // Seen from every side: the bubble only has to clear the speaking figure itself.
+                scene.frontZ = -Float.MAX_VALUE
+                scene.applyIslandPose(IslandState.zoom.value, IslandState.yaw.value, 0f)
+                scene.applyTimeline(plan, resolved, TimelineState.position.value)
+                Log.i(TAG, "Island placed: zoom=${IslandState.zoom.value} diameter=${IslandLayout.diameterAt(IslandState.zoom.value)} m")
+                return@update
+            }
+            if (viewSizePx == IntSize.Zero) return@update
             if (scene.fittedForSize == viewSizePx) return@update
             val owner = scene.owner ?: return@update
             val fittedRoot = scene.fittedRoot ?: return@update
@@ -266,6 +363,7 @@ private fun DioramaScene(plan: ScenePlan) {
             if (!scene.pendingModels.all { builder.placeModel(it, owner) }) return@update
             if (fitIntoView(content, owner, fittedRoot)) {
                 scene.fittedForSize = viewSizePx
+                scene.placed = true
                 scene.frontZ = fittedRoot.getVisualBounds(owner, true, true).max.z
             }
             scene.applyTimeline(plan, resolved, TimelineState.position.value)
@@ -289,8 +387,43 @@ private fun DioramaScene(plan: ScenePlan) {
         FigureVoice.line.collect { line -> scene.placeBubble(line) }
     }
 
+    // Island: float, turn and zoom every frame; the rim flickers, the scan ring runs up the light cone
+    // and the loose stones drift around the rock.
+    LaunchedEffect(builtRevision) {
+        if (!island || builtRevision == 0) return@LaunchedEffect
+        val start = withFrameNanos { it }
+        while (true) {
+            withFrameNanos { now ->
+                if (!scene.placed) return@withFrameNanos
+                val seconds = (now - start) / 1_000_000_000f
+                val zoom = IslandState.zoom.value
+                val bob = IslandLayout.BOB_AMPLITUDE * sin(seconds * 2f * Math.PI.toFloat() / IslandLayout.BOB_PERIOD)
+                scene.applyIslandPose(zoom, IslandState.yaw.value, bob)
+                scene.islandRock?.stones?.components?.get(TransformComponent::class.java)?.eulerAngles =
+                    EulerAngles(0f, seconds * 4f, 0f)
+                scene.hologram?.animate(scene.rim, scene.projector, IslandLayout.surfaceHeight(zoom), seconds)
+            }
+        }
+    }
+
+    if (island) {
+        DisposableEffect(Unit) {
+            IslandState.shown.value = true
+            onDispose { IslandState.shown.value = false }
+        }
+    }
+
     DisposableEffect(Unit) {
         onDispose {
+            scene.projector?.let {
+                it.root.destroy(true)
+                it.sparkEmitter.destroy(true)
+            }
+            scene.projector = null
+            scene.rim = null
+            scene.islandRock = null
+            scene.hologram = null
+            scene.placed = false
             scene.owner?.destroy(true)
             scene.owner = null
             scene.fittedRoot = null

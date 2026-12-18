@@ -46,6 +46,11 @@ private const val DIAL_POINTER_COLOR = "#F2E6C9"
 private const val HIGHLIGHT_COLOR = "#F2C94C"
 private const val HIGHLIGHT_MIX = 0.6f
 
+/** Island underside: earth band below the ground disc and the rock cone below it. */
+private const val EARTH_COLOR = "#7A5A3C"
+private const val ROCK_COLOR = "#6B6660"
+private const val STONE_COUNT = 5
+
 /** Lit (physically based) materials give the models shading; false = flat unlit colors. */
 private const val LIT_MATERIALS = true
 private const val EMISSIVE_SHARE = 0.15f
@@ -83,6 +88,125 @@ class SceneBuilder {
         val size = Vector3(ScenePlan.BASE_SIZE, BASE_THICKNESS, ScenePlan.BASE_SIZE)
         val mesh = meshes.getOrPut("base") { MeshResource.createBox(size, 0.005f) }
         return Entity().apply { components.set(ModelComponent(mesh, material(ground.color))) }
+    }
+
+    /**
+     * Hologram island ground: a round disc of the plan's ground color, centered at the origin with its
+     * top face at y = BASE_THICKNESS / 2 like the square base, so every object stands on it unchanged.
+     * It is tappable/draggable, so a drag anywhere on the island can turn it.
+     */
+    fun buildIslandTop(ground: Ground): Entity {
+        val r = IslandLayout.ISLAND_RADIUS
+        val mesh = meshes.getOrPut("island-top") { MeshResource.createCylinder(BASE_THICKNESS, r) }
+        return Entity().apply {
+            components.set(ModelComponent(mesh, material(ground.color)))
+            components.set(InteractableComponent())
+            components.set(
+                CollisionComponent(
+                    collisionShape = listOf(ShapeResource.createBox(Vector3(2 * r, BASE_THICKNESS, 2 * r))),
+                    physicsMaterial = physicsMaterial,
+                )
+            )
+        }
+    }
+
+    /** Rock under the island: a jagged cone with a band of earth on top, and a few floating stones. */
+    class IslandRock(val root: Entity, val stones: Entity)
+
+    /**
+     * Builds the island's underside below the ground disc: an earth band, a jagged rock cone down to
+     * [IslandLayout.ROCK_DEPTH], and small stones floating around it ([IslandRock.stones] can spin).
+     * Shaded with the ambience like the rest of the scene. Deterministic: the same shape every time.
+     */
+    fun buildIslandRock(): IslandRock {
+        val root = Entity()
+        root.transform().position = Vector3(0f, -BASE_TOP, 0f)
+        val random = java.util.Random(7L)
+        val r0 = IslandLayout.ISLAND_RADIUS * 0.985f
+        val depth = IslandLayout.ROCK_DEPTH
+        // (depth fraction, radius fraction, jitter) per ring, top to tip.
+        val rings = listOf(
+            Triple(0f, 1f, 0.02f),
+            Triple(0.12f, 0.93f, 0.08f),
+            Triple(0.3f, 0.76f, 0.16f),
+            Triple(0.5f, 0.55f, 0.2f),
+            Triple(0.72f, 0.32f, 0.22f),
+        )
+        val segments = 16
+        val points = rings.map { (d, rf, jitter) ->
+            List(segments) { i ->
+                val a = (i + (random.nextFloat() - 0.5f) * 0.5f * (if (d == 0f) 0f else 1f)) / segments * 2.0 * Math.PI
+                val r = r0 * rf * (1f + (random.nextFloat() * 2f - 1f) * jitter)
+                val y = -d * depth + if (d == 0f) 0f else (random.nextFloat() - 0.5f) * 0.012f
+                floatArrayOf((cos(a) * r).toFloat(), y, (sin(a) * r).toFloat())
+            }
+        }
+        val tip = floatArrayOf(0.012f, -depth, -0.008f)
+
+        fun band(from: Int, to: Int): FloatArray {
+            val soup = ArrayList<Float>()
+            fun tri(a: FloatArray, b: FloatArray, c: FloatArray) { soup.addAll(a.toList()); soup.addAll(b.toList()); soup.addAll(c.toList()) }
+            for (k in from until to) {
+                val upper = points[k]
+                val lower = points.getOrNull(k + 1)
+                for (i in 0 until segments) {
+                    val j = (i + 1) % segments
+                    if (lower == null) {
+                        tri(upper[i], upper[j], tip)
+                    } else {
+                        tri(upper[i], upper[j], lower[i])
+                        tri(upper[j], lower[j], lower[i])
+                    }
+                }
+            }
+            return soup.toFloatArray()
+        }
+
+        val earth = Entity().apply {
+            components.set(ModelComponent(meshes.getOrPut("island-earth") { customMesh(band(0, 1), "island-earth") }, material(EARTH_COLOR)))
+        }
+        val rock = Entity().apply {
+            components.set(ModelComponent(meshes.getOrPut("island-rock") { customMesh(band(1, rings.size), "island-rock") }, material(ROCK_COLOR)))
+            components.set(InteractableComponent())
+            components.set(
+                CollisionComponent(
+                    collisionShape = listOf(
+                        ShapeResource.createBox(Vector3(1.6f * r0, 0.5f * depth, 1.6f * r0))
+                            .offsetByTranslation(Vector3(0f, -0.25f * depth, 0f)),
+                    ),
+                    physicsMaterial = physicsMaterial,
+                )
+            )
+        }
+        root.addChild(earth)
+        root.addChild(rock)
+
+        // Floating stones around the rock, as if they broke off and drift with the island.
+        val stones = Entity()
+        repeat(STONE_COUNT) { i ->
+            val size = 0.012f + random.nextFloat() * 0.014f
+            val mesh = meshes.getOrPut("island-stone-$i") { customMesh(stoneTriangles(size, random), "island-stone-$i") }
+            val a = i * 2.0 * Math.PI / STONE_COUNT + random.nextFloat() * 0.5
+            val r = IslandLayout.ISLAND_RADIUS * (1.12f + random.nextFloat() * 0.18f)
+            val stone = Entity().apply { components.set(ModelComponent(mesh, material(ROCK_COLOR))) }
+            stone.transform().position = Vector3((cos(a) * r).toFloat(), -0.03f - random.nextFloat() * 0.08f, (sin(a) * r).toFloat())
+            stones.addChild(stone)
+        }
+        root.addChild(stones)
+        return IslandRock(root, stones)
+    }
+
+    /** A small jagged octahedron as a triangle soup, roughly [size] across. */
+    private fun stoneTriangles(size: Float, random: java.util.Random): FloatArray {
+        fun j() = size / 2f * (0.7f + random.nextFloat() * 0.6f)
+        val px = floatArrayOf(j(), 0f, 0f); val nx = floatArrayOf(-j(), 0f, 0f)
+        val py = floatArrayOf(0f, j(), 0f); val ny = floatArrayOf(0f, -j() * 1.4f, 0f)
+        val pz = floatArrayOf(0f, 0f, j()); val nz = floatArrayOf(0f, 0f, -j())
+        val faces = listOf(
+            listOf(px, py, pz), listOf(pz, py, nx), listOf(nx, py, nz), listOf(nz, py, px),
+            listOf(pz, ny, px), listOf(nx, ny, pz), listOf(nz, ny, nx), listOf(px, ny, nz),
+        )
+        return faces.flatMap { f -> f.flatMap { it.toList() } }.toFloatArray()
     }
 
     /** Time dial on the base: [root] stays still and carries one tick per moment; [knob] turns. */

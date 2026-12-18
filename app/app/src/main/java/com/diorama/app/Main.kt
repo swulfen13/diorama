@@ -3,7 +3,10 @@ package com.diorama.app
 import androidx.compose.ui.unit.dp
 import com.diorama.app.content.DioramaPage
 import com.diorama.app.content.HomePage
+import com.diorama.app.content.ISLAND_STAGE
+import com.diorama.app.content.SceneMode
 import com.diorama.app.content.SourcesPage
+import com.pico.spatial.ui.foundation.dsl.Stage
 import com.diorama.app.content.WindowIds
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.foundation.dsl.DefaultWindowContainer
@@ -48,6 +51,13 @@ fun mainApp(scope: SpatialAppScope) =
         ) {
             PicoTheme {
                 DioramaPage()
+            }
+        }
+
+        // Hologram island: the diorama floating in the room (Full Space, Mixed), to walk around and into.
+        Stage(id = ISLAND_STAGE) {
+            PicoTheme {
+                DioramaPage(SceneMode.ISLAND)
             }
         }
     }

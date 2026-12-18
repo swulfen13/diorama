@@ -4,6 +4,15 @@
     <string name="sources_title">Sources</string>
     <string name="show_sources">Show sources</string>
     <string name="show_diorama">Show diorama</string>
+    <string name="enter_island">Enter hologram</string>
+    <string name="leave_island">Leave hologram</string>
+    <string name="island_hint">Drag the island to turn it. Pinch with both hands to resize it. Walk around it.</string>
+    <string name="island_smaller">Smaller</string>
+    <string name="island_bigger">Bigger</string>
+    <string name="island_turn">Turn</string>
+    <string name="island_walk_in">Walk in</string>
+    <string name="island_float">Float again</string>
+    <string name="island_reset">Reset</string>
     <string name="plan_invalid">This scene plan could not be used.</string>
     <string name="moment_counter">%1$d / %2$d</string>
     <string name="tap_hint">Tap an object in the diorama to learn more about it.</string>
