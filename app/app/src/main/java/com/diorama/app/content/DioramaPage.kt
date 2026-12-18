@@ -412,7 +412,8 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
                     obj.id to entity
                 }
             }.toMap()
-            if (plan.moments.size >= 2) {
+            // On the island the console's slider moves time; the brass dial would only sit in the scene.
+            if (plan.moments.size >= 2 && !island) {
                 scene.dial = builder.buildDial(plan.moments.size).also { fittedRoot.addChild(it.root) }
             }
             attachments.entity(SPEECH_PANEL)?.let { panel ->
