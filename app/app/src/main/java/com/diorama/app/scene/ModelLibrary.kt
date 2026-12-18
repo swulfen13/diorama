@@ -52,6 +52,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     LM_ASCENT("lm_ascent", V3(0.013f, 0.0083f, 0.0097f), "ascent stage of the lunar module (crew cabin) on its own, lifting off; front faces +X; color is the cabin"),
     ASTRONAUT("astronaut", V3(0.008f, 0.0158f, 0.0062f), "Apollo astronaut in a white spacesuit with backpack and gold visor; faces +Z; color is the suit"),
     FLAG("flag", V3(0.012f, 0.02f, 0.0016f), "flag on a pole held out by a horizontal rod (as on the Moon): red and white stripes; color is the canton"),
+    SPACECRAFT("spacecraft", V3(0.027f, 0.0096f, 0.013f), "Apollo command and service module (Columbia) in space, lying along X with the cone-shaped capsule at +X; color is the capsule"),
     ;
 
     companion object {
@@ -144,6 +145,7 @@ object ModelLibrary {
             ModelKind.LM_ASCENT -> lmAscent()
             ModelKind.ASTRONAUT -> astronaut()
             ModelKind.FLAG -> flag()
+            ModelKind.SPACECRAFT -> spacecraft()
         }
     }.parts
 
@@ -1003,6 +1005,21 @@ object ModelLibrary {
             block(0.00065f, y, 0f, 0.0107f, h / 13f, 0.00045f, PartColor.RED)
         }
         block(-0.0022f, top - h * 7f / 13f, 0f, 0.005f, h * 7f / 13f, 0.0006f, PartColor.MAIN)
+    }
+
+    private fun Recipe.spacecraft() = sculpt {
+        // Apollo command and service module lying along X: engine bell at -X, silver service module,
+        // cone-shaped command module and docking probe at +X.
+        tube(V3(-0.008f, 0.0045f, 0f), V3(0.008f, 0.0045f, 0f), 0.0045f, 0.0045f, PartColor.STEEL, seg = 16)
+        tube(V3(-0.008f, 0.0045f, 0f), V3(-0.012f, 0.0045f, 0f), 0.0012f, 0.0028f, PartColor.BLACK, seg = 16)
+        tube(V3(0.008f, 0.0045f, 0f), V3(0.0125f, 0.0045f, 0f), 0.0045f, 0.0012f, PartColor.MAIN, seg = 16)
+        tube(V3(0.0125f, 0.0045f, 0f), V3(0.0135f, 0.0045f, 0f), 0.0004f, 0.0002f, PartColor.STEEL, seg = 6)
+        for ((dy, dz) in listOf(1f to 0f, -0.85f to 0f, 0f to 1f, 0f to -1f)) {
+            block(0.004f, 0.0045f + dy * 0.0045f - 0.0006f, dz * 0.0045f, 0.0012f, 0.0012f, 0.0012f, PartColor.DARK)
+        }
+        // High-gain antenna on a boom at the back.
+        tube(V3(-0.007f, 0.0015f, -0.003f), V3(-0.009f, 0.0005f, -0.0055f), 0.00015f, 0.00015f, PartColor.STEEL, seg = 3)
+        ellipsoid(V3(-0.009f, 0.0009f, -0.0058f), V3(0.0008f, 0.0008f, 0.0004f), PartColor.WHITE, seg = 8, rings = 4)
     }
 
     // ---- Geometry helpers (natural coordinates) ----
