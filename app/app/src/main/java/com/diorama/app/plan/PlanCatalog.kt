@@ -52,7 +52,17 @@ object BundledPlans {
         names = listOf("titanic", "carpathia"),
     )
 
-    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII, TROY, TITANIC)
+    val HANNIBAL = BundledPlan(
+        asset = "scenes/hannibal.json",
+        keywords = listOf(
+            "hannibal", "barca", "carthage", "carthaginian", "carthaginians", "punic", "elephant", "elephants",
+            "war elephants", "alps", "alpine", "mountain pass", "rhône", "rhone", "trebia", "cannae", "polybius",
+            "livy", "218", "218 bc", "zama",
+        ),
+        names = listOf("hannibal", "punic war", "alps with elephants"),
+    )
+
+    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII, TROY, TITANIC, HANNIBAL)
     val DEFAULT = AUSTERLITZ
 }
 

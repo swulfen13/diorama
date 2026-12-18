@@ -52,6 +52,13 @@ class PlanMatcherTest {
     }
 
     @Test
+    fun hannibalQuestionsPickHannibal() {
+        listOf("How did Hannibal cross the Alps with elephants?", "Why did Carthage fight the Punic Wars?", "How did elephants cross the Rhône?")
+            .forEach { assertEquals(it, BundledPlans.HANNIBAL, PlanMatcher.bestMatch(it)) }
+        assertEquals(BundledPlans.HANNIBAL, PlanMatcher.curatedMatch("Show me Hannibal!"))
+    }
+
+    @Test
     fun unknownOrEmptyQuestionFallsBackToDefault() {
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("The moon landing in 1969"))
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch(""))
