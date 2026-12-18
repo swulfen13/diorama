@@ -31,24 +31,40 @@ KOKORO = Path(r"C:\Users\Admin\claude projekts\tools\tts-kokoro\say.cmd")
 # (Kokoro voice for the reference, exaggeration, cfg_weight). More exaggeration = more emotion;
 # lower cfg = slower, more deliberate delivery.
 NARRATOR = ("am_onyx", 0.6, 0.35)
+# The documentary tours each have their own narrator (voices from docs/scenes).
+NARRATORS = {
+    "troy": ("bm_george", 0.5, 0.4),
+}
 CAST = {
-    # Austerlitz
-    "napoleon": ("am_fenrir", 0.8, 0.3),
-    "fr_rapp": ("am_liam", 0.85, 0.3),
-    "fr_soldier": ("am_puck", 0.7, 0.35),
-    "kutuzov": ("bm_george", 0.5, 0.4),
-    "alexander": ("bm_lewis", 0.65, 0.35),
-    "ru_soldier": ("am_adam", 0.75, 0.35),
-    # Mary Celeste
-    "mc_crew_1": ("am_michael", 0.55, 0.4),
-    "mc_crew_2": ("bm_daniel", 0.5, 0.4),
-    "dg_morehouse": ("am_eric", 0.6, 0.4),
-    "dg_deveau": ("bm_fable", 0.6, 0.4),
-    # Pompeii
-    "person_1": ("am_echo", 0.55, 0.4),
-    "person_2": ("bf_emma", 0.8, 0.3),
-    "person_3": ("af_heart", 0.85, 0.3),
-    "excavators": ("bm_george", 0.45, 0.45),
+    "austerlitz": {
+        "napoleon": ("am_fenrir", 0.8, 0.3),
+        "fr_rapp": ("am_liam", 0.85, 0.3),
+        "fr_soldier": ("am_puck", 0.7, 0.35),
+        "kutuzov": ("bm_george", 0.5, 0.4),
+        "alexander": ("bm_lewis", 0.65, 0.35),
+        "ru_soldier": ("am_adam", 0.75, 0.35),
+    },
+    "mary_celeste": {
+        "mc_crew_1": ("am_michael", 0.55, 0.4),
+        "mc_crew_2": ("bm_daniel", 0.5, 0.4),
+        "dg_morehouse": ("am_eric", 0.6, 0.4),
+        "dg_deveau": ("bm_fable", 0.6, 0.4),
+    },
+    "pompeii": {
+        "person_1": ("am_echo", 0.55, 0.4),
+        "person_2": ("bf_emma", 0.8, 0.3),
+        "person_3": ("af_heart", 0.85, 0.3),
+        "excavators": ("bm_george", 0.45, 0.45),
+    },
+    "troy": {
+        "guard": ("am_michael", 0.7, 0.35),
+        "odysseus": ("bm_lewis", 0.55, 0.4),
+        "crowd_1": ("am_echo", 0.9, 0.3),
+        "sinon": ("am_puck", 0.75, 0.35),
+        "laocoon": ("bm_daniel", 0.9, 0.3),
+        "cassandra": ("bf_isabella", 0.9, 0.3),
+        "archaeologist": ("af_heart", 0.5, 0.45),
+    },
 }
 DEFAULT_FIGURE = ("am_michael", 0.6, 0.4)
 
@@ -96,13 +112,28 @@ def year(n: int) -> str:
     return words(hi) + " " + ("oh " + ONES[lo] if lo < 10 else words(lo))
 
 
+ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+
+
+def decade(n: int) -> str:
+    w = year(n)
+    return w[:-1] + "ies" if w.endswith("y") else w + "s"
+
+
 def spoken(text: str) -> str:
-    t = text.replace("–", ", ").replace("—", ", ")
+    t = text.replace("–", ", ").replace("—", ", ").replace(" - ", ", ")
+    t = re.sub(r"\b(I|II|III|IV|V|VI|VII|VIII|IX) to (I|II|III|IV|V|VI|VII|VIII|IX|X)\b",
+               lambda m: f"{ONES[ROMAN[m.group(1)]]} to {ONES[ROMAN[m.group(2)]]}", t)
+    # Numbered city layers and kings: "Troy VII" -> "Troy seven", "Troy VIIa" -> "Troy seven A".
+    t = re.sub(r"\b(Troy|Troia) (I|II|III|IV|V|VI|VII|VIII|IX|X)([ab]?)\b",
+               lambda m: f"{m.group(1)} {ONES[ROMAN[m.group(2)]]}" + (f" {m.group(3).upper()}" if m.group(3) else ""), t)
+    t = re.sub(r"\b(1[0-9]{3})s\b", lambda m: decade(int(m.group(1))), t)
+    t = re.sub(r"\bc\. ", "around ", t)
     month = "|".join(MONTHS)
     t = re.sub(rf"\b(\d{{1,2}}) ({month})\b", lambda m: f"the {ordinal(int(m.group(1)))} of {m.group(2)}", t)
     t = re.sub(r"\b(\d),(\d{3})\b", lambda m: m.group(1) + m.group(2), t)
     t = re.sub(r"\b(1[0-9]{3})\b", lambda m: year(int(m.group(1))), t)
-    t = re.sub(r"\b(\d{1,3})\b", lambda m: words(int(m.group(1))), t)
+    t = re.sub(r"\b(\d{1,6})\b", lambda m: words(int(m.group(1))), t)
     return t
 
 
@@ -128,11 +159,11 @@ def jobs(only: str | None):
         for i, moment in enumerate(plan["moments"]):
             narration = (moment.get("narration") or "").strip()
             if narration:
-                yield plan_file.stem, f"moment {i + 1}", narration, NARRATOR
+                yield plan_file.stem, f"moment {i + 1}", narration, NARRATORS.get(plan_file.stem, NARRATOR)
         for obj in plan["objects"]:
             for i, line in enumerate(obj.get("speech") or []):
                 if line and line.strip():
-                    yield plan_file.stem, f"{obj['id']} @{i + 1}", line.strip(), CAST.get(obj["id"], DEFAULT_FIGURE)
+                    yield plan_file.stem, f"{obj['id']} @{i + 1}", line.strip(), CAST.get(plan_file.stem, {}).get(obj["id"], DEFAULT_FIGURE)
 
 
 def ensure_ref(voice: str) -> Path:
