@@ -17,6 +17,7 @@
     <string name="console_fold">Fold the console</string>
     <string name="console_unfold">Unfold the console</string>
     <string name="console_move">Drag to move the console</string>
+    <string name="voice_volume">Voice volume</string>
     <string name="kicker_person">Person</string>
     <string name="kicker_object">Object</string>
     <string name="plan_invalid">This scene plan could not be used.</string>
