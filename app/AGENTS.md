@@ -29,6 +29,17 @@ Scene plan -> three windows:
 - **Questions → plans** (`plan/`): `PlanRepository.answer` POSTs `{"question"}` to the proxy (`BuildConfig.PROXY_URL`) and
   validates the reply with `ScenePlanParser`; on any error, or without a proxy, `PlanMatcher` picks the bundled plan whose
   keywords match best (`BundledPlans`, default Mary Celeste). Proxy code: `../proxy/` (Cloudflare Worker).
+- **Figures speak** (`scene/Speech.kt`, `content/FigureVoice.kt`): optional per-object `speaker` + `speech` (array aligned
+  with `moments`, null/"" = silent, ≤200 chars, not more entries than moments). `Speech.lineAt(plan, resolved, id, t)` (pure,
+  unit-tested) = line at the nearest moment, null while the object is hidden. `FigureVoice` (started in `SpatialApplication`)
+  derives `line` from plan + `SelectionState` + `TimelineState` and reads it with `android.speech.tts.TextToSpeech`
+  (QUEUE_FLUSH; stops on null line / voice off). The emulator has no TTS engine: init fails with -1, logged as
+  `FigureVoice: TextToSpeech init failed`, UI shows text only. Bubble: `SpatialView(attachments = { AttachmentPanel("speech",
+  AttachmentPanelStyle(Material.Regular, 20.dp), alignment = BOTTOM_CENTER) })`; the panel entity is a child of the
+  unscaled `placementOwner` (not `fittedRoot`, so text keeps its size), placed by `DioramaSceneState.placeBubble` at the
+  figure's top (visual bounds in owner space) and the scene's front edge z. InfoCard shows the quote + speaker + voice toggle.
+- **Materials:** the runtime releases a local material once no entity uses it (e.g. an object's only color while it is
+  highlighted); `SceneBuilder.material/fixedMaterial` recreate released (`!valid`) materials – setting a closed one crashed.
 - **Sources** (`WindowContainer(id = "Sources")`, right of Main): plan title, origin, sources.
 Diorama and Sources open on launch via `LocalSpatialNavigator`.
 
@@ -94,4 +105,4 @@ the centre). Always `pico-cli camera reset -d emulator-5554` afterwards.
 ## Next steps
 1. Deploy the proxy with a real key and try live plans (code done).
 2. More model kinds / generated models (Tripo) for things the built-in library does not cover.
-3. Narration of the current moment.
+3. Narration of the current moment (reuse `FigureVoice`'s TTS).

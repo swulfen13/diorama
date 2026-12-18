@@ -13,6 +13,7 @@ A PICO Spatial SDK app (Android/Kotlin) for the PICO Emulator. Built for the **P
 - **Time dial:** a brass knob on the corner of the diorama base. Pinch it and twist your wrist like a volume knob (or drag sideways) to turn time; it sweeps the whole timeline over 270° and snaps to the nearest moment on release. Dial and slider stay in sync.
 - **Light and weather change with time:** every moment can set a mood – `day`, `dusk`, `night`, `storm`, `fog`, `ash` or `darkness`. Turning the slider or dial blends smoothly between neighbouring moments: a sky backdrop behind the base fades through its colors, the sun (or moon) moves across it, all model colors and the ground are darkened or tinted, rain falls in a storm and ash drifts down over Pompeii. Pompeii goes from a sunny morning through the ash fall to the darkness of the next morning and back to daylight in 1748; the Mary Celeste's last log entry is shown at dusk. The mood is atmosphere, not a weather record, and the plans say so.
 - **Tap to learn more:** every object can be tapped in the Diorama window – a whole ship, its lifeboat, a person, a house. It lights up (models are tinted gold) and the main window explains it (e.g. the missing lifeboat, the last log entry). Tap it again or press *Close* to dismiss.
+- **Figures speak:** tap a person and they answer in the first person about the current moment – a frosted speech bubble floats above them in the Diorama window, and the main window shows the quote with the speaker's name, marked *imagined voice, based on the sources*. The line follows the timeline; people who have vanished or are not there yet stay silent. On a device with a speech engine the line is also read aloud with Android's built-in text-to-speech (local, no network, *Voice on/off* button); without one (as on the emulator) it is text only. In the Mary Celeste, Captain Briggs and a sailor speak until the ship is found empty, then Captain David Morehouse of the Dei Gratia and his first mate Oliver Deveau, who boarded her and sailed her to Gibraltar. In Pompeii a baker, a shopkeeper and a carter talk through the eruption and an excavator speaks in 1748. Claude's proxy prompt asks for these lines too, with facts only from the sources.
 - **Sources window** (right): the plan's title, who wrote it, and its sources with links.
 
 ![Pompeii at 'The eruption column': Vesuvius erupts behind the Temple of Jupiter, the forum, houses, trees and townspeople](demo/screenshots/models-pompeii.png)
@@ -25,8 +26,12 @@ A PICO Spatial SDK app (Android/Kotlin) for the PICO Emulator. Built for the **P
 
 ![The Mary Celeste tapped: the whole ship lights up gold](demo/screenshots/models-selected.png)
 
+![Oliver Deveau, first mate of the Dei Gratia, speaks at 'Boarded – nobody aboard': a speech bubble above the Mary Celeste](demo/screenshots/figures-speak.png)
+
+![A shopkeeper at the Pompeii forum speaks at 'The eruption column'](demo/screenshots/figures-speak-pompeii.png)
+
 ## Planned (not built yet)
-Live scene plans from Claude: the proxy code is written but not deployed yet – it needs an Anthropic API key and a Cloudflare account (see [`proxy/README.md`](proxy/README.md)); until then the app answers with its two bundled examples. Detailed generated 3D models (e.g. Tripo) for things the built-in library does not cover, and narration.
+Live scene plans from Claude: the proxy code is written but not deployed yet – it needs an Anthropic API key and a Cloudflare account (see [`proxy/README.md`](proxy/README.md)); until then the app answers with its two bundled examples. Detailed generated 3D models (e.g. Tripo) for things the built-in library does not cover, and narration. Distinct voices per figure (all figures use the device's default voice).
 
 ## Build & run
 Requirements: Android SDK 35, JDK 17–21, [PICO CLI](https://developer.picoxr.com/document/pico-cli/quickstart-common/).
