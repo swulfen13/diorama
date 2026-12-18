@@ -44,6 +44,7 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "hill": gentle hill with a broad plateau. Natural [0.12, 0.03, 0.09]. Color = grass. Things on the plateau need "elevation" of about 0.9 x its height and must stay near its middle.
 - "pond": flat pond or lake with an irregular shore. Natural [0.08, 0.002, 0.05]. Color = water or ice.
 - "city_wall": stretch of city wall with sloping stone base, battlements and a wooden gate between two towers, front faces +Z. Natural [0.12, 0.032, 0.02]. Color = stone.
+- "town": ancient town of flat-roofed mudbrick houses around a palace with a columned porch facing +Z. Natural [0.07, 0.0335, 0.06]. Color = house walls. Put it on a "hill" for a citadel.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema

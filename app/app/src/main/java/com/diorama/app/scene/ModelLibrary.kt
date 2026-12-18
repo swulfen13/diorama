@@ -29,6 +29,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     HILL("hill", V3(0.12f, 0.03f, 0.09f), "gentle hill with a broad, almost flat top (things on top need elevation ≈ 0.9 × height); color is the grass"),
     POND("pond", V3(0.08f, 0.002f, 0.05f), "flat pond or lake with an irregular shore; color is the water or ice"),
     CITY_WALL("city_wall", V3(0.12f, 0.032f, 0.02f), "stretch of city wall: sloping stone base, battlements, a wooden gate between two towers; front faces +Z; color is the stone"),
+    TOWN("town", V3(0.07f, 0.0335f, 0.06f), "ancient town: flat-roofed mudbrick houses around a palace with a red-columned porch facing +Z; color is the house walls"),
     ;
 
     companion object {
@@ -97,6 +98,7 @@ object ModelLibrary {
             ModelKind.HILL -> hill()
             ModelKind.POND -> pond()
             ModelKind.CITY_WALL -> cityWall()
+            ModelKind.TOWN -> town()
         }
     }.parts
 
@@ -433,6 +435,32 @@ object ModelLibrary {
         box(0f, 0.0075f, 0.0039f, 0.0006f, 0.0075f, 0.0003f, PartColor.BLACK)
         box(0f, 0.015f, 0.001f, 0.012f, 0.008f, 0.012f, PartColor.LIGHT)
         listOf(-0.004f, 0f, 0.004f).forEach { dx -> box(dx, 0.023f, 0.004f, 0.0025f, 0.0025f, 0.002f, PartColor.LIGHT) }
+    }
+
+    private fun Recipe.town() {
+        // Flat-roofed mudbrick houses packed around a palace: each house a block with a darker roof slab
+        // and a doorway, heights and sizes varied so the cluster looks grown, not gridded.
+        val houses = listOf(
+            floatArrayOf(-0.027f, -0.02f, 0.012f, 0.012f, 0.010f), floatArrayOf(-0.014f, -0.023f, 0.011f, 0.01f, 0.013f),
+            floatArrayOf(0.016f, -0.022f, 0.013f, 0.011f, 0.011f), floatArrayOf(0.028f, -0.012f, 0.01f, 0.012f, 0.009f),
+            floatArrayOf(-0.029f, -0.004f, 0.01f, 0.011f, 0.012f), floatArrayOf(-0.027f, 0.012f, 0.012f, 0.011f, 0.009f),
+            floatArrayOf(-0.014f, 0.022f, 0.012f, 0.011f, 0.011f), floatArrayOf(0.001f, 0.024f, 0.011f, 0.01f, 0.008f),
+            floatArrayOf(0.015f, 0.021f, 0.012f, 0.012f, 0.012f), floatArrayOf(0.028f, 0.009f, 0.01f, 0.011f, 0.010f),
+            floatArrayOf(0.029f, -0.026f, 0.008f, 0.006f, 0.007f), floatArrayOf(-0.002f, -0.025f, 0.009f, 0.009f, 0.009f),
+        )
+        houses.forEach { (x, z, w, d, h) ->
+            box(x, 0f, z, w, h, d, PartColor.MAIN)
+            box(x, h, z, w + 0.0008f, 0.0012f, d + 0.0008f, PartColor.DARK)
+            box(x + w * 0.2f, 0f, z + d / 2, w * 0.25f, h * 0.5f, 0.0006f, PartColor.DARK_WOOD)
+        }
+        // Palace: a broad hall on a terrace, with a columned porch facing +Z and a light upper storey.
+        box(0f, 0f, -0.001f, 0.03f, 0.006f, 0.03f, PartColor.DARK)
+        box(0f, 0.006f, -0.003f, 0.024f, 0.016f, 0.02f, PartColor.LIGHT)
+        box(0f, 0.022f, -0.003f, 0.025f, 0.0015f, 0.021f, PartColor.DARK)
+        box(-0.003f, 0.0235f, -0.005f, 0.014f, 0.0085f, 0.012f, PartColor.LIGHT)
+        box(-0.003f, 0.032f, -0.005f, 0.015f, 0.0015f, 0.013f, PartColor.DARK)
+        listOf(-0.009f, -0.003f, 0.003f, 0.009f).forEach { x -> cylinder(x, 0.006f, 0.0095f, 0.0022f, 0.016f, PartColor.RED) }
+        box(0f, 0.006f, 0.007f, 0.004f, 0.009f, 0.0006f, PartColor.BLACK)
     }
 
     // ---- Geometry helpers (natural coordinates) ----
