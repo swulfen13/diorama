@@ -113,5 +113,26 @@ class IslandLayoutTest {
         assertEquals(0.7f, a.x, 1e-4f)
         assertEquals(-2f, a.z, 1e-4f)
     }
-}
 
+    @Test
+    fun movedConsoleFollowsTheHandAndFacesTheUser() {
+        val start = IslandLayout.consolePose(1f)
+        val moved = IslandLayout.movedConsole(start, 0.4f, 0.1f, 0f)
+        assertEquals(start.x + 0.4f, moved.x, 1e-5f)
+        assertEquals(start.y + 0.1f, moved.y, 1e-5f)
+        assertEquals(start.z, moved.z, 1e-5f)
+        assertEquals(start.pitch, moved.pitch, 1e-5f)
+        // Moved to the right of the user, it turns (negative yaw) back toward them.
+        assertEquals(IslandLayout.yawToUser(moved.x, moved.z), moved.yaw, 1e-4f)
+        assertTrue(moved.yaw < start.yaw)
+    }
+
+    @Test
+    fun movedConsoleStaysReachable() {
+        val start = IslandLayout.consolePose(1f)
+        assertEquals(IslandLayout.CONSOLE_MAX_HEIGHT, IslandLayout.movedConsole(start, 0f, 5f, 0f).y, 1e-5f)
+        assertEquals(IslandLayout.CONSOLE_MIN_HEIGHT, IslandLayout.movedConsole(start, 0f, -5f, 0f).y, 1e-5f)
+        val close = IslandLayout.movedConsole(start, -start.x, 0f, -start.z)
+        assertEquals(IslandLayout.CONSOLE_MIN_DISTANCE, kotlin.math.hypot(close.x, close.z), 1e-4f)
+    }
+}

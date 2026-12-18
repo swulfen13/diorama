@@ -162,6 +162,29 @@ object IslandLayout {
         return PanelPose(x, surfaceHeight(zoom) - CONSOLE_DROP, z, yawToUser(x, z), CONSOLE_PITCH)
     }
 
+    /** Height range (meters above the floor) a moved console may be put at. */
+    const val CONSOLE_MIN_HEIGHT = 0.4f
+    const val CONSOLE_MAX_HEIGHT = 2.2f
+
+    /** Closest a moved console may come to the user's start (meters on the floor), so it never sits in the face. */
+    const val CONSOLE_MIN_DISTANCE = 0.3f
+
+    /**
+     * The console moved by ([dx], [dy], [dz]) meters from [pose] (a drag with the hand): kept between
+     * [CONSOLE_MIN_HEIGHT] and [CONSOLE_MAX_HEIGHT], at least [CONSOLE_MIN_DISTANCE] from the user, and turned
+     * to face the user from its new place. The tilt stays.
+     */
+    fun movedConsole(pose: PanelPose, dx: Float, dy: Float, dz: Float): PanelPose {
+        var x = pose.x + dx
+        var z = pose.z + dz
+        val d = hypot(x, z)
+        if (d < CONSOLE_MIN_DISTANCE) {
+            if (d < 1e-4f) { x = 0f; z = -CONSOLE_MIN_DISTANCE } else { x *= CONSOLE_MIN_DISTANCE / d; z *= CONSOLE_MIN_DISTANCE / d }
+        }
+        val y = (pose.y + dy).coerceIn(CONSOLE_MIN_HEIGHT, CONSOLE_MAX_HEIGHT)
+        return PanelPose(x, y, z, yawToUser(x, z), pose.pitch)
+    }
+
     /**
      * Where the info panel's inner (right) edge goes for a tapped object whose top is at ([ax], [ay], [az]):
      * beside the island on the user's left, at the object's height. When the user stands inside the island,
