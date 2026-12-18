@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +31,10 @@ import com.diorama.app.scene.ScenePlan
 import com.diorama.app.scene.ScenePlanResult
 import com.diorama.app.scene.Shape
 import com.diorama.app.scene.SkyBuilder
+import com.diorama.app.scene.SpokenLine
+import com.pico.spatial.core.ecs.AttachmentPanelComponent
+import com.pico.spatial.ui.foundation.content.AttachmentPanelStyle
+import com.pico.spatial.ui.platform.Material
 import com.diorama.app.scene.TimeDial
 import com.diorama.app.scene.Timeline
 import com.pico.spatial.core.container.SpatialViewContent
@@ -50,6 +56,12 @@ private const val TAG = "DioramaScene"
 /** Fraction of the view kept free around the scene on every axis. */
 private const val VIEW_MARGIN = 0.15f
 
+/** Attachment id of the speech bubble. */
+private const val SPEECH_PANEL = "speech"
+
+/** Meters between a speaking figure's top/front and its speech bubble. */
+private const val BUBBLE_GAP = 0.006f
+
 /**
  * Scene graph, retained across recompositions:
  * SpatialView -> placementOwner (identity) -> fittedRoot (one uniform fit) -> base + plan objects.
@@ -64,6 +76,12 @@ private class DioramaSceneState {
     var dial: SceneBuilder.Dial? = null
     var skyBuilder: SkyBuilder? = null
     var sky: SkyBuilder.Sky? = null
+
+    /** Speech bubble panel (a SpatialView attachment), child of the unscaled owner so its text keeps its size. */
+    var speechPanel: Entity? = null
+
+    /** Front edge (max z, owner space) of the fitted scene; the bubble floats there so ships and sails never hide it. */
+    var frontZ: Float = 0f
 
     /** Hand/controller roll at the previous drag event, for turning the dial by twisting the wrist. */
     var lastRoll: Float? = null
@@ -93,6 +111,28 @@ private class DioramaSceneState {
         return null
     }
 
+    /**
+     * Shows the speech bubble just above the speaking figure, or hides it. Needs the fitted scene: the
+     * figure's visual bounds are measured in owner space, where the bubble lives.
+     */
+    fun placeBubble(line: SpokenLine?) {
+        val panel = speechPanel ?: return
+        val owner = owner ?: return
+        val entity = line?.let { l -> primitives[l.objectId] ?: pendingModels.firstOrNull { it.obj.id == l.objectId }?.entity }
+        if (entity == null || fittedForSize == null) {
+            panel.enabled = false
+            return
+        }
+        val bounds = entity.getVisualBounds(owner, true, true)
+        if (bounds.isEmpty()) {
+            panel.enabled = false
+            return
+        }
+        panel.components.get(TransformComponent::class.java)?.position =
+            Vector3(bounds.center.x, bounds.max.y + BUBBLE_GAP, maxOf(bounds.max.z, frontZ) + BUBBLE_GAP)
+        panel.enabled = true
+    }
+
     /** Highlights the selected primitive and resets all others. */
     fun applySelection(plan: ScenePlan, selectedId: String?) {
         val builder = builder ?: return
@@ -118,6 +158,7 @@ private class DioramaSceneState {
         if (fittedForSize != null) {
             pendingModels.forEach { builder.applyState(it.entity, states.getValue(it.obj.id), it.centerCorrection) }
         }
+        placeBubble(FigureVoice.line.value)
     }
 }
 
@@ -139,6 +180,7 @@ private fun DioramaScene(plan: ScenePlan) {
     var builtRevision by remember { mutableIntStateOf(0) }
     val resolved = remember(plan) { Timeline.resolve(plan) }
     val context = LocalContext.current
+    val bubbleStyle = remember { AttachmentPanelStyle(backgroundMaterial = Material.Regular, cornerRadius = 20.dp) }
 
     SpatialView(
         modifier = Modifier
@@ -172,7 +214,12 @@ private fun DioramaScene(plan: ScenePlan) {
                     TimelineState.position.value = TimeDial.turn(TimelineState.position.value, count, delta)
                 }
             },
-        initial = { content, _ ->
+        attachments = {
+            AttachmentPanel(SPEECH_PANEL, bubbleStyle, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
+                SpeechBubble()
+            }
+        },
+        initial = { content, attachments ->
             val builder = SceneBuilder()
             val owner = Entity()
             val fittedRoot = Entity()
@@ -190,6 +237,11 @@ private fun DioramaScene(plan: ScenePlan) {
             }.toMap()
             if (plan.moments.size >= 2) {
                 scene.dial = builder.buildDial(plan.moments.size).also { fittedRoot.addChild(it.root) }
+            }
+            attachments.entity(SPEECH_PANEL)?.let { panel ->
+                panel.enabled = false
+                owner.addChild(panel)
+                scene.speechPanel = panel
             }
             scene.owner = owner
             scene.fittedRoot = fittedRoot
@@ -210,7 +262,10 @@ private fun DioramaScene(plan: ScenePlan) {
 
             resetTransform(fittedRoot)
             if (!scene.pendingModels.all { builder.placeModel(it, owner) }) return@update
-            if (fitIntoView(content, owner, fittedRoot)) scene.fittedForSize = viewSizePx
+            if (fitIntoView(content, owner, fittedRoot)) {
+                scene.fittedForSize = viewSizePx
+                scene.frontZ = fittedRoot.getVisualBounds(owner, true, true).max.z
+            }
             scene.applyTimeline(plan, resolved, TimelineState.position.value)
         },
     )
@@ -223,6 +278,10 @@ private fun DioramaScene(plan: ScenePlan) {
     LaunchedEffect(builtRevision) {
         if (builtRevision == 0) return@LaunchedEffect
         SelectionState.selectedId.collect { id -> scene.applySelection(plan, id) }
+    }
+    LaunchedEffect(builtRevision) {
+        if (builtRevision == 0) return@LaunchedEffect
+        FigureVoice.line.collect { line -> scene.placeBubble(line) }
     }
 
     DisposableEffect(Unit) {
@@ -237,7 +296,30 @@ private fun DioramaScene(plan: ScenePlan) {
             scene.dial = null
             scene.sky = null
             scene.skyBuilder = null
+            scene.speechPanel = null
         }
+    }
+}
+
+/** Content of the speech bubble: the selected figure's line and who says it. Empty while nobody speaks. */
+@Composable
+private fun SpeechBubble() {
+    val line by FigureVoice.line.collectAsState()
+    val current = line ?: return
+    Column(
+        modifier = Modifier.widthIn(max = 200.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.quoted_line, current.text),
+            style = PicoTheme.typography.bodySmall,
+            color = PicoTheme.colorScheme.labelPrimary,
+        )
+        Text(
+            text = "– ${current.speaker}",
+            style = PicoTheme.typography.bodyTiny,
+            color = PicoTheme.colorScheme.labelSecondary,
+        )
     }
 }
 

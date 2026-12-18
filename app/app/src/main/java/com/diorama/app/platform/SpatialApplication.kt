@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
+import com.diorama.app.content.FigureVoice
 import com.diorama.app.content.PlanStore
 import com.diorama.app.content.SelectionState
 import com.diorama.app.content.TimelineState
@@ -15,6 +16,7 @@ import com.diorama.app.mainApp
 class SpatialApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        FigureVoice.start(this)
         launch(::mainApp)
         if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) registerDebugTimeline()
     }
