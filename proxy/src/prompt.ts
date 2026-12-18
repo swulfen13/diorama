@@ -62,6 +62,7 @@ Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
       "date": string,                 // e.g. "4 December 1872" or "24 August AD 79, about 1 pm"
       "title": string,                // a few words
       "text": string,                 // 1-2 sentences: what happens at this moment
+      "ambience": "day" | "dusk" | "night" | "storm" | "fog" | "ash" | "darkness",  // optional, default "day"
       "changes": {                    // keyed by object id OR group id; every key must exist
         "<id or group>": {
           "offset": [dx, dz],         // optional, meters from the object's planned position
@@ -78,6 +79,7 @@ Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
 - Objects that appear later (a rescue ship, smoke, ruins) must be hidden in the FIRST moment with "visible": false and shown later with "visible": true.
 - Use "offset" to move things (ships sailing, people fleeing). At every moment, position + offset must stay within -0.15 .. 0.15 on both axes.
 - Use groups so one change moves a whole ship or crowd.
+- "ambience" sets the mood of each moment (sky color, light, sun or moon, rain in "storm", falling ash in "ash" and "darkness"); the app blends smoothly between moments. Pick it from the time of day and documented conditions; if the weather is unknown, use "day" or a neutral time of day rather than inventing a storm.
 
 # Validation (the app rejects plans that break these)
-version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; moment change keys name existing objects or groups; offsets have 2 numbers; no object leaves the base at any moment.`;
+version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; moment change keys name existing objects or groups; ambience is one of the listed values; offsets have 2 numbers; no object leaves the base at any moment.`;
