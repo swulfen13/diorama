@@ -374,6 +374,10 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
                             IslandState.mainHidden.value = !IslandState.mainHidden.value
                         },
                         onLeave = { IslandState.wanted.value = false },
+                        onMove = { dx, dy, dz ->
+                            val now = scene.consoleNow ?: IslandLayout.consolePose(IslandState.zoom.value)
+                            IslandState.moveConsole(now, dx, dy, dz)
+                        },
                     )
                 }
                 // Anchored at its right edge, where the leader line from the tapped object ends.

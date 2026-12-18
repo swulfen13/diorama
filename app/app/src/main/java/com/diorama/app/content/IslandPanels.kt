@@ -18,6 +18,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -33,7 +36,10 @@ import com.pico.spatial.ui.design.IconButtonDefaults
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Slider
 import com.pico.spatial.ui.design.Text
+import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.tooltip
+import com.pico.spatial.ui.platform.LengthUnit
+import com.pico.spatial.ui.platform.LocalPhysicalLengthConverter
 
 /** Hologram cyan, the island's accent (rim, light, leader line). */
 val HoloCyan = Color(0xFF5BE6FF)
@@ -45,23 +51,49 @@ val HoloTeal = Color(0xFF0E93BA)
  * The console in front of the hologram island, on frosted glass: the current moment's date and title in
  * large type (the narrator's words while the tour plays), the timeline slider with Play, and a few small
  * icon buttons (smaller, bigger, walk in, main window, leave). It replaces the main window while the island
- * is open; turning works by dragging the island itself.
+ * is open; turning works by dragging the island itself. The handle at the bottom moves the console by hand
+ * ([onMove], meters in Stage space), and it folds to a small bar with date and Play.
  */
 @Composable
-fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit) {
+fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit, onMove: (Float, Float, Float) -> Unit) {
     val moments = plan.moments
     val position by TimelineState.position.collectAsState()
     val tour by NarratorTour.status.collectAsState()
     val zoom by IslandState.zoom.collectAsState()
+    val collapsed by IslandState.consoleCollapsed.collectAsState()
     val walkedIn = zoom >= IslandLayout.WALK_IN_ZOOM
+    if (moments.size < 2) return
+    val index = Timeline.nearestMoment(moments.size, position)
+    val current = moments[index]
+    val playLabel = stringResource(if (tour.playing) R.string.stop_tour else R.string.play_tour)
+    val onPlay = { if (tour.playing) NarratorTour.stop("island console") else NarratorTour.start(plan) }
+
+    if (collapsed) {
+        Column(modifier = Modifier.width(440.dp).padding(start = 24.dp, end = 16.dp, top = 14.dp, bottom = 4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ConsoleIcon(if (tour.playing) R.drawable.ic_pause else R.drawable.ic_play, playLabel, accent = true, onClick = onPlay)
+                Column(Modifier.weight(1f)) {
+                    Text(text = current.date.uppercase(), style = PicoTheme.typography.labelMedium, color = HoloTeal)
+                    Text(
+                        text = stringResource(R.string.moment_counter, index + 1, moments.size),
+                        style = PicoTheme.typography.labelMedium,
+                        color = PicoTheme.colorScheme.labelTertiary,
+                    )
+                }
+                ConsoleIcon(R.drawable.ic_expand, stringResource(R.string.console_unfold), small = true) {
+                    IslandState.consoleCollapsed.value = false
+                }
+            }
+            DragHandle(onMove)
+        }
+        return
+    }
 
     Column(
-        modifier = Modifier.width(820.dp).padding(horizontal = 36.dp, vertical = 26.dp),
+        modifier = Modifier.width(820.dp).padding(start = 36.dp, end = 36.dp, top = 26.dp, bottom = 6.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (moments.size >= 2) {
-            val index = Timeline.nearestMoment(moments.size, position)
-            val current = moments[index]
+        run {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Dot()
                 Text(
@@ -75,6 +107,9 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
                     style = PicoTheme.typography.labelLarge,
                     color = PicoTheme.colorScheme.labelTertiary,
                 )
+                ConsoleIcon(R.drawable.ic_minimize, stringResource(R.string.console_fold), small = true) {
+                    IslandState.consoleCollapsed.value = true
+                }
             }
             Text(text = current.title, style = PicoTheme.typography.titleLarge, color = PicoTheme.colorScheme.labelPrimary)
             tour.narration?.let {
@@ -83,8 +118,8 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ConsoleIcon(
                     icon = if (tour.playing) R.drawable.ic_pause else R.drawable.ic_play,
-                    label = stringResource(if (tour.playing) R.string.stop_tour else R.string.play_tour),
-                    onClick = { if (tour.playing) NarratorTour.stop("island console") else NarratorTour.start(plan) },
+                    label = playLabel,
+                    onClick = onPlay,
                     accent = true,
                 )
                 Slider(
@@ -111,7 +146,37 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
                 ConsoleIcon(R.drawable.ic_menu, stringResource(R.string.island_menu), small = true, onClick = onToggleMenu)
                 ConsoleIcon(R.drawable.ic_exit, stringResource(R.string.leave_island), small = true, onClick = onLeave)
             }
+            DragHandle(onMove)
         }
+    }
+}
+
+/**
+ * Grab bar at the bottom of the console, like the bar under a window: pinch it and move the hand to put the
+ * console somewhere else. Drag amounts come in pixels and are turned into meters ([onMove]: right, up, toward the user).
+ */
+@Composable
+private fun DragHandle(onMove: (Float, Float, Float) -> Unit) {
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val lengths = LocalPhysicalLengthConverter.current
+    fun meters(px: Float) = with(density) { lengths.dpToLength(px.toDp(), LengthUnit.Meters) }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(30.dp)
+            .tooltip(text = stringResource(R.string.console_move))
+            .pointerInput(Unit) {
+                detectSpatialDragGesture(
+                    context,
+                    onDragStart = { _, _ -> },
+                    onDragEnd = { _ -> },
+                    onDragCancel = { _ -> },
+                ) { drag -> onMove(meters(drag.dragAmount.x), -meters(drag.dragAmount.y), meters(drag.dragAmount.z)) }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.width(140.dp).height(7.dp).background(PicoTheme.colorScheme.labelTertiary, CircleShape))
     }
 }
 
