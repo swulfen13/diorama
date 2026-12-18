@@ -46,6 +46,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     ANCIENT_RIDER("ancient_rider", V3(0.02f, 0.022f, 0.007f), "ancient rider on a horse: tunic, bronze cuirass, crested helmet and red cloak; horse faces +X; color is the tunic"),
     ELEPHANT("elephant", V3(0.034f, 0.03f, 0.014f), "war elephant with tusks, red saddle cloth and a mahout on its neck; faces +X; color is the hide (grey)"),
     MOUNTAIN("mountain", V3(0.12f, 0.09f, 0.1f), "alpine mountain range: three jagged rock peaks with snowcaps; color is the rock"),
+    SATURN_V("saturn_v", V3(0.016f, 0.12f, 0.016f), "Saturn V moon rocket standing upright: white stages with black bands, fins, silver Apollo spacecraft on top; color is the white paint"),
     ;
 
     companion object {
@@ -132,6 +133,7 @@ object ModelLibrary {
             ModelKind.ANCIENT_RIDER -> ancientRider()
             ModelKind.ELEPHANT -> elephant()
             ModelKind.MOUNTAIN -> mountain()
+            ModelKind.SATURN_V -> saturnV()
         }
     }.parts
 
@@ -898,6 +900,33 @@ object ModelLibrary {
         peak(-0.03f, -0.012f, 0.028f, 0.06f, 1.9f)
         peak(0.03f, 0.012f, 0.026f, 0.052f, 3.1f)
         mesh(rock, PartColor.MAIN)
+    }
+
+    private fun Recipe.saturnV() = sculpt {
+        // Saturn V standing on its five F-1 engines: white stages with black bands, fins, silver Apollo
+        // spacecraft and the red escape tower on top.
+        fun stage(y0: Float, y1: Float, r0: Float, r1: Float, color: PartColor) =
+            tube(V3(0f, y0, 0f), V3(0f, y1, 0f), r0, r1, color, seg = 16)
+        for ((x, z) in listOf(0f to 0f, 0.003f to 0f, -0.003f to 0f, 0f to 0.003f, 0f to -0.003f)) {
+            tube(V3(x, 0f, z), V3(x, 0.003f, z), 0.0013f, 0.0007f, PartColor.BLACK, seg = 8)
+        }
+        stage(0.003f, 0.045f, 0.0052f, 0.0052f, PartColor.MAIN)
+        stage(0.003f, 0.009f, 0.00525f, 0.00525f, PartColor.BLACK)
+        stage(0.036f, 0.04f, 0.00525f, 0.00525f, PartColor.BLACK)
+        for ((dx, dz) in listOf(1f to 0f, -1f to 0f, 0f to 1f, 0f to -1f)) {
+            val w = if (dx != 0f) 0.003f else 0.0006f
+            val d = if (dz != 0f) 0.003f else 0.0006f
+            block(dx * 0.0062f, 0.003f, dz * 0.0062f, w, 0.006f, d, PartColor.MAIN)
+        }
+        stage(0.045f, 0.0475f, 0.0052f, 0.0052f, PartColor.BLACK)
+        stage(0.0475f, 0.075f, 0.0052f, 0.0052f, PartColor.MAIN)
+        stage(0.075f, 0.081f, 0.0052f, 0.0034f, PartColor.MAIN)
+        stage(0.081f, 0.083f, 0.0034f, 0.0034f, PartColor.BLACK)
+        stage(0.083f, 0.097f, 0.0034f, 0.0034f, PartColor.MAIN)
+        stage(0.097f, 0.106f, 0.0034f, 0.0032f, PartColor.MAIN)
+        stage(0.106f, 0.111f, 0.0032f, 0.0032f, PartColor.STEEL)
+        stage(0.111f, 0.1155f, 0.0032f, 0.0008f, PartColor.STEEL)
+        tube(V3(0f, 0.1155f, 0f), V3(0f, 0.12f, 0f), 0.0005f, 0.0002f, PartColor.RED, seg = 6)
     }
 
     // ---- Geometry helpers (natural coordinates) ----
