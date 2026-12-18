@@ -55,13 +55,14 @@ class DocumentaryToursTest {
     }
 
     @Test
-    fun peopleSpeakAndAreMarkedAsImagined() {
+    fun peopleSpeakAndAreMarkedAsImaginedOrRecorded() {
         plans().forEach { (name, plan) ->
             val speakers = plan.objects.filter { it.speaker != null }
             assertTrue("$name has at least four speakers", speakers.size >= 4)
             speakers.forEach { s ->
                 assertTrue("${s.id} says something", s.speech.any { !it.isNullOrBlank() })
-                assertTrue("${s.id} is marked imagined", s.speaker!!.contains("imagined"))
+                // Invented lines say "imagined"; real quotes (e.g. Apollo radio) say "recorded words".
+                assertTrue("${s.id} is marked imagined or recorded", s.speaker!!.let { it.contains("imagined") || it.contains("recorded") })
             }
         }
     }
