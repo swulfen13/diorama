@@ -40,6 +40,7 @@ fun QuestionPanel(modifier: Modifier = Modifier) {
         PlanStore.ask(context, q)
     }
     val suggestions = listOf(
+        stringResource(R.string.suggestion_austerlitz),
         stringResource(R.string.suggestion_mary_celeste),
         stringResource(R.string.suggestion_pompeii),
     )

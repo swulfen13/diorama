@@ -24,6 +24,7 @@
     <string name="question_placeholder">Ask about a moment in history…</string>
     <string name="build_diorama">Build diorama</string>
     <string name="try_label">Try:</string>
+    <string name="suggestion_austerlitz">Napoleon at Austerlitz, 1805</string>
     <string name="suggestion_mary_celeste">The last voyage of the Mary Celeste</string>
     <string name="suggestion_pompeii">Pompeii, the day of the eruption</string>
     <string name="building_scene">Building your diorama…</string>

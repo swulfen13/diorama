@@ -26,6 +26,15 @@ class PlanMatcherTest {
     }
 
     @Test
+    fun napoleonQuestionsPickAusterlitz() {
+        listOf(
+            "Napoleon at Austerlitz, 1805",
+            "How did Napoleon win the battle of the three emperors?",
+            "Napoleons Schlacht gegen die Russen",
+        ).forEach { assertEquals(it, BundledPlans.AUSTERLITZ, PlanMatcher.bestMatch(it)) }
+    }
+
+    @Test
     fun unknownOrEmptyQuestionFallsBackToDefault() {
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("The moon landing in 1969"))
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch(""))

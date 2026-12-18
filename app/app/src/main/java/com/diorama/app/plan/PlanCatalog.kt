@@ -20,8 +20,17 @@ object BundledPlans {
         ),
     )
 
-    val ALL = listOf(MARY_CELESTE, POMPEII)
-    val DEFAULT = MARY_CELESTE
+    val AUSTERLITZ = BundledPlan(
+        asset = "scenes/austerlitz.json",
+        keywords = listOf(
+            "austerlitz", "napoleon", "napoléon", "bonaparte", "battle", "war", "army", "armies", "soldiers",
+            "kutuzov", "tsar", "emperor", "emperors", "three emperors", "1805", "pratzen", "slavkov", "moravia",
+            "french", "russian", "austrian", "conquer", "conquered", "victory",
+        ),
+    )
+
+    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII)
+    val DEFAULT = AUSTERLITZ
 }
 
 /** Picks the bundled plan whose keywords match a question best. Offline fallback for the proxy. */
