@@ -35,6 +35,16 @@ class PlanMatcherTest {
     }
 
     @Test
+    fun troyQuestionsPickTroy() {
+        listOf(
+            "Show me the fall of Troy", "What was the Trojan Horse?", "Did the wooden horse really exist?",
+            "Tell me about Odysseus and the Greeks", "Where did Schliemann dig?",
+        ).forEach { assertEquals(it, BundledPlans.TROY, PlanMatcher.bestMatch(it)) }
+        assertEquals(BundledPlans.TROY, PlanMatcher.curatedMatch("show me the fall of troy!"))
+        assertEquals(null, PlanMatcher.curatedMatch("Napoleon at Austerlitz"))
+    }
+
+    @Test
     fun unknownOrEmptyQuestionFallsBackToDefault() {
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("The moon landing in 1969"))
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch(""))

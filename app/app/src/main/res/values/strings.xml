@@ -34,6 +34,7 @@
     <string name="building_scene">Building your diorama…</string>
     <string name="live_scene">Scene written live by Claude. Check the sources.</string>
     <string name="offline_no_proxy">Offline example – connect a proxy for live scenes.</string>
+    <string name="curated_scene">Curated tour with recorded voices – about ten minutes. Press Play.</string>
     <string name="offline_proxy_failed">Live scene failed – showing an offline example instead.</string>
     <string name="imagined_voice">Imagined voice, based on the sources</string>
     <string name="quoted_line">“%1$s”</string>

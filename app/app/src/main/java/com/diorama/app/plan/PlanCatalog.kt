@@ -1,7 +1,11 @@
 package com.diorama.app.plan
 
-/** A hand-written plan shipped in the APK, with the words that make a question pick it. */
-data class BundledPlan(val asset: String, val keywords: List<String>)
+/**
+ * A hand-written plan shipped in the APK, with the words that make a question pick it. A plan with [names]
+ * is a curated, voiced documentary tour: a question that names it gets this tour even when the proxy could
+ * write a live plan.
+ */
+data class BundledPlan(val asset: String, val keywords: List<String>, val names: List<String> = emptyList())
 
 /** The plans bundled under src/main/assets/scenes. The first one is the default. */
 object BundledPlans {
@@ -29,7 +33,17 @@ object BundledPlans {
         ),
     )
 
-    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII)
+    val TROY = BundledPlan(
+        asset = "scenes/troy.json",
+        keywords = listOf(
+            "troy", "trojan", "trojans", "wooden horse", "horse", "helen", "paris", "odysseus", "ulysses", "achilles",
+            "hector", "priam", "homer", "iliad", "odyssey", "virgil", "aeneid", "sinon", "laocoon", "cassandra",
+            "schliemann", "hisarlik", "greeks", "greek", "bronze age", "siege", "myth", "legend",
+        ),
+        names = listOf("troy", "trojan horse", "wooden horse", "trojan war", "fall of troy", "hisarlik"),
+    )
+
+    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII, TROY)
     val DEFAULT = AUSTERLITZ
 }
 
@@ -59,6 +73,12 @@ object PlanMatcher {
     ): BundledPlan {
         val best = plans.maxByOrNull { score(question, it) } ?: return default
         return if (score(question, best) > 0) best else default
+    }
+
+    /** The curated tour whose name appears in [question] (e.g. "troy" in "Show me the fall of Troy"), or null. */
+    fun curatedMatch(question: String, plans: List<BundledPlan> = BundledPlans.ALL): BundledPlan? {
+        val joined = " " + tokenize(question).joinToString(" ") + " "
+        return plans.firstOrNull { plan -> plan.names.any { joined.contains(" " + tokenize(it).joinToString(" ") + " ") } }
     }
 
     internal fun tokenize(text: String): List<String> =

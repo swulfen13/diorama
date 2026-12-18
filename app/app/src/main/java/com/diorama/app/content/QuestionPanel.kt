@@ -102,6 +102,7 @@ private fun AskStatusLine(status: AskStatus) {
                 PlanOrigin.LIVE -> stringResource(R.string.live_scene)
                 PlanOrigin.OFFLINE_NO_PROXY -> stringResource(R.string.offline_no_proxy)
                 PlanOrigin.OFFLINE_PROXY_FAILED -> stringResource(R.string.offline_proxy_failed)
+                PlanOrigin.CURATED -> stringResource(R.string.curated_scene)
             }
             Text(
                 text = note,

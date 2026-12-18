@@ -18,6 +18,8 @@ enum class PlanOrigin {
     OFFLINE_NO_PROXY,
     /** Bundled example plan: the proxy was configured but failed or returned an invalid plan. */
     OFFLINE_PROXY_FAILED,
+    /** A curated, voiced documentary tour the question named (used even when a proxy is configured). */
+    CURATED,
 }
 
 data class PlanAnswer(val plan: ScenePlan, val origin: PlanOrigin, val bundled: BundledPlan?)
@@ -35,6 +37,7 @@ class PlanRepository(
     private val log: (String) -> Unit = {},
 ) {
     fun answer(question: String): PlanAnswer {
+        PlanMatcher.curatedMatch(question)?.let { return PlanAnswer(loadBundled(it), PlanOrigin.CURATED, it) }
         if (proxyUrl.isNotBlank()) {
             try {
                 when (val result = ScenePlanParser.parse(fetch(proxyUrl, question))) {

@@ -55,4 +55,20 @@ class PlanRepositoryTest {
             assertEquals(body, BundledPlans.DEFAULT, answer.bundled)
         }
     }
+
+    @Test
+    fun namedCuratedTourWinsOverTheProxy() {
+        var fetched = false
+        val repo = PlanRepository("https://proxy.example", readAsset, fetch = { _, _ -> fetched = true; livePlan })
+        val answer = repo.answer("Show me the fall of Troy")
+        assertEquals(PlanOrigin.CURATED, answer.origin)
+        assertEquals(BundledPlans.TROY, answer.bundled)
+        assertEquals(false, fetched)
+    }
+
+    @Test
+    fun questionWithoutATourNameStillGoesToTheProxy() {
+        val repo = PlanRepository("https://proxy.example", readAsset, fetch = { _, _ -> livePlan })
+        assertEquals(PlanOrigin.LIVE, repo.answer("What was the horse of Alexander called?").origin)
+    }
 }
