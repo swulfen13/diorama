@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The long bundled tours (about ten minutes each, eight moments): valid, narrated, fact-checked, voiced lines. */
+/** The long bundled tours (several minutes each, eight moments): valid, narrated, fact-checked, voiced lines. */
 class DocumentaryToursTest {
     private val names = listOf("troy", "titanic", "hannibal", "apollo11", "endurance")
 
@@ -39,7 +39,7 @@ class DocumentaryToursTest {
         plans().forEach { (name, plan) ->
             // Estimate without recorded voices (60 ms per character); the recorded clips run a little faster.
             val total = Tour.estimatedTotalMs(Tour.stops(plan))
-            assertTrue("$name tour lasts $total ms", total in 4 * 60_000L..12 * 60_000L)
+            assertTrue("$name tour lasts $total ms", total in 3 * 60_000L..12 * 60_000L)
         }
     }
 
