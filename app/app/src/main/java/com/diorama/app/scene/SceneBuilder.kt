@@ -323,18 +323,19 @@ class SceneBuilder {
     fun applyAmbience(newLook: AmbienceLook) {
         if (newLook == look) return
         look = newLook
-        materials.forEach { (hex, material) -> setColor(material, look.shade(parseColor(hex))) }
+        materials.forEach { (hex, material) -> if (material.valid) setColor(material, look.shade(parseColor(hex))) }
     }
 
-    /** Scene material for [hex], shaded with the current ambience. */
-    private fun material(hex: String): Material = materials.getOrPut(hex) {
-        createMaterial().also { setColor(it, look.shade(parseColor(hex))) }
-    }
+    /**
+     * Scene material for [hex], shaded with the current ambience. The runtime releases a material once no
+     * entity uses it any more (e.g. while its only object is highlighted), so a released one is recreated.
+     */
+    private fun material(hex: String): Material = materials[hex]?.takeIf { it.valid }
+        ?: createMaterial().also { setColor(it, look.shade(parseColor(hex))); materials[hex] = it }
 
-    /** Material for [hex] that keeps its color in every ambience. */
-    private fun fixedMaterial(hex: String): Material = fixedMaterials.getOrPut(hex) {
-        createMaterial().also { setColor(it, parseColor(hex)) }
-    }
+    /** Material for [hex] that keeps its color in every ambience (recreated after release, see [material]). */
+    private fun fixedMaterial(hex: String): Material = fixedMaterials[hex]?.takeIf { it.valid }
+        ?: createMaterial().also { setColor(it, parseColor(hex)); fixedMaterials[hex] = it }
 
     private fun parseColor(hex: String) = Rgba.parse(hex) ?: Rgba(1f, 1f, 1f, 1f)
 
