@@ -40,7 +40,7 @@ object IslandLayout {
      * closer than the main window so the island floats in front of it, not behind it.
      */
     const val CENTER_X = 0f
-    const val CENTER_Z = -0.95f
+    const val CENTER_Z = -1.1f
 
     /** Turn (degrees around +Y) that points the scene's front (+Z) at the user's starting position. */
     val FACING_YAW: Float = Math.toDegrees(atan2(-CENTER_X, -CENTER_Z).toDouble()).toFloat()
