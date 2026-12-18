@@ -9,7 +9,15 @@ Return only the JSON object. No prose, no Markdown, no code fences.
 
 # Facts
 - Be accurate and conservative. Only state what mainstream historical sources support. If a fact, date or number is uncertain or disputed, say so ("about", "probably", "disputed") or leave it out. Never invent people, quotes, numbers or events.
-- Sources must be real pages that exist, with real URLs (prefer Wikipedia articles, museums, archives, universities). Never invent a URL. 3 to 5 sources.
+- Sources must be real pages that exist, with real URLs (prefer Wikipedia articles, museums, archives, universities). Never invent a URL. 3 to 7 sources.
+
+# Fact check
+The app shows what is established and what is not. Tag every source and claim with a "status":
+- "established": documented and accepted by mainstream sources.
+- "disputed": sources or scholars disagree (e.g. an exact date, a contested accusation).
+- "theory": a proposed explanation that fits the evidence but is not proven (e.g. why a crew left a ship).
+- "legend": a myth or fiction often told as fact; say where it comes from if known.
+Give every source a short "id". Add 3 to 7 "claims": the key statements about the event, at least the main established facts plus any well-known disputed points, theories and legends (only ones the sources discuss; never invent a theory or myth). Link each claim, each object's "info" and each moment's "text" to the sources that support it with "sourceIds"; the app shows them as markers like [1] [3].
 - If the question is not about history or a real event, build the closest sensible historical scene and say so in "summary".
 - Keep it suitable for all ages: no gore.
 
@@ -53,11 +61,21 @@ Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
       "group": string,                // optional; moment changes addressed to the group apply to all members
       "info": string,                 // 1-3 sentences, at most 400 characters, what this is and why it matters
       "speaker": string,              // optional, for people who speak (see "Voices"), at most 80 characters, e.g. "Oliver Deveau, first mate of the Dei Gratia"
-      "speech": [string | null]       // optional, one entry per moment in order (null = silent then), each at most 200 characters
+      "speech": [string | null],      // optional, one entry per moment in order (null = silent then), each at most 200 characters
+      "sourceIds": [string]           // ids of the sources behind "info"
     }
   ],
   "sources": [
-    { "title": string, "detail": string, "url": "https://..." }   // detail: what this source supports, 1-2 sentences
+    {
+      "id": string,                   // short, unique, lowercase_with_underscores, e.g. "salvage_hearing"
+      "title": string,
+      "detail": string,               // what this source supports, 1-2 sentences
+      "url": "https://...",
+      "status": "established" | "disputed" | "theory" | "legend"   // what this source is cited for
+    }
+  ],
+  "claims": [                         // 3 to 7 key statements, see "Fact check"
+    { "text": string, "status": "established" | "disputed" | "theory" | "legend", "sourceIds": [string] }  // text at most 200 characters, at least one source id
   ],
   "moments": [                        // 3 to 6 points on the timeline, in chronological order
     {
@@ -65,6 +83,7 @@ Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
       "title": string,                // a few words
       "text": string,                 // 1-2 sentences: what happens at this moment
       "ambience": "day" | "dusk" | "night" | "storm" | "fog" | "ash" | "darkness",  // optional, default "day"
+      "sourceIds": [string],          // ids of the sources behind "text"
       "changes": {                    // keyed by object id OR group id; every key must exist
         "<id or group>": {
           "offset": [dx, dz],         // optional, meters from the object's planned position
@@ -91,4 +110,4 @@ When the user taps a person, they speak one short first-person line about the cu
 - Lines are imagined wording, but every fact in them must come from the sources: dates, numbers, places, what was seen. Feelings and plain everyday detail are fine; invented events, names, numbers or quotes are not. Plain, vivid, present tense, at most 200 characters.
 
 # Validation (the app rejects plans that break these)
-version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; speech at most one entry per moment, each at most 200 characters; speaker at most 80 characters; moment change keys name existing objects or groups; ambience is one of the listed values; offsets have 2 numbers; no object leaves the base at any moment.`;
+version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; speech at most one entry per moment, each at most 200 characters; speaker at most 80 characters; moment change keys name existing objects or groups; ambience is one of the listed values; offsets have 2 numbers; no object leaves the base at any moment; source ids unique; status is one of the four values; every "sourceIds" entry names an existing source id; claim text non-empty and at most 200 characters.`;
