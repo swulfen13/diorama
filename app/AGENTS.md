@@ -107,6 +107,11 @@ and timeline need per-entity placement and animation. A volumetric window gives 
   Island panels (`IslandPanels.kt`): console (`IslandConsole`) and info panel (`IslandInfoPanel`) are SpatialView
   attachments under an identity `worldRoot` in Stage space, placed every frame by `IslandLayout.consolePose` /
   `infoAnchor`; `HologramBuilder.buildLeader/applyLeader` draws the line from the tapped object to the panel. The
+  console glides (20 %/frame) toward `IslandState.consolePin ?: consolePose(zoom)`; its grab bar (`DragHandle`,
+  `detectSpatialDragGesture` inside the panel, px → m via `LocalPhysicalLengthConverter`, y flipped) pins it with
+  `IslandLayout.movedConsole` (height 0.4–2.2 m, ≥0.3 m from the user, faces the user); the pin is cleared when the
+  island opens. `IslandState.consoleCollapsed` folds it to a bar (Play, date, speaker, unfold). Speaker + slider set
+  `FigureVoice.enabled/volume`. Debug: `ISLAND --es console fold|unfold|home`, `--ef console_dx/dy/dz <m>`. The
   Stage minimizes the main window on open (`IslandState.mainHidden`); `HomePage` restores it **before**
   `closeStage()` – restoring fails once no Stage is open.
 - `app/src/main/AndroidManifest.xml` – window container metadata (size, style, scale).
