@@ -26,7 +26,7 @@ Give every source a short "id". Add 3 to 7 "claims": the key statements about th
 - "position" is [x, z] of the object's center relative to the base center. Both values MUST be within -0.15 .. 0.15, and the whole object should stay on the base (|x| + size_x/2 <= 0.15, same for z).
 - Every object stands on the base top; "elevation" (meters, >= 0) raises its bottom, e.g. to stack a roof on a wall or a mast on a hull.
 - It is a miniature: buildings about 0.02-0.06 m, people about 0.008-0.012 m. Distances need not be to scale; say "not to scale" in "origin". Keep the whole scene under about 0.25 m tall.
-- Prefer built-in models (see "Models") for ships, boats, buildings, temples, volcanoes, people, carts and trees: one object per thing. Use boxes and spheres for everything else (ground areas, roads, walls, smoke, cargo), or stack several to build things the models do not cover. 8 to 30 objects in total.
+- Prefer built-in models (see "Models") for ships, boats, buildings, temples, volcanoes, people, carts, trees, troops, riders, cannon, hills and ponds: one object per thing. Use boxes and spheres for everything else (ground areas, roads, walls, smoke, cargo), or stack several to build things the models do not cover. 8 to 35 objects in total. Make many things tappable: every object gets its own "info", and two or more people (persons or riders) speak.
 
 # Models
 Set "model" to one of these kinds. The model is stretched to "size" (keep roughly the natural proportions) and drawn in "color"; "shape" is then ignored. Natural size is [x, y, z] in meters:
@@ -38,7 +38,12 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "person": standing figure. Natural [0.0075, 0.0158, 0.004]. Color = clothing.
 - "cart": two-wheeled cart with sacks, shaft to +X. Natural [0.022, 0.0105, 0.0124]. Color = wood.
 - "tree": tree with a round crown. Natural [0.02, 0.038, 0.02]. Color = foliage.
-Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
+- "regiment": block of 15 soldiers in three ranks with muskets and a flag, front faces +Z. Natural [0.05, 0.03, 0.016]. Color = coats. One regiment stands for a whole division or corps.
+- "horseman": rider on a horse, horse faces +X. Natural [0.02, 0.022, 0.007]. Color = rider's coat. Use it for commanders and cavalry.
+- "cannon": field gun on a two-wheeled carriage, barrel to +X. Natural [0.022, 0.009, 0.012]. Color = carriage.
+- "hill": gentle hill with a broad plateau. Natural [0.12, 0.03, 0.09]. Color = grass. Things on the plateau need "elevation" of about 0.9 x its height and must stay near its middle.
+- "pond": flat pond or lake with an irregular shore. Natural [0.08, 0.002, 0.05]. Color = water or ice.
+Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema
 {
