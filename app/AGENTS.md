@@ -47,6 +47,16 @@ Scene plan -> three windows:
   disputed, theory, legend – unknown = parser error; duplicate source ids or `sourceIds` naming a missing source = error.
   `Citations` numbers sources 1..n in plan order; InfoCard and TimelinePanel append markers like "[1][3]" (`Citations.cite`).
   Keep in sync with `../proxy/src/prompt.ts`.
+- **Narrator tour** (`scene/Tour.kt` pure schedule, `content/NarratorTour.kt` player): moments have optional `narration`
+  (≤300 chars; missing = "title. text") and `focus` (object/group ids, validated; groups expand to members, hidden ones are
+  skipped). Per moment: ease `TimelineState.position` there (`Tour.MOVE_MS` 3 s cubic ease-in-out, 33 ms frames), then
+  `FigureVoice.narrate` (suspends until `UtteranceProgressListener.onDone`; false without engine / voice off / interrupted)
+  while `Tour.highlightAt` cycles the focus steps (2.5 s each); without speech the stop lasts `Tour.dwellMs` (reading time
+  60 ms/char, min 4 s), then a 0.6 s pause. `NarratorTour.status` (playing, moment, subtitle `narration`, `highlightIds`) drives
+  the Play/Stop button + subtitle in `TimelinePanel` and the highlight in `DioramaPage` (a tapped object wins). Stop triggers:
+  the position differs from the last value the tour wrote (slider, dial, SET_TIMELINE), a selection, a different plan,
+  `PlanStore.ask`, Stop. Logs `NarratorTour: Stop i/n … at +ms` and `Tour finished after … ms`. Bundled tours ≈ 75 s (unit test
+  keeps them in 60–90 s). Keep the narration rules in sync with `../proxy/src/prompt.ts`.
 Diorama and Sources open on launch via `LocalSpatialNavigator`.
 
 ## Why this structure
@@ -64,7 +74,7 @@ and timeline need per-entity placement and animation. A volumetric window gives 
 - `app/src/main/java/com/diorama/app/content/InfoCard.kt` – explains the object tapped in the Diorama window (`SelectionState`).
 - `app/src/main/java/com/diorama/app/scene/ModelLibrary.kt` – built-in model kinds (pure Kotlin recipes, natural sizes, part list per kind; unit-tested bounds). Keep the kind list in sync with `../proxy/src/prompt.ts`.
 - `app/src/main/java/com/diorama/app/scene/TimeDial.kt` – time dial math (angle per timeline position, twist/drag → time); the dial Entity is built in `SceneBuilder.buildDial`, its drag gesture lives in `DioramaPage`.
-- `app/src/main/java/com/diorama/app/content/TimelinePanel.kt` – timeline slider; writes `TimelineState.position` (0..moments-1), snaps on release.
+- `app/src/main/java/com/diorama/app/content/TimelinePanel.kt` – timeline slider; writes `TimelineState.position` (0..moments-1), snaps on release; Play/Stop tour button and narrator subtitle.
 - `app/src/main/java/com/diorama/app/content/DioramaPage.kt` – Diorama window: build from plan, place models, fit, dispose.
 - `app/src/main/java/com/diorama/app/scene/` – plan format/parser (`ScenePlan.kt`), Entity builder (`SceneBuilder.kt`) and
   timeline math (`Timeline.kt`: resolve moments per object, interpolate at a slider position).
@@ -75,7 +85,8 @@ and timeline need per-entity placement and animation. A volumetric window gives 
   `am broadcast -a com.diorama.app.SET_TIMELINE -p com.diorama.app --ef t 2.5` to set the timeline and
   `am broadcast -a com.diorama.app.SELECT -p com.diorama.app --es id mc_lifeboat` to select an object and
   `am broadcast -a com.diorama.app.ASK -p com.diorama.app --es q pompeii` to ask a question – one word, adb splits
-  spaces) and `LaunchActivity`.
+  spaces) and `am broadcast -a com.diorama.app.TOUR -p com.diorama.app --es action start` (or `stop`) for the narrator
+  tour – and `LaunchActivity`.
 - `app/src/main/AndroidManifest.xml` – window container metadata (size, style, scale).
 - `app/build.gradle.kts` – Spatial BOM deps; `noCompress` for `usdz`/`glb`/`bundle`; `BuildConfig.PROXY_URL` from
   `local.properties`.
@@ -111,4 +122,4 @@ the centre). Always `pico-cli camera reset -d emulator-5554` afterwards.
 ## Next steps
 1. Deploy the proxy with a real key and try live plans (code done).
 2. More model kinds / generated models (Tripo) for things the built-in library does not cover.
-3. Narration of the current moment (reuse `FigureVoice`'s TTS).
+3. Background music for the tour (e.g. a synthesized ambient loop); camera path for a framed tour recording.
