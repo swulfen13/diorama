@@ -3,6 +3,7 @@ package com.diorama.app.content
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
+import android.os.SystemClock
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
@@ -143,6 +144,9 @@ object FigureVoice {
         val hasClip = hasClip(text)
         val engine = tts
         if (!hasClip && (engine == null || !ttsReady)) return false
+        narrationId = utteranceId
+        narrationStartMs = SystemClock.elapsedRealtime()
+        narrationEstimateMs = (text.length * TTS_MS_PER_CHAR).coerceAtLeast(1L)
         return suspendCancellableCoroutine { cont ->
             pending[utteranceId] = cont
             currentUtterance = utteranceId
@@ -155,6 +159,26 @@ object FigureVoice {
             else engine?.speak(text, TextToSpeech.QUEUE_FLUSH, ttsParams(), utteranceId) == TextToSpeech.SUCCESS
             if (!started) finish(utteranceId, false)
         }
+    }
+
+    private var narrationId: String? = null
+    private var narrationStartMs = 0L
+    private var narrationEstimateMs = 1L
+
+    /** Rough speaking time per character of the TTS engine, for subtitles when there is no recorded clip. */
+    private const val TTS_MS_PER_CHAR = 65L
+
+    /**
+     * How far (0..1) the narration being read has got: the recorded clip's position, or an estimate for the
+     * TTS engine. Null while no narration is being read. For subtitles that follow the voice.
+     */
+    fun narrationProgress(): Float? {
+        val id = narrationId ?: return null
+        if (currentUtterance != id || !pending.containsKey(id)) return null
+        player?.takeIf { playerUtterance == id }?.let { p ->
+            runCatching { p.currentPosition.toFloat() / p.duration.coerceAtLeast(1) }.getOrNull()?.let { return it.coerceIn(0f, 1f) }
+        }
+        return ((SystemClock.elapsedRealtime() - narrationStartMs).toFloat() / narrationEstimateMs).coerceIn(0f, 1f)
     }
 
     private fun ttsParams() = android.os.Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume.value) }
