@@ -51,6 +51,7 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "warrior": ancient warrior with bronze armour, crested helmet, round shield and spear, faces +Z. Natural [0.013, 0.018, 0.007]. Color = tunic and shield. Use it for Bronze Age and classical soldiers, single or in small groups.
 - "serpent": sea serpent with coils arching out of the water and a raised head, swims to +X. Natural [0.05, 0.029, 0.014]. Color = scales. Set it on water.
 - "fire": blaze with flame tongues and a smoke column drifting to +X. Natural [0.03, 0.058, 0.03]. Color = smoke. Use it for burning towns, ships or camps.
+- "ruins": excavated ruins on a mound with room walls, a trench and a cut-away block of stacked city layers at +Z. Natural [0.08, 0.0162, 0.06]. Color = earth.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema

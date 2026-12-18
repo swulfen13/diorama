@@ -36,6 +36,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     WARRIOR("warrior", V3(0.013f, 0.018f, 0.007f), "ancient warrior with bronze armour, crested helmet, round shield and spear; faces +Z; color is the tunic and shield"),
     SERPENT("serpent", V3(0.05f, 0.029f, 0.014f), "sea serpent: coils arching out of the water and a raised horned head; swims toward +X; color is the scales"),
     FIRE("fire", V3(0.03f, 0.058f, 0.03f), "blazing fire with flame tongues and a smoke column drifting toward +X; color is the smoke"),
+    RUINS("ruins", V3(0.08f, 0.0162f, 0.06f), "excavated ruins on a mound: low room walls, a trench and a cut-away block of stacked city layers at +Z; color is the earth"),
     ;
 
     companion object {
@@ -112,6 +113,7 @@ object ModelLibrary {
             ModelKind.WARRIOR -> warrior()
             ModelKind.SERPENT -> serpent()
             ModelKind.FIRE -> fire()
+            ModelKind.RUINS -> ruins()
         }
     }.parts
 
@@ -634,6 +636,28 @@ object ModelLibrary {
             val rr = 0.0045f + 0.005f * t
             ellipsoid(V3(0.001f + 0.004f * t, 0.022f + 0.029f * t, 0.0006f * sin(i * 1.7f)), V3(rr, rr * 0.75f, rr * 0.9f), PartColor.MAIN, seg = 10, rings = 5)
         }
+    }
+
+    private fun Recipe.ruins() {
+        // An excavated mound: low stone walls of rooms, a trench cut across it, scattered stones, and at the
+        // front (+Z) a cut-away block that shows the city layers stacked on top of each other.
+        val rings = listOf(blob(0f, 0.034f, 0.025f, 0.2f), blob(0.004f, 0.031f, 0.022f, 0.5f), blob(0.007f, 0.026f, 0.018f, 0.8f, wobble = 0.05f))
+        mesh(loft(rings, false, true), PartColor.MAIN)
+        box(0.004f, 0.007f, -0.004f, 0.044f, 0.0005f, 0.009f, PartColor.DARK) // trench floor
+        listOf(-0.0085f, 0.0005f).forEach { z -> box(0.004f, 0.007f, z, 0.044f, 0.0022f, 0.0008f, PartColor.DARK) } // trench edges
+        val walls = listOf(
+            floatArrayOf(-0.016f, 0.006f, 0.014f, 0.001f), floatArrayOf(-0.016f, -0.012f, 0.014f, 0.001f),
+            floatArrayOf(-0.0225f, -0.003f, 0.001f, 0.019f), floatArrayOf(-0.0095f, -0.003f, 0.001f, 0.019f),
+            floatArrayOf(0.012f, 0.008f, 0.016f, 0.001f), floatArrayOf(0.0195f, 0.0015f, 0.001f, 0.013f),
+            floatArrayOf(0.006f, -0.013f, 0.012f, 0.001f), floatArrayOf(0.022f, -0.009f, 0.001f, 0.008f),
+        )
+        walls.forEach { (x, z, w, d) -> box(x, 0.007f, z, w, 0.0032f, d, PartColor.LIGHT) }
+        listOf(0.024f to 0.012f, -0.026f to 0.011f, 0.017f to -0.016f).forEach { (x, z) ->
+            sphere(x, 0.0068f, z, 0.002f, 0.0014f, 0.0018f, PartColor.LIGHT)
+        }
+        // Layer section: nine bands, the burnt one dark, labelled by color only (info text explains it).
+        val bands = listOf(PartColor.MAIN, PartColor.LIGHT, PartColor.DARK, PartColor.MAIN, PartColor.LIGHT, PartColor.BLACK, PartColor.DARK, PartColor.MAIN, PartColor.LIGHT)
+        bands.forEachIndexed { i, c -> box(-0.004f, i * 0.0018f, 0.021f, 0.03f, 0.0018f, 0.009f, c) }
     }
 
     // ---- Geometry helpers (natural coordinates) ----
