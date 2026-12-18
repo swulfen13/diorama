@@ -45,6 +45,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     STEAMER("steamer", V3(0.11f, 0.04f, 0.0162f), "smaller steamer with one red funnel, white deckhouse and two masts; bow points to +X; color is the hull"),
     ANCIENT_RIDER("ancient_rider", V3(0.02f, 0.022f, 0.007f), "ancient rider on a horse: tunic, bronze cuirass, crested helmet and red cloak; horse faces +X; color is the tunic"),
     ELEPHANT("elephant", V3(0.034f, 0.03f, 0.014f), "war elephant with tusks, red saddle cloth and a mahout on its neck; faces +X; color is the hide (grey)"),
+    MOUNTAIN("mountain", V3(0.12f, 0.09f, 0.1f), "alpine mountain range: three jagged rock peaks with snowcaps; color is the rock"),
     ;
 
     companion object {
@@ -130,6 +131,7 @@ object ModelLibrary {
             ModelKind.STEAMER -> steamer()
             ModelKind.ANCIENT_RIDER -> ancientRider()
             ModelKind.ELEPHANT -> elephant()
+            ModelKind.MOUNTAIN -> mountain()
         }
     }.parts
 
@@ -863,6 +865,39 @@ object ModelLibrary {
         ellipsoid(V3(0.0068f, 0.0288f, 0f), V3(0.001f, 0.0011f, 0.001f), PartColor.SKIN)
         ellipsoid(V3(0.0064f, 0.0293f, 0f), V3(0.0009f, 0.0006f, 0.0009f), PartColor.BLACK, seg = 6, rings = 4)
         tube(V3(0.0089f, 0.025f, 0.0014f), V3(0.0105f, 0.0275f, 0.0016f), 0.00012f, 0.0001f, PartColor.DARK_WOOD, seg = 3) // goad
+    }
+
+    private fun Recipe.mountain() {
+        // Alpine range: three jagged peaks, bare rock below and snow above the snow line.
+        val rock = mutableListOf<V3>()
+        fun peak(cx: Float, cz: Float, r: Float, h: Float, seed: Float) {
+            val n = 11
+            fun ring(t: Float, grow: Float): List<V3> = (0..n).map { j ->
+                val k = j % n
+                val ph = 2 * PI.toFloat() * k / n
+                val wobble = 1f + 0.1f * sin(k * 2.3f + seed) + 0.05f * cos(k * 5.1f + seed * 1.7f)
+                val rr = r * (1f - t) * wobble * grow
+                V3(cx + cos(ph) * rr, t * h, cz + sin(ph) * rr)
+            }
+            fun band(out: MutableList<V3>, lo: List<V3>, hi: List<V3>) {
+                for (j in 0 until n) {
+                    out += lo[j]; out += hi[j + 1]; out += lo[j + 1]
+                    out += lo[j]; out += hi[j]; out += hi[j + 1]
+                }
+            }
+            val apex = V3(cx + r * 0.04f, h, cz)
+            val rockRings = listOf(ring(0f, 1f), ring(0.32f, 1f), ring(0.62f, 1f))
+            for (i in 0 until rockRings.size - 1) band(rock, rockRings[i], rockRings[i + 1])
+            val snow = mutableListOf<V3>()
+            val snowRings = listOf(ring(0.56f, 1.06f), ring(0.8f, 1.04f))
+            band(snow, snowRings[0], snowRings[1])
+            for (j in 0 until n) { snow += snowRings[1][j]; snow += apex; snow += snowRings[1][j + 1] }
+            mesh(snow, PartColor.ICE)
+        }
+        peak(0.004f, 0.004f, 0.042f, 0.09f, 0.3f)
+        peak(-0.03f, -0.012f, 0.028f, 0.06f, 1.9f)
+        peak(0.03f, 0.012f, 0.026f, 0.052f, 3.1f)
+        mesh(rock, PartColor.MAIN)
     }
 
     // ---- Geometry helpers (natural coordinates) ----
