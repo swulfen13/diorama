@@ -28,6 +28,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     CANNON("cannon", V3(0.022f, 0.009f, 0.012f), "field gun on a two-wheeled carriage; barrel points to +X; color is the carriage"),
     HILL("hill", V3(0.12f, 0.03f, 0.09f), "gentle hill with a broad, almost flat top (things on top need elevation ≈ 0.9 × height); color is the grass"),
     POND("pond", V3(0.08f, 0.002f, 0.05f), "flat pond or lake with an irregular shore; color is the water or ice"),
+    CITY_WALL("city_wall", V3(0.12f, 0.032f, 0.02f), "stretch of city wall: sloping stone base, battlements, a wooden gate between two towers; front faces +Z; color is the stone"),
     ;
 
     companion object {
@@ -95,6 +96,7 @@ object ModelLibrary {
             ModelKind.CANNON -> cannon()
             ModelKind.HILL -> hill()
             ModelKind.POND -> pond()
+            ModelKind.CITY_WALL -> cityWall()
         }
     }.parts
 
@@ -405,6 +407,32 @@ object ModelLibrary {
         mesh(loft(listOf(blob(0f, 0.034f, 0.021f, 0.4f, wobble = 0.1f, n = 24), shore), false, true), PartColor.DARK_WOOD)
         mesh(cap(blob(0.0018f, 0.031f, 0.019f, 0.4f, wobble = 0.1f, n = 24), up = true), PartColor.MAIN)
         mesh(cap(blob(0.002f, 0.014f, 0.008f, 1.4f, wobble = 0.12f, n = 16), up = true), PartColor.LIGHT) // glint
+    }
+
+    private fun Recipe.cityWall() {
+        // Sloping stone base and a mudbrick wall with battlements, broken by a gate between two towers.
+        val base = listOf(-0.0075f to 0f, 0.009f to 0f, 0.0055f to 0.011f, -0.0065f to 0.011f)
+        listOf(-0.06f to -0.006f, 0.006f to 0.06f).forEach { (x0, x1) ->
+            mesh(prismAlongX(base, x0, x1), PartColor.MAIN)
+            box((x0 + x1) / 2, 0.011f, -0.0005f, x1 - x0, 0.011f, 0.011f, PartColor.LIGHT)
+            var x = x0 + 0.002f
+            while (x < x1 - 0.002f) {
+                box(x, 0.022f, 0.004f, 0.0025f, 0.0025f, 0.002f, PartColor.LIGHT)
+                x += 0.005f
+            }
+        }
+        // Towers: flanking the gate and at both ends, a little taller, with their own battlements.
+        listOf(-0.0125f, 0.0125f, -0.052f, 0.052f).forEach { x ->
+            box(x, 0f, 0.001f, 0.014f, 0.0285f, 0.017f, PartColor.MAIN)
+            box(x, 0.0285f, 0.001f, 0.015f, 0.001f, 0.018f, PartColor.DARK)
+            listOf(-0.005f, 0f, 0.005f).forEach { dx -> box(x + dx, 0.0295f, 0.0085f, 0.0028f, 0.0025f, 0.0015f, PartColor.LIGHT) }
+            box(x, 0.016f, 0.0097f, 0.002f, 0.004f, 0.0006f, PartColor.BLACK) // arrow slit
+        }
+        // Gate: wooden doors under a stone lintel.
+        box(0f, 0f, 0.003f, 0.011f, 0.015f, 0.0015f, PartColor.DARK_WOOD)
+        box(0f, 0.0075f, 0.0039f, 0.0006f, 0.0075f, 0.0003f, PartColor.BLACK)
+        box(0f, 0.015f, 0.001f, 0.012f, 0.008f, 0.012f, PartColor.LIGHT)
+        listOf(-0.004f, 0f, 0.004f).forEach { dx -> box(dx, 0.023f, 0.004f, 0.0025f, 0.0025f, 0.002f, PartColor.LIGHT) }
     }
 
     // ---- Geometry helpers (natural coordinates) ----
