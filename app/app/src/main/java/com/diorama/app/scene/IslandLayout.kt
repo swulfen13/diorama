@@ -49,7 +49,7 @@ object IslandLayout {
     val DISTANCE: Float = hypot(CENTER_X, CENTER_Z)
 
     /** Height of the ground surface above the floor at zoom 1 and below, in meters. */
-    const val TABLE_HEIGHT = 1.15f
+    const val TABLE_HEIGHT = 1.35f
 
     /** Up to this zoom the island stays at table height (its rock still clears the floor). */
     const val SINK_START_ZOOM = 2.4f
