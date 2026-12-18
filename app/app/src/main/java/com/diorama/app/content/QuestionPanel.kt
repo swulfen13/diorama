@@ -1,6 +1,8 @@
 package com.diorama.app.content
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,6 +31,7 @@ import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.TextField
 
 /** Question box: type a question (or tap a suggestion) and the diorama is rebuilt from the answer. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuestionPanel(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -43,6 +46,7 @@ fun QuestionPanel(modifier: Modifier = Modifier) {
         stringResource(R.string.suggestion_austerlitz),
         stringResource(R.string.suggestion_mary_celeste),
         stringResource(R.string.suggestion_pompeii),
+        stringResource(R.string.suggestion_troy),
     )
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -65,12 +69,13 @@ fun QuestionPanel(modifier: Modifier = Modifier) {
                 Text(text = stringResource(R.string.build_diorama))
             }
         }
-        Row(
+        FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(
                 text = stringResource(R.string.try_label),
+                modifier = Modifier.align(Alignment.CenterVertically),
                 style = PicoTheme.typography.labelMedium,
                 color = PicoTheme.colorScheme.labelTertiary,
             )
