@@ -51,6 +51,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     LM_DESCENT("lm_descent", V3(0.02f, 0.0105f, 0.02f), "descent stage of the lunar module left on the Moon: gold foil on four legs; ladder faces +X"),
     LM_ASCENT("lm_ascent", V3(0.013f, 0.0083f, 0.0097f), "ascent stage of the lunar module (crew cabin) on its own, lifting off; front faces +X; color is the cabin"),
     ASTRONAUT("astronaut", V3(0.008f, 0.0158f, 0.0062f), "Apollo astronaut in a white spacesuit with backpack and gold visor; faces +Z; color is the suit"),
+    FLAG("flag", V3(0.012f, 0.02f, 0.0016f), "flag on a pole held out by a horizontal rod (as on the Moon): red and white stripes; color is the canton"),
     ;
 
     companion object {
@@ -142,6 +143,7 @@ object ModelLibrary {
             ModelKind.LM_DESCENT -> lmDescent()
             ModelKind.LM_ASCENT -> lmAscent()
             ModelKind.ASTRONAUT -> astronaut()
+            ModelKind.FLAG -> flag()
         }
     }.parts
 
@@ -986,6 +988,21 @@ object ModelLibrary {
         block(0f, 0.0086f, 0.0014f, 0.0022f, 0.0012f, 0.0008f, PartColor.STEEL)
         ellipsoid(V3(0f, 0.0141f, 0.0002f), V3(0.0017f, 0.0017f, 0.0017f), PartColor.WHITE)
         ellipsoid(V3(0f, 0.0141f, 0.0008f), V3(0.0014f, 0.0012f, 0.0013f), PartColor.BUFF)
+    }
+
+    private fun Recipe.flag() = sculpt {
+        // Flag on a pole, held out by a horizontal rod along its top edge (there is no wind on the Moon):
+        // seven red stripes on white, canton in the model color.
+        tube(V3(-0.005f, 0f, 0f), V3(-0.005f, 0.02f, 0f), 0.0003f, 0.0003f, PartColor.STEEL)
+        tube(V3(-0.005f, 0.0195f, 0f), V3(0.006f, 0.0195f, 0f), 0.00018f, 0.00018f, PartColor.STEEL, seg = 4)
+        val top = 0.0193f
+        val h = 0.0065f
+        block(0.00065f, top - h, 0f, 0.0107f, h, 0.0003f, PartColor.WHITE)
+        for (k in 0 until 7) {
+            val y = top - h + 2 * k * (h / 13f)
+            block(0.00065f, y, 0f, 0.0107f, h / 13f, 0.00045f, PartColor.RED)
+        }
+        block(-0.0022f, top - h * 7f / 13f, 0f, 0.005f, h * 7f / 13f, 0.0006f, PartColor.MAIN)
     }
 
     // ---- Geometry helpers (natural coordinates) ----
