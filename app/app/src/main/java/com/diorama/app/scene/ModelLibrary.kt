@@ -43,6 +43,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     WRECK("wreck", V3(0.11f, 0.026f, 0.025f), "rusty bow half of a ship wreck on the sea floor, bow toward +X; color is the rust"),
     ICEBERG("iceberg", V3(0.062f, 0.05f, 0.045f), "jagged iceberg with a tall main peak and a lower second peak; color is the ice"),
     STEAMER("steamer", V3(0.11f, 0.04f, 0.0162f), "smaller steamer with one red funnel, white deckhouse and two masts; bow points to +X; color is the hull"),
+    ANCIENT_RIDER("ancient_rider", V3(0.02f, 0.022f, 0.007f), "ancient rider on a horse: tunic, bronze cuirass, crested helmet and red cloak; horse faces +X; color is the tunic"),
     ;
 
     companion object {
@@ -126,6 +127,7 @@ object ModelLibrary {
             ModelKind.WRECK -> wreck()
             ModelKind.ICEBERG -> iceberg()
             ModelKind.STEAMER -> steamer()
+            ModelKind.ANCIENT_RIDER -> ancientRider()
         }
     }.parts
 
@@ -329,7 +331,8 @@ object ModelLibrary {
         }
     }
 
-    private fun Recipe.horseman() = sculpt {
+    /** Rider on a horse; [ancient] dresses the rider in a tunic, bronze cuirass, crested helmet and red cloak. */
+    private fun Recipe.horseman(ancient: Boolean = false) = sculpt {
         // Horse, facing +X: barrel-shaped body lofted from elliptical sections (rump, back, chest).
         val sections = listOf( // x, half height, half width, center height
             floatArrayOf(-0.0072f, 0.0012f, 0.001f, 0.0108f),
@@ -384,17 +387,23 @@ object ModelLibrary {
         // Rider: white breeches, tall boots, coat with skirts and a white waistcoat, hands on the reins,
         // bicorne worn sideways, sabre at the left hip.
         for (side in listOf(-1f, 1f)) {
-            tube(V3(-0.001f, 0.014f, side * 0.001f), V3(0.0006f, 0.0128f, side * 0.0026f), 0.0006f, 0.00055f, PartColor.WHITE)
-            tube(V3(0.0006f, 0.0128f, side * 0.0026f), V3(-0.0002f, 0.0088f, side * 0.0027f), 0.0005f, 0.00045f, PartColor.BLACK)
+            tube(V3(-0.001f, 0.014f, side * 0.001f), V3(0.0006f, 0.0128f, side * 0.0026f), 0.0006f, 0.00055f, if (ancient) PartColor.SKIN else PartColor.WHITE)
+            tube(V3(0.0006f, 0.0128f, side * 0.0026f), V3(-0.0002f, 0.0088f, side * 0.0027f), 0.0005f, 0.00045f, if (ancient) PartColor.DARK_WOOD else PartColor.BLACK)
             tube(V3(-0.0012f, 0.0175f, side * 0.0016f), V3(-0.0002f, 0.0153f, side * 0.0017f), 0.00048f, 0.00045f, PartColor.MAIN)
             tube(V3(-0.0002f, 0.0153f, side * 0.0017f), V3(0.0016f, 0.0142f, side * 0.0006f), 0.0004f, 0.00036f, PartColor.MAIN)
             ellipsoid(V3(0.0018f, 0.0141f, side * 0.0005f), V3(0.00035f, 0.00035f, 0.00035f), PartColor.SKIN, seg = 6, rings = 4)
         }
         ellipsoid(V3(-0.0014f, 0.0141f, 0f), V3(0.0019f, 0.001f, 0.0021f), PartColor.MAIN) // coat skirts
         ellipsoid(V3(-0.0012f, 0.0158f, 0f), V3(0.0014f, 0.0025f, 0.0019f), PartColor.MAIN)
-        ellipsoid(V3(-0.0001f, 0.0156f, 0f), V3(0.0004f, 0.0016f, 0.0009f), PartColor.WHITE)
+        ellipsoid(V3(-0.0001f, 0.0156f, 0f), V3(0.0004f, 0.0016f, 0.0009f), if (ancient) PartColor.BRONZE else PartColor.WHITE)
         ellipsoid(V3(-0.001f, 0.0193f, 0f), V3(0.0011f, 0.0013f, 0.0011f), PartColor.SKIN)
-        ellipsoid(V3(-0.0011f, 0.0206f, 0f), V3(0.0011f, 0.001f, 0.0028f), PartColor.BLACK)
+        if (ancient) {
+            ellipsoid(V3(-0.001f, 0.0201f, 0f), V3(0.0012f, 0.0011f, 0.0012f), PartColor.BRONZE)
+            block(-0.001f, 0.0204f, 0f, 0.0028f, 0.0012f, 0.0005f, PartColor.RED) // crest
+            ellipsoid(V3(-0.0027f, 0.0157f, 0f), V3(0.0011f, 0.0033f, 0.0023f), PartColor.RED) // cloak
+        } else {
+            ellipsoid(V3(-0.0011f, 0.0206f, 0f), V3(0.0011f, 0.001f, 0.0028f), PartColor.BLACK)
+        }
         ellipsoid(V3(-0.0016f, 0.013f, -0.0022f), V3(0.0003f, 0.0003f, 0.0003f), PartColor.BRONZE, seg = 6, rings = 4)
         tube(V3(-0.0016f, 0.013f, -0.0022f), V3(-0.0052f, 0.009f, -0.0024f), 0.00015f, 0.0001f, PartColor.STEEL, seg = 4)
     }
@@ -808,6 +817,8 @@ object ModelLibrary {
             }
         }
     }
+
+    private fun Recipe.ancientRider() = horseman(ancient = true)
 
     // ---- Geometry helpers (natural coordinates) ----
 
