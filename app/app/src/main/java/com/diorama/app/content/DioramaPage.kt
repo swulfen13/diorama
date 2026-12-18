@@ -108,6 +108,9 @@ private class DioramaSceneState {
     var worldRoot: Entity? = null
     var consoleHolder: Entity? = null
     var consolePanel: Entity? = null
+
+    /** Where the console is now; it glides toward its target instead of jumping when the island is zoomed. */
+    var consoleNow: IslandLayout.PanelPose? = null
     var infoPanel: Entity? = null
     var leader: HologramBuilder.Leader? = null
 
@@ -126,6 +129,16 @@ private class DioramaSceneState {
     fun isPanel(entity: Entity): Boolean =
         listOfNotNull(consoleHolder, infoPanel).any { isUnder(entity, it) }
 
+    /** One frame of easing from [from] toward [to] (about a quarter second to settle). */
+    private fun glide(from: IslandLayout.PanelPose, to: IslandLayout.PanelPose): IslandLayout.PanelPose {
+        val k = 0.2f
+        fun mix(a: Float, b: Float) = a + (b - a) * k
+        var dy = (to.yaw - from.yaw) % 360f
+        if (dy > 180f) dy -= 360f
+        if (dy < -180f) dy += 360f
+        return IslandLayout.PanelPose(mix(from.x, to.x), mix(from.y, to.y), mix(from.z, to.z), from.yaw + dy * k, mix(from.pitch, to.pitch))
+    }
+
     private fun isUnder(entity: Entity, root: Entity): Boolean {
         var e: Entity? = entity
         while (e != null) {
@@ -141,7 +154,9 @@ private class DioramaSceneState {
      */
     fun placeIslandPanels(zoom: Float) {
         val worldRoot = worldRoot ?: return
-        val c = IslandLayout.consolePose(zoom)
+        val target = IslandState.consolePin.value ?: IslandLayout.consolePose(zoom)
+        val c = consoleNow?.let { glide(it, target) } ?: target
+        consoleNow = c
         consoleHolder?.components?.get(TransformComponent::class.java)?.apply {
             position = Vector3(c.x, c.y, c.z)
             eulerAngles = EulerAngles(0f, c.yaw, 0f)
@@ -507,6 +522,8 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
         // window brings it back before it closes the Stage (restoring only works while a Stage is open).
         DisposableEffect(Unit) {
             IslandState.shown.value = true
+            // Stage space starts at the user's feet each time, so a console placed last time starts fresh.
+            IslandState.consolePin.value = null
             navigator.minimizeWindowContainer(WindowIds.MAIN)
             IslandState.mainHidden.value = true
             onDispose { IslandState.shown.value = false }
@@ -524,6 +541,7 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
             scene.worldRoot = null
             scene.consoleHolder = null
             scene.consolePanel = null
+            scene.consoleNow = null
             scene.infoPanel = null
             scene.leader = null
             scene.rim = null
