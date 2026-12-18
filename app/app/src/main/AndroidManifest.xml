@@ -5,6 +5,9 @@
     <!-- Only used to reach the optional scene-plan proxy (diorama.proxyUrl). -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Scanned walls (plane detection), so the hologram island never floats inside a wall. -->
+    <uses-permission android:name="com.picovr.permission.SPATIAL_DATA" />
+
         <application
         android:name=".platform.SpatialApplication"
         android:dataExtractionRules="@xml/data_extraction_rules"

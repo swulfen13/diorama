@@ -1,5 +1,6 @@
 package com.diorama.app.content
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,6 +11,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.app.ActivityCompat
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -33,6 +36,7 @@ import com.pico.spatial.ui.platform.containers.StageStyle
 @Composable
 fun HomePage() {
     val navigator = LocalSpatialNavigator.current
+    val context = LocalContext.current
     val openSources = { navigator.openWindowContainer(WindowIds.SOURCES, null, null) }
     val openDiorama = { navigator.openWindowContainer(WindowIds.DIORAMA, null, null) }
     val islandShown by IslandState.shown.collectAsState()
@@ -48,6 +52,10 @@ fun HomePage() {
     LaunchedEffect(Unit) {
         IslandState.wanted.collect { wanted ->
             if (wanted) {
+                // Scanned walls keep the island out of them (see RoomWalls); asked once, the island opens either way.
+                if (!RoomWalls.granted(context)) (context as? Activity)?.let {
+                    ActivityCompat.requestPermissions(it, arrayOf(RoomWalls.PERMISSION), 1)
+                }
                 when (val result = navigator.openStage(ISLAND_STAGE, style = StageStyle.Mixed)) {
                     OpenStageResult.Allowed -> navigator.closeWindowContainer(WindowIds.DIORAMA)
                     else -> {
