@@ -97,9 +97,46 @@ class SceneBuilder {
      */
     fun buildIslandTop(ground: Ground): Entity {
         val r = IslandLayout.ISLAND_RADIUS
-        val mesh = meshes.getOrPut("island-top") { MeshResource.createCylinder(BASE_THICKNESS, r) }
+        // Not a machined disc but a piece of land: a flat middle where the scene stands, an irregular shore
+        // that rolls off softly, and a crumbly earth wall down to the rock.
+        val segments = 64
+        val random = java.util.Random(11L)
+        val phase = List(3) { random.nextFloat() * 6.283f }
+        fun wobble(i: Int, amount: Float): Float {
+            val a = i * 6.283f / segments
+            val n = 0.5f * sin(3 * a + phase[0]) + 0.3f * sin(7 * a + phase[1]) + 0.2f * sin(13 * a + phase[2])
+            return 1f - amount * (0.5f + 0.5f * n) // only shrinks, so the glowing rim always stays outside
+        }
+        fun ring(radius: (Int) -> Float, y: (Int) -> Float) = List(segments) { i ->
+            val a = i * 2.0 * Math.PI / segments
+            floatArrayOf((cos(a) * radius(i)).toFloat(), y(i), (sin(a) * radius(i)).toFloat())
+        }
+        val top = BASE_TOP
+        val flat = ring({ r * 0.86f * wobble(it, 0.05f) }, { top })
+        val shoulder = ring({ r * 0.95f * wobble(it, 0.04f) }, { top - 0.0025f })
+        val edge = ring({ r * wobble(it, 0.035f) }, { top - 0.007f - 0.002f * random.nextFloat() })
+        val bottom = ring({ r * 0.97f * wobble(it, 0.05f) }, { -BASE_TOP - 0.004f * random.nextFloat() })
+        val center = floatArrayOf(0f, top, 0f)
+        fun soup(build: (MutableList<Float>) -> Unit) = ArrayList<Float>().also(build).toFloatArray()
+        fun MutableList<Float>.tri(a: FloatArray, b: FloatArray, c: FloatArray) { addAll(a.toList()); addAll(b.toList()); addAll(c.toList()) }
+        fun MutableList<Float>.band(upper: List<FloatArray>, lower: List<FloatArray>) {
+            for (i in 0 until segments) {
+                val j = (i + 1) % segments
+                tri(upper[i], upper[j], lower[i]); tri(upper[j], lower[j], lower[i])
+            }
+        }
+        val land = soup { t ->
+            for (i in 0 until segments) t.tri(center, flat[(i + 1) % segments], flat[i])
+            t.band(flat, shoulder)
+            t.band(shoulder, edge)
+        }
+        val wall = soup { t -> t.band(edge, bottom) }
+        val wallEntity = Entity().apply {
+            components.set(ModelComponent(meshes.getOrPut("island-wall") { customMesh(wall, "island-wall") }, material(EARTH_COLOR)))
+        }
         return Entity().apply {
-            components.set(ModelComponent(mesh, material(ground.color)))
+            components.set(ModelComponent(meshes.getOrPut("island-land") { customMesh(land, "island-land") }, material(ground.color)))
+            addChild(wallEntity)
             components.set(InteractableComponent())
             components.set(
                 CollisionComponent(
