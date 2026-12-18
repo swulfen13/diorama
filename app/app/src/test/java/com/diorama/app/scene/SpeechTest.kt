@@ -118,4 +118,7 @@ class SpeechTest {
 
     @Test
     fun pompeiiFiguresSpeak() = assertTwoFiguresSpeak("pompeii.json")
+
+    @Test
+    fun austerlitzFiguresSpeak() = assertTwoFiguresSpeak("austerlitz.json")
 }

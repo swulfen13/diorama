@@ -102,7 +102,7 @@ class FactCheckTest {
 
     @Test
     fun bundledPlansCarryAFactCheck() {
-        listOf("mary_celeste", "pompeii").forEach { name ->
+        listOf("mary_celeste", "pompeii", "austerlitz").forEach { name ->
             val p = valid(File("src/main/assets/scenes/$name.json").readText())
             assertTrue("$name: every source has an id", p.sources.all { it.id.isNotBlank() })
             assertTrue("$name: has claims", p.claims.size >= 3)

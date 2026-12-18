@@ -1,0 +1,1111 @@
+{
+  "version": 1,
+  "title": "Austerlitz, 2 December 1805",
+  "summary": "Napoleon's greatest victory: the 'Battle of the Three Emperors' near Austerlitz in Moravia, from the trap of the evening before to the retreat over the frozen ponds.",
+  "origin": "Hand-written example plan (miniature armies, a few units stand for tens of thousands; distances not to scale). Tap troops, places and people; people answer in imagined first-person lines based on the sources. Light and fog are a mood for each moment.",
+  "ground": {
+    "color": "#8A8658"
+  },
+  "objects": [
+    {
+      "id": "pratzen",
+      "label": "Pratzen Heights",
+      "model": "hill",
+      "size": [
+        0.14,
+        0.032,
+        0.11
+      ],
+      "color": "#707A46",
+      "position": [
+        0.035,
+        -0.015
+      ],
+      "info": "A broad, gently rising plateau in the middle of the battlefield. Whoever held it could see and strike in every direction. Napoleon left it to the Allies on purpose, then took it back on the morning of the battle.",
+      "sourceIds": [
+        "wiki",
+        "britannica"
+      ]
+    },
+    {
+      "id": "zuran",
+      "label": "Žuráň hill",
+      "model": "hill",
+      "size": [
+        0.05,
+        0.014,
+        0.04
+      ],
+      "color": "#7A7C4E",
+      "position": [
+        -0.115,
+        -0.1
+      ],
+      "info": "A small hill north of the battlefield where Napoleon had his headquarters and watched the start of the battle.",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "goldbach",
+      "label": "Goldbach brook",
+      "shape": "box",
+      "size": [
+        0.004,
+        0.0015,
+        0.28
+      ],
+      "color": "#5E7F8F",
+      "position": [
+        -0.045,
+        0.0
+      ],
+      "info": "A muddy stream that separated the two armies. Napoleon's line ran behind it, west of the Pratzen Heights.",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "satschan",
+      "label": "Satschan ponds (frozen)",
+      "model": "pond",
+      "size": [
+        0.09,
+        0.002,
+        0.045
+      ],
+      "color": "#C9DCE4",
+      "position": [
+        0.075,
+        0.115
+      ],
+      "info": "Shallow fish ponds south of the heights, frozen over in December. In the afternoon the Allied left wing fled across them under French cannon fire. The ponds were later drained and are fields today.",
+      "sourceIds": [
+        "wiki",
+        "austerlitz_org"
+      ]
+    },
+    {
+      "id": "sokolnitz",
+      "label": "Sokolnitz",
+      "model": "house",
+      "size": [
+        0.022,
+        0.018,
+        0.02
+      ],
+      "color": "#D9C7A7",
+      "position": [
+        -0.035,
+        0.05
+      ],
+      "info": "A village with a castle and a pheasantry on the French right. Russian columns and the French fought over it all morning.",
+      "sourceIds": [
+        "wiki",
+        "hw"
+      ]
+    },
+    {
+      "id": "telnitz",
+      "label": "Telnitz",
+      "model": "house",
+      "size": [
+        0.02,
+        0.016,
+        0.018
+      ],
+      "color": "#D2B996",
+      "position": [
+        -0.03,
+        0.125
+      ],
+      "info": "The southernmost village of the battlefield. The first Allied attack hit it at dawn, where Davout's tired troops arrived just in time.",
+      "sourceIds": [
+        "wiki",
+        "hw"
+      ]
+    },
+    {
+      "id": "tree_1",
+      "label": "Winter woods",
+      "model": "tree",
+      "size": [
+        0.016,
+        0.03,
+        0.016
+      ],
+      "color": "#4F5E3A",
+      "position": [
+        -0.135,
+        0.06
+      ],
+      "info": "Small woods and orchards stood between the villages and fields of the Moravian countryside around Austerlitz, bare in December.",
+      "sourceIds": [
+        "austerlitz_org"
+      ]
+    },
+    {
+      "id": "tree_2",
+      "label": "Winter woods",
+      "model": "tree",
+      "size": [
+        0.014,
+        0.026,
+        0.014
+      ],
+      "color": "#56653E",
+      "position": [
+        -0.135,
+        0.12
+      ],
+      "info": "Small woods and orchards stood between the villages and fields of the Moravian countryside around Austerlitz, bare in December.",
+      "sourceIds": [
+        "austerlitz_org"
+      ]
+    },
+    {
+      "id": "tree_3",
+      "label": "Winter woods",
+      "model": "tree",
+      "size": [
+        0.016,
+        0.03,
+        0.016
+      ],
+      "color": "#4F5E3A",
+      "position": [
+        0.13,
+        0.13
+      ],
+      "info": "Small woods and orchards stood between the villages and fields of the Moravian countryside around Austerlitz, bare in December.",
+      "sourceIds": [
+        "austerlitz_org"
+      ]
+    },
+    {
+      "id": "napoleon",
+      "label": "Napoleon",
+      "model": "horseman",
+      "size": [
+        0.018,
+        0.02,
+        0.0065
+      ],
+      "elevation": 0.0126,
+      "color": "#8A8A86",
+      "speaker": "Napoleon Bonaparte, Emperor of the French",
+      "speech": [
+        "Let them take the heights. If they march down to cut me off from Vienna, they hand me their centre. Tomorrow evening that army is mine.",
+        "Listen to the guns at Telnitz. They are coming down into the valley, just as I wanted. Not yet, Soult. Wait for the fog to lift.",
+        "How long to the top, Soult? Twenty minutes? Then we wait another quarter of an hour. Let them empty their centre first.",
+        "Send in the cavalry of the Guard. Rapp, drive them off the plateau!",
+        "Their left wing is trapped between our guns and the ponds. Keep firing.",
+        "Soldiers, I am pleased with you. Say only 'I was at the Battle of Austerlitz', and people will reply: 'There goes a brave man.'"
+      ],
+      "position": [
+        -0.115,
+        -0.1
+      ],
+      "info": "Emperor of the French, 36 years old. The battle fell on the first anniversary of his coronation. He watched from Žuráň hill and later moved his command post up to the Pratzen Heights.",
+      "sourceIds": [
+        "wiki",
+        "britannica"
+      ]
+    },
+    {
+      "id": "fr_vandamme",
+      "label": "Vandamme's division (Soult's corps)",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "rotationY": 90,
+      "color": "#2B4C9B",
+      "group": "soult_low",
+      "position": [
+        -0.075,
+        -0.03
+      ],
+      "info": "Part of Marshal Soult's IV Corps, hidden in the fog in the low ground behind the Goldbach. At about nine o'clock it climbed the Pratzen Heights and split the Allied army in two.",
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ]
+    },
+    {
+      "id": "fr_sainthilaire",
+      "label": "Saint-Hilaire's division (Soult's corps)",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "rotationY": 90,
+      "color": "#2B4C9B",
+      "group": "soult_low",
+      "position": [
+        -0.075,
+        0.02
+      ],
+      "info": "The second of Soult's divisions. It stormed the southern part of the Pratzen Heights and held it against Allied counterattacks.",
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ]
+    },
+    {
+      "id": "fr_vandamme_up",
+      "label": "Vandamme's division on the heights",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "elevation": 0.029,
+      "rotationY": 90,
+      "color": "#2B4C9B",
+      "group": "soult_high",
+      "position": [
+        0.02,
+        -0.03
+      ],
+      "info": "Soult's men reached the plateau almost unseen: the fog lay in the valley while the sun was already shining on the heights, the famous 'sun of Austerlitz'.",
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ]
+    },
+    {
+      "id": "fr_sainthilaire_up",
+      "label": "Saint-Hilaire's division on the heights",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "elevation": 0.029,
+      "rotationY": 90,
+      "color": "#2B4C9B",
+      "group": "soult_high",
+      "position": [
+        0.05,
+        0.0
+      ],
+      "info": "Saint-Hilaire's soldiers fought off several attacks on the plateau before the Allied centre gave way.",
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ]
+    },
+    {
+      "id": "fr_davout",
+      "label": "Davout's III Corps",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "rotationY": 90,
+      "color": "#2B4C9B",
+      "position": [
+        -0.07,
+        0.1
+      ],
+      "info": "Marshal Davout's men marched about 110 km from Vienna in 48 hours and went straight into the fight at Telnitz and Sokolnitz, holding the French right against a much larger force.",
+      "sourceIds": [
+        "wiki",
+        "hw"
+      ]
+    },
+    {
+      "id": "fr_soldier",
+      "label": "A soldier of Davout's corps",
+      "model": "person",
+      "size": [
+        0.0075,
+        0.0158,
+        0.004
+      ],
+      "color": "#2B4C9B",
+      "speaker": "A French infantryman of Davout's corps",
+      "speech": [
+        null,
+        "Two days of marching from Vienna, and now straight into the fog at Telnitz. My feet are bleeding, but we are here.",
+        "The Russians keep coming through the village. Hold the line, they said. We hold it.",
+        null,
+        "They are running towards the ponds! Listen, the ice is breaking.",
+        null
+      ],
+      "position": [
+        -0.09,
+        0.125
+      ],
+      "info": "An ordinary infantryman of III Corps. His words are imagined from the accounts of the forced march from Vienna.",
+      "sourceIds": [
+        "wiki",
+        "hw"
+      ]
+    },
+    {
+      "id": "fr_guard",
+      "label": "Imperial Guard",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.026,
+        0.013
+      ],
+      "rotationY": 90,
+      "color": "#1F2A5E",
+      "position": [
+        -0.12,
+        -0.04
+      ],
+      "info": "Napoleon's elite reserve in tall bearskin caps. Most of its infantry was never needed in the fighting – a sign of how well the plan worked.",
+      "sourceIds": [
+        "wiki",
+        "britannica"
+      ]
+    },
+    {
+      "id": "fr_rapp",
+      "label": "General Jean Rapp",
+      "model": "horseman",
+      "size": [
+        0.02,
+        0.022,
+        0.007
+      ],
+      "color": "#3C4F8F",
+      "group": "fr_cavalry",
+      "speaker": "General Jean Rapp, Napoleon's aide-de-camp",
+      "speech": [
+        null,
+        null,
+        null,
+        "Forward! Their Guard is cutting up our infantry on the plateau. At them!",
+        "Sire, their Guard is broken. I bring you Prince Repnin as a prisoner.",
+        null
+      ],
+      "position": [
+        -0.12,
+        0.0
+      ],
+      "info": "Napoleon's aide-de-camp. He led the cavalry of the Guard, including the Mamelukes, against the Russian Imperial Guard and came back wounded, with the captured Prince Repnin.",
+      "sourceIds": [
+        "rapp",
+        "wiki"
+      ]
+    },
+    {
+      "id": "fr_horse_guard",
+      "label": "Chasseurs of the Guard",
+      "model": "horseman",
+      "size": [
+        0.02,
+        0.022,
+        0.007
+      ],
+      "color": "#2E5A3C",
+      "group": "fr_cavalry",
+      "position": [
+        -0.12,
+        0.018
+      ],
+      "info": "Light cavalry of the Imperial Guard in green and red. Together with the horse grenadiers they won the cavalry clash on the plateau.",
+      "sourceIds": [
+        "wiki",
+        "rapp"
+      ]
+    },
+    {
+      "id": "fr_guns",
+      "label": "French artillery",
+      "model": "cannon",
+      "size": [
+        0.02,
+        0.008,
+        0.011
+      ],
+      "color": "#5C6B3A",
+      "position": [
+        -0.065,
+        -0.065
+      ],
+      "info": "Napoleon's guns fired across the Goldbach at the Allied columns. In the afternoon batteries on the heights shelled the troops crossing the frozen ponds.",
+      "sourceIds": [
+        "wiki",
+        "britannica"
+      ]
+    },
+    {
+      "id": "fr_guns_ice",
+      "label": "French battery above the ponds",
+      "model": "cannon",
+      "size": [
+        0.02,
+        0.008,
+        0.011
+      ],
+      "color": "#5C6B3A",
+      "position": [
+        0.045,
+        0.065
+      ],
+      "info": "Guns brought south of the heights fired on the Allied left wing as it fled across the frozen Satschan ponds; the cannon fire broke the ice.",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "smoke_guns",
+      "label": "Gun smoke",
+      "shape": "sphere",
+      "size": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "elevation": 0.012,
+      "color": "#D8D4CCAA",
+      "position": [
+        -0.06,
+        -0.065
+      ],
+      "info": "Black-powder guns and muskets covered the battlefield in thick white smoke within minutes.",
+      "sourceIds": [
+        "britannica"
+      ]
+    },
+    {
+      "id": "smoke_ice",
+      "label": "Smoke over the ponds",
+      "shape": "sphere",
+      "size": [
+        0.034,
+        0.034,
+        0.034
+      ],
+      "elevation": 0.01,
+      "color": "#CFCBC2AA",
+      "position": [
+        0.06,
+        0.1
+      ],
+      "info": "Smoke from the bombardment drifting over the ponds as the Allied left wing tried to escape.",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "kutuzov",
+      "label": "Mikhail Kutuzov",
+      "model": "horseman",
+      "size": [
+        0.02,
+        0.022,
+        0.007
+      ],
+      "elevation": 0.029,
+      "rotationY": 180,
+      "color": "#2F5B3A",
+      "speaker": "Mikhail Kutuzov, Allied commander",
+      "speech": [
+        "Weyrother's plan sends us down into the valley. I would rather keep these heights and wait.",
+        "His Majesty asks why I do not advance. Because we are not on parade, Sire.",
+        "French columns on the slope! The fog hid them. Hold the plateau, or the army is cut in two."
+      ],
+      "position": [
+        0.07,
+        -0.01
+      ],
+      "info": "Commander of the Allied army in name. He doubted the attack plan of the Austrian staff officer Weyrother but had to follow it because the Tsar backed it. He was lightly wounded on the Pratzen.",
+      "sourceIds": [
+        "kutuzov",
+        "wiki"
+      ]
+    },
+    {
+      "id": "alexander",
+      "label": "Tsar Alexander I",
+      "model": "horseman",
+      "size": [
+        0.02,
+        0.022,
+        0.007
+      ],
+      "rotationY": 180,
+      "color": "#22452C",
+      "group": "ru_command",
+      "speaker": "Tsar Alexander I of Russia",
+      "speech": [
+        "The French are falling back. Tomorrow we cut Napoleon off from Vienna.",
+        "Why are you not advancing, Mikhail Larionovich? We must not lose the moment.",
+        "The French are on the heights? Impossible – they were retreating!",
+        "My Guard will take the plateau back.",
+        "All is lost on the left. Pull back, save what can be saved."
+      ],
+      "position": [
+        0.13,
+        -0.025
+      ],
+      "info": "Emperor of Russia, 28 years old, eager for a great victory. He pressed for the attack, against Kutuzov's advice. Emperor Francis II of Austria was also with the army: the 'Battle of the Three Emperors'.",
+      "sourceIds": [
+        "wiki",
+        "britannica"
+      ]
+    },
+    {
+      "id": "al_col_1",
+      "label": "Russian column on the heights",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "elevation": 0.029,
+      "rotationY": -90,
+      "color": "#2F5B3A",
+      "group": "al_heights",
+      "position": [
+        0.02,
+        -0.02
+      ],
+      "info": "In the morning Allied columns marched down from the Pratzen Heights to attack the French right wing – exactly what Napoleon had hoped for.",
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ]
+    },
+    {
+      "id": "al_col_2",
+      "label": "Russian column on the heights",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "elevation": 0.029,
+      "rotationY": -90,
+      "color": "#2F5B3A",
+      "group": "al_heights",
+      "position": [
+        0.055,
+        0.0
+      ],
+      "info": "Tens of thousands of Russian and Austrian soldiers camped on the plateau the night before the battle.",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "al_left_1",
+      "label": "Allied left wing (Buxhoeveden)",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "rotationY": -90,
+      "color": "#2F5B3A",
+      "group": "allied_left",
+      "position": [
+        -0.01,
+        0.085
+      ],
+      "info": "The columns of General Buxhoeveden attacked Telnitz and Sokolnitz in the fog. When the French took the heights behind them, they were cut off.",
+      "sourceIds": [
+        "wiki",
+        "hw"
+      ]
+    },
+    {
+      "id": "al_left_2",
+      "label": "Allied left wing",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "rotationY": -90,
+      "color": "#2F5B3A",
+      "group": "allied_left",
+      "position": [
+        0.015,
+        0.125
+      ],
+      "info": "Pressed between the French and the frozen ponds, these troops tried to escape across the ice and along the narrow dams between the ponds.",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "ru_soldier",
+      "label": "A Russian musketeer",
+      "model": "person",
+      "size": [
+        0.0075,
+        0.0158,
+        0.004
+      ],
+      "color": "#2F5B3A",
+      "group": "allied_left",
+      "speaker": "A Russian musketeer of the left wing",
+      "speech": [
+        null,
+        "We cannot see ten paces in this fog. The French are down there somewhere by the village.",
+        "Drums behind us, up on the heights? Those are French drums!",
+        null,
+        "The ice is cracking under the cannon fire! Back, back to the shore!"
+      ],
+      "position": [
+        0.03,
+        0.103
+      ],
+      "info": "An ordinary soldier of the Allied left wing. His words are imagined from the accounts of the retreat across the ponds.",
+      "sourceIds": [
+        "wiki",
+        "austerlitz_org"
+      ]
+    },
+    {
+      "id": "al_kolowrat",
+      "label": "Austrian troops (Kolowrat)",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.024,
+        0.013
+      ],
+      "elevation": 0.029,
+      "rotationY": -90,
+      "color": "#E3DED0",
+      "position": [
+        0.045,
+        -0.04
+      ],
+      "info": "Austrian infantry in white coats held the centre of the plateau. They and the Russians fought hard but could not stop Soult's attack.",
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ]
+    },
+    {
+      "id": "al_guns",
+      "label": "Allied guns on the heights",
+      "model": "cannon",
+      "size": [
+        0.02,
+        0.008,
+        0.011
+      ],
+      "elevation": 0.029,
+      "rotationY": 180,
+      "color": "#6B5A3A",
+      "group": "al_heights",
+      "position": [
+        0.03,
+        0.012
+      ],
+      "info": "The Allies lost 186 cannon in the battle, many of them abandoned on the plateau and at the ponds.",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "ru_guard",
+      "label": "Russian Imperial Guard",
+      "model": "regiment",
+      "size": [
+        0.04,
+        0.026,
+        0.013
+      ],
+      "rotationY": -90,
+      "color": "#22452C",
+      "group": "ru_guard_all",
+      "position": [
+        0.125,
+        -0.065
+      ],
+      "info": "The Tsar's elite, led by his brother Grand Duke Constantine. Around midday it counterattacked to win back the heights.",
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ]
+    },
+    {
+      "id": "ru_horse_guard",
+      "label": "Chevalier Guards",
+      "model": "horseman",
+      "size": [
+        0.02,
+        0.022,
+        0.007
+      ],
+      "rotationY": 180,
+      "color": "#E8E4DA",
+      "group": "ru_cavalry",
+      "position": [
+        0.12,
+        -0.105
+      ],
+      "info": "Heavy cavalry of the Russian Guard in white tunics. Their charge broke a French battalion before Rapp's Guard cavalry drove them back.",
+      "sourceIds": [
+        "rapp",
+        "wiki"
+      ]
+    },
+    {
+      "id": "ru_horse_guard_2",
+      "label": "Chevalier Guards",
+      "model": "horseman",
+      "size": [
+        0.02,
+        0.022,
+        0.007
+      ],
+      "rotationY": 180,
+      "color": "#E8E4DA",
+      "group": "ru_cavalry",
+      "position": [
+        0.125,
+        -0.122
+      ],
+      "info": "Many of the young noblemen of this regiment were killed or captured, among them their commander Prince Repnin.",
+      "sourceIds": [
+        "rapp"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Battle of Austerlitz",
+      "detail": "Wikipedia: strengths, losses, the plan, the ponds",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz"
+    },
+    {
+      "id": "britannica",
+      "title": "Battle of Austerlitz",
+      "detail": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/event/Battle-of-Austerlitz"
+    },
+    {
+      "id": "whe",
+      "title": "Battle of Austerlitz",
+      "detail": "World History Encyclopedia",
+      "url": "https://www.worldhistory.org/article/2253/battle-of-austerlitz/"
+    },
+    {
+      "id": "hw",
+      "title": "Battle of Austerlitz, 2 December 1805",
+      "detail": "HistoryOfWar.org",
+      "url": "https://www.historyofwar.org/articles/battles_austerlitz.html"
+    },
+    {
+      "id": "rapp",
+      "title": "Jean Rapp",
+      "detail": "Wikipedia: Rapp's charge with the Guard cavalry",
+      "url": "https://en.wikipedia.org/wiki/Jean_Rapp"
+    },
+    {
+      "id": "kutuzov",
+      "title": "Mikhail Kutuzov",
+      "detail": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mikhail_Kutuzov"
+    },
+    {
+      "id": "austerlitz_org",
+      "title": "The battlefield of Austerlitz",
+      "detail": "Slavkov/Austerlitz battlefield site: the ponds and the landscape then and now",
+      "url": "https://www.austerlitz.org/en/"
+    },
+    {
+      "id": "proclamation",
+      "title": "Proclamation to the Grande Armée, 3 December 1805",
+      "detail": "Fondation Napoléon: Napoleon's proclamation to his army the day after the battle",
+      "url": "https://www.napoleon.org/en/history-of-the-two-empires/articles/proclamation-after-austerlitz-12-frimaire-an-xiv-3-december-1805/"
+    }
+  ],
+  "moments": [
+    {
+      "date": "1 December 1805, evening",
+      "title": "The trap is set",
+      "ambience": "dusk",
+      "text": "Near the Moravian town of Austerlitz, about 85,000 Russian and Austrian soldiers hold the Pratzen Heights. Napoleon, with fewer men, has left them the heights on purpose.",
+      "narration": "Moravia, winter 1805. A Russian and Austrian army holds the Pratzen Heights. Napoleon has given them up on purpose and weakened his right wing, to tempt them down off the plateau.",
+      "focus": [
+        "pratzen",
+        "napoleon",
+        "kutuzov"
+      ],
+      "sourceIds": [
+        "wiki",
+        "britannica"
+      ],
+      "changes": {
+        "soult_high": {
+          "visible": false
+        },
+        "fr_davout": {
+          "visible": false
+        },
+        "fr_soldier": {
+          "visible": false
+        },
+        "allied_left": {
+          "visible": false
+        },
+        "fr_guns_ice": {
+          "visible": false
+        },
+        "smoke_guns": {
+          "visible": false
+        },
+        "smoke_ice": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "date": "2 December 1805, 7 a.m.",
+      "title": "Into the fog",
+      "ambience": "fog",
+      "text": "Allied columns march down from the heights and attack the French right at Telnitz and Sokolnitz. Davout's corps arrives after a forced march from Vienna and holds on.",
+      "narration": "Dawn, thick fog. Column after column marches down from the heights to attack the villages on the French right. Davout's men, after two days of marching from Vienna, hold them there.",
+      "focus": [
+        "allied_left",
+        "fr_davout",
+        "telnitz"
+      ],
+      "sourceIds": [
+        "wiki",
+        "hw"
+      ],
+      "changes": {
+        "al_heights": {
+          "visible": false
+        },
+        "allied_left": {
+          "visible": true
+        },
+        "fr_davout": {
+          "visible": true
+        },
+        "fr_soldier": {
+          "visible": true
+        },
+        "smoke_guns": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "2 December 1805, about 9 a.m.",
+      "title": "The sun of Austerlitz",
+      "ambience": "day",
+      "text": "The fog lifts from the heights. Soult's divisions climb out of the valley and take the Pratzen plateau, splitting the Allied army in two.",
+      "narration": "Around nine the sun breaks through, the famous sun of Austerlitz. Soult's divisions climb out of the fog and storm the heights, right into the weakened Allied centre.",
+      "focus": [
+        "soult_high",
+        "al_kolowrat",
+        "kutuzov"
+      ],
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ],
+      "changes": {
+        "soult_low": {
+          "visible": false
+        },
+        "soult_high": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "2 December 1805, midday",
+      "title": "Guard against Guard",
+      "ambience": "day",
+      "text": "The Russian Imperial Guard counterattacks to retake the heights. Napoleon sends the cavalry of his own Guard under General Rapp, which drives it back.",
+      "narration": "The Tsar throws in his Guard. Its cavalry breaks a French battalion, until Napoleon's Guard cavalry under General Rapp charges and drives it from the plateau.",
+      "focus": [
+        "ru_cavalry",
+        "fr_cavalry"
+      ],
+      "sourceIds": [
+        "wiki",
+        "rapp"
+      ],
+      "changes": {
+        "al_kolowrat": {
+          "visible": false
+        },
+        "kutuzov": {
+          "visible": false
+        },
+        "ru_cavalry": {
+          "offset": [
+            -0.08,
+            0.0
+          ]
+        },
+        "fr_cavalry": {
+          "offset": [
+            0.1,
+            -0.09
+          ]
+        },
+        "ru_guard_all": {
+          "offset": [
+            -0.02,
+            -0.01
+          ]
+        }
+      }
+    },
+    {
+      "date": "2 December 1805, afternoon",
+      "title": "Retreat over the ice",
+      "ambience": "dusk",
+      "text": "Cut off, the Allied left wing flees across the frozen Satschan ponds. French guns fire on them and the ice breaks. How many drowned is still disputed.",
+      "narration": "The Allied left wing is trapped. Men, horses and guns flee across the frozen ponds while French batteries fire on them, and the ice gives way. How many drowned is still argued about.",
+      "focus": [
+        "satschan",
+        "allied_left",
+        "fr_guns_ice"
+      ],
+      "sourceIds": [
+        "wiki",
+        "austerlitz_org"
+      ],
+      "changes": {
+        "allied_left": {
+          "offset": [
+            0.04,
+            0.0
+          ]
+        },
+        "fr_guns_ice": {
+          "visible": true
+        },
+        "smoke_ice": {
+          "visible": true
+        },
+        "ru_cavalry": {
+          "offset": [
+            -0.02,
+            0.0
+          ]
+        },
+        "ru_guard_all": {
+          "offset": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "date": "3 December 1805",
+      "title": "'I was at Austerlitz'",
+      "ambience": "day",
+      "text": "The Allies have lost about a third of their army, killed, wounded or captured. Austria makes peace three weeks later; Napoleon praises his soldiers in a famous proclamation.",
+      "narration": "The next day the field is quiet. The Allies have lost around a third of their army. Napoleon tells his soldiers that saying I was at Austerlitz will be enough to be called brave.",
+      "focus": [
+        "napoleon"
+      ],
+      "sourceIds": [
+        "wiki",
+        "britannica",
+        "proclamation"
+      ],
+      "changes": {
+        "allied_left": {
+          "visible": false
+        },
+        "ru_cavalry": {
+          "visible": false
+        },
+        "ru_guard_all": {
+          "visible": false
+        },
+        "ru_command": {
+          "visible": false
+        },
+        "smoke_guns": {
+          "visible": false
+        },
+        "smoke_ice": {
+          "visible": false
+        },
+        "fr_cavalry": {
+          "offset": [
+            0.08,
+            -0.06
+          ]
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "text": "Napoleon defeated a larger Russian-Austrian army on 2 December 1805, one year after his coronation.",
+      "status": "established",
+      "sourceIds": [
+        "wiki",
+        "britannica"
+      ]
+    },
+    {
+      "text": "He gave up the Pratzen Heights on purpose to lure the Allies into attacking his right wing.",
+      "status": "established",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "text": "Davout's corps marched about 110 km from Vienna in two days to reach the battle.",
+      "status": "established",
+      "sourceIds": [
+        "wiki",
+        "hw"
+      ]
+    },
+    {
+      "text": "Morning fog hid Soult's troops until it lifted around 8:45 a.m.",
+      "status": "established",
+      "sourceIds": [
+        "wiki",
+        "whe"
+      ]
+    },
+    {
+      "text": "Between 200 and 2,000 Russians drowned when cannon fire broke the ice on the ponds.",
+      "status": "disputed",
+      "sourceIds": [
+        "wiki"
+      ]
+    },
+    {
+      "text": "Thousands of soldiers, horses and guns sank under the ice – yet when the ponds were drained, only two or three bodies and about 150 horses were found.",
+      "status": "legend",
+      "sourceIds": [
+        "wiki",
+        "austerlitz_org"
+      ]
+    }
+  ]
+}

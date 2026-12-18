@@ -31,6 +31,22 @@ class ScenePlanParserTest {
     }
 
     @Test
+    fun bundledAusterlitzPlanIsValid() {
+        val result = ScenePlanParser.parse(File("src/main/assets/scenes/austerlitz.json").readText())
+        assertTrue("Expected valid plan, got $result", result is ScenePlanResult.Valid)
+        val plan = (result as ScenePlanResult.Valid).plan
+        assertTrue("5-6 moments", plan.moments.size in 5..6)
+        assertTrue("Every source has a link", plan.sources.all { it.url.startsWith("https://") })
+        assertTrue("Every object explains itself", plan.objects.all { !it.info.isNullOrBlank() })
+        assertTrue("Many things to tap", plan.objects.size >= 25)
+        // Soult's divisions climb the heights at the third moment; the Allied left flees over the ponds.
+        val states = Timeline.resolve(plan)
+        assertTrue(states[0].getValue("fr_vandamme").visible && !states[0].getValue("fr_vandamme_up").visible)
+        assertTrue(!states[2].getValue("fr_vandamme").visible && states[2].getValue("fr_vandamme_up").visible)
+        assertTrue(states[4].getValue("al_left_2").visible && !states[5].getValue("al_left_2").visible)
+    }
+
+    @Test
     fun bundledPompeiiPlanIsValid() {
         val result = ScenePlanParser.parse(File("src/main/assets/scenes/pompeii.json").readText())
         assertTrue("Expected valid plan, got $result", result is ScenePlanResult.Valid)
