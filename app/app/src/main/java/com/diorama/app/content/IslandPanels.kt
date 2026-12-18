@@ -80,6 +80,7 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
                         color = PicoTheme.colorScheme.labelTertiary,
                     )
                 }
+                VoiceToggle()
                 ConsoleIcon(R.drawable.ic_expand, stringResource(R.string.console_unfold), small = true) {
                     IslandState.consoleCollapsed.value = false
                 }
@@ -107,6 +108,9 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
                     style = PicoTheme.typography.labelLarge,
                     color = PicoTheme.colorScheme.labelTertiary,
                 )
+                Spacer(Modifier.width(8.dp))
+                VoiceToggle()
+                VolumeSlider()
                 ConsoleIcon(R.drawable.ic_minimize, stringResource(R.string.console_fold), small = true) {
                     IslandState.consoleCollapsed.value = true
                 }
@@ -149,6 +153,37 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
             DragHandle(onMove)
         }
     }
+}
+
+/** Speaker button: voices on or off (crossed out when off or turned all the way down). */
+@Composable
+private fun VoiceToggle() {
+    val on by FigureVoice.enabled.collectAsState()
+    val volume by FigureVoice.volume.collectAsState()
+    val audible = on && volume > 0f
+    ConsoleIcon(
+        icon = if (audible) R.drawable.ic_volume else R.drawable.ic_volume_off,
+        label = stringResource(if (on) R.string.voice_on else R.string.voice_off),
+        small = true,
+    ) {
+        if (on && volume == 0f) FigureVoice.volume.value = 0.7f else FigureVoice.enabled.value = !on
+    }
+}
+
+/** Short slider for the loudness of narrator and figures. */
+@Composable
+private fun VolumeSlider() {
+    val volume by FigureVoice.volume.collectAsState()
+    val on by FigureVoice.enabled.collectAsState()
+    Slider(
+        value = volume,
+        onValueChange = {
+            FigureVoice.volume.value = it
+            if (it > 0f && !on) FigureVoice.enabled.value = true
+        },
+        modifier = Modifier.width(150.dp).tooltip(text = stringResource(R.string.voice_volume)),
+        valueRange = 0f..1f,
+    )
 }
 
 /**
