@@ -37,6 +37,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     SERPENT("serpent", V3(0.05f, 0.029f, 0.014f), "sea serpent: coils arching out of the water and a raised horned head; swims toward +X; color is the scales"),
     FIRE("fire", V3(0.03f, 0.058f, 0.03f), "blazing fire with flame tongues and a smoke column drifting toward +X; color is the smoke"),
     RUINS("ruins", V3(0.08f, 0.0162f, 0.06f), "excavated ruins on a mound: low room walls, a trench and a cut-away block of stacked city layers at +Z; color is the earth"),
+    LINER("liner", V3(0.2f, 0.05f, 0.025f), "ocean liner with four funnels, black hull, white decks and lit windows; bow points to +X; color is the hull"),
     ;
 
     companion object {
@@ -58,7 +59,7 @@ enum class PartColor(val fixedHex: String?) {
     SAIL("#EDE6D6"), WOOD("#8B6A47"), DARK_WOOD("#5A4030"), DECK("#B89A6E"),
     SKIN("#E0B48C"), ROOF("#A9452F"), LAVA("#E8622C"), RED("#B0302A"),
     HORSE("#5B3A24"), BRONZE("#A67C3A"), BLACK("#1E1E22"), WHITE("#ECE8DF"), STEEL("#A3A9AE"),
-    FLAME("#FFC23C"), ICE("#DDF0F7"),
+    FLAME("#FFC23C"), ICE("#DDF0F7"), BUFF("#C9A15C"),
 }
 
 sealed interface PartShape {
@@ -114,6 +115,7 @@ object ModelLibrary {
             ModelKind.SERPENT -> serpent()
             ModelKind.FIRE -> fire()
             ModelKind.RUINS -> ruins()
+            ModelKind.LINER -> oceanLiner()
         }
     }.parts
 
@@ -660,6 +662,91 @@ object ModelLibrary {
         bands.forEachIndexed { i, c -> box(-0.004f, i * 0.0018f, 0.021f, 0.03f, 0.0018f, 0.009f, c) }
     }
 
+    /**
+     * Ocean liner, bow toward +X, built only from meshes and rods so it can be tilted: turned by [angle] degrees
+     * around the waterline point [pivotX] (positive lifts the stern), cut to [keepFrom]..[keepTo] along the hull
+     * (a broken-off piece), lowered by [sink]. Whatever ends up below the water (y < 0) is cut off. With [wreck]
+     * the ship is a rusty hulk without lights, funnels or masts. The result is centered on X.
+     */
+    private fun Recipe.liner(angle: Float = 0f, pivotX: Float = 0f, keepFrom: Float = -1f, keepTo: Float = 1f, sink: Float = 0f, wreck: Boolean = false) {
+        val solids = mutableListOf<Triple<PartColor, List<V3>, Boolean>>() // color, triangles, own normals
+        val rods = mutableListOf<Pair<Pair<V3, V3>, Pair<Float, PartColor>>>()
+        val outline = mirrored(
+            listOf(-0.099f to 0.004f, -0.095f to 0.0085f, -0.086f to 0.0113f, -0.05f to 0.012f, 0.055f to 0.012f, 0.08f to 0.0095f, 0.093f to 0.005f),
+            tip = 0.1f,
+        )
+        val hullColor = if (wreck) PartColor.MAIN else PartColor.RED
+        solids += Triple(hullColor, loft(listOf(ring(outline, 0f, 0.97f, 0.72f), ring(outline, 0.004f, 0.985f, 0.9f)), true, false), false)
+        solids += Triple(PartColor.MAIN, loft(listOf(ring(outline, 0.004f, 0.985f, 0.9f), ring(outline, 0.009f, 0.997f, 0.98f), ring(outline, 0.016f, 1f, 1f)), false, false), false)
+        solids += Triple(if (wreck) PartColor.DARK else PartColor.DECK, cap(ring(outline, 0.016f, 1f, 1f), up = true), false)
+        val white = if (wreck) PartColor.DARK else PartColor.WHITE
+        solids += Triple(white, cuboid(-0.008f, 0.016f, 0f, 0.118f, 0.0075f, 0.021f) + cuboid(-0.012f, 0.0235f, 0f, 0.092f, 0.005f, 0.018f) +
+            cuboid(0.041f, 0.0235f, 0f, 0.008f, 0.006f, 0.02f), true)
+        if (!wreck) {
+            val lit = mutableListOf<V3>()
+            listOf(0.0105f, 0.0135f).forEach { y ->
+                var x = -0.078f
+                while (x < 0.07f) {
+                    listOf(-1f, 1f).forEach { side -> lit += cuboid(x, y, side * 0.0121f, 0.0035f, 0.0011f, 0.0004f) }
+                    x += 0.0065f
+                }
+            }
+            var x = -0.06f
+            while (x < 0.045f) {
+                listOf(-1f, 1f).forEach { side -> lit += cuboid(x, 0.019f, side * 0.0106f, 0.004f, 0.0014f, 0.0003f) }
+                x += 0.007f
+            }
+            solids += Triple(PartColor.FLAME, lit, true)
+            // Lifeboats along the boat deck.
+            val boats = mutableListOf<V3>()
+            listOf(-0.05f, -0.042f, -0.034f, 0.002f, 0.01f, 0.018f, 0.026f).forEach { bx ->
+                listOf(-1f, 1f).forEach { side -> boats += cuboid(bx, 0.0285f, side * 0.0082f, 0.0055f, 0.0018f, 0.0022f) }
+            }
+            solids += Triple(PartColor.WHITE, boats, true)
+            listOf(0.03f, 0.007f, -0.016f, -0.039f).forEach { fx ->
+                rods += (V3(fx, 0.0285f, 0f) to V3(fx - 0.0025f, 0.044f, 0f)) to (0.0036f to PartColor.BUFF)
+                rods += (V3(fx - 0.0025f, 0.044f, 0f) to V3(fx - 0.0031f, 0.048f, 0f)) to (0.0037f to PartColor.BLACK)
+            }
+            rods += (V3(0.07f, 0.016f, 0f) to V3(0.068f, 0.05f, 0f)) to (0.0006f to PartColor.DARK_WOOD)
+            rods += (V3(0.0684f, 0.036f, 0f) to V3(0.0684f, 0.0385f, 0f)) to (0.0017f to PartColor.DARK_WOOD) // crow's nest
+            rods += (V3(-0.076f, 0.016f, 0f) to V3(-0.078f, 0.047f, 0f)) to (0.0006f to PartColor.DARK_WOOD)
+        }
+        // Tilt, cut and sink, then drop what is under water and center on X.
+        val a = Math.toRadians(-angle.toDouble())
+        val c = cos(a).toFloat(); val s = sin(a).toFloat()
+        fun move(v: V3): V3 {
+            val x = v.x.coerceIn(keepFrom, keepTo) - pivotX
+            return V3(pivotX + x * c - v.y * s, x * s + v.y * c - sink, v.z)
+        }
+        val moved = solids.map { (color, tris, own) ->
+            val out = mutableListOf<V3>()
+            for (i in tris.indices step 3) {
+                val t = listOf(move(tris[i]), move(tris[i + 1]), move(tris[i + 2]))
+                if (t.all { it.y < 0f }) continue
+                out += t.map { V3(it.x, maxOf(it.y, 0f), it.z) }
+            }
+            Triple(color, out, own)
+        }.filter { it.second.isNotEmpty() }
+        val movedRods = rods.map { (ends, style) -> (move(ends.first) to move(ends.second)) to style }.filter { it.first.second.y > 0.002f }
+        val xs = moved.flatMap { it.second.map { v -> v.x } }
+        val shift = (xs.minOrNull()!! + xs.maxOrNull()!!) / 2f
+        fun center(v: V3) = V3(v.x - shift, v.y, v.z)
+        moved.forEach { (color, tris, own) ->
+            val vs = tris.map(::center)
+            if (!own) { mesh(vs, color); return@forEach }
+            val keepV = mutableListOf<V3>(); val norms = mutableListOf<V3>()
+            for (i in vs.indices step 3) {
+                val n = (vs[i + 1] - vs[i]).let { e1 -> (vs[i + 2] - vs[i]).let { e2 -> V3(e1.y * e2.z - e1.z * e2.y, e1.z * e2.x - e1.x * e2.z, e1.x * e2.y - e1.y * e2.x) } }
+                val l = n.length().takeIf { it > 1e-12f } ?: continue
+                repeat(3) { k -> keepV += vs[i + k]; norms += n * (1f / l) }
+            }
+            if (keepV.isNotEmpty()) mesh(keepV, color, norms)
+        }
+        movedRods.forEach { (ends, style) -> rod(center(ends.first), center(V3(ends.second.x, ends.second.y, ends.second.z)), style.first, style.second) }
+    }
+
+    private fun Recipe.oceanLiner() = liner()
+
     // ---- Geometry helpers (natural coordinates) ----
 
     private fun mirrored(side: List<Pair<Float, Float>>, tip: Float): List<Pair<Float, Float>> =
@@ -693,6 +780,14 @@ object ModelLibrary {
             out += if (up) listOf(c, ring[k], ring[j]) else listOf(c, ring[j], ring[k])
         }
         return out
+    }
+
+    /** Box with its bottom at [y0] as triangles, wound counter-clockwise seen from outside. */
+    private fun cuboid(cx: Float, y0: Float, cz: Float, w: Float, h: Float, d: Float): List<V3> {
+        val x0 = cx - w / 2; val x1 = cx + w / 2; val y1 = y0 + h; val z0 = cz - d / 2; val z1 = cz + d / 2
+        val p = listOf(V3(x0, y0, z0), V3(x1, y0, z0), V3(x1, y1, z0), V3(x0, y1, z0), V3(x0, y0, z1), V3(x1, y0, z1), V3(x1, y1, z1), V3(x0, y1, z1))
+        fun q(a: Int, b: Int, c: Int, d: Int) = listOf(p[a], p[b], p[c], p[a], p[c], p[d])
+        return q(4, 5, 6, 7) + q(1, 0, 3, 2) + q(5, 1, 2, 6) + q(0, 4, 7, 3) + q(7, 6, 2, 3) + q(0, 1, 5, 4)
     }
 
     private fun tri(a: V3, b: V3, c: V3) = listOf(a, b, c)
