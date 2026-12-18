@@ -33,6 +33,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     TENT("tent", V3(0.016f, 0.012f, 0.016f), "ridge tent with poles and an open door flap at +X; color is the canvas"),
     GALLEY("galley", V3(0.09f, 0.055f, 0.024f), "ancient oared warship with a single square sail, bronze ram and painted eyes; bow points to +X; color is the hull"),
     WOODEN_HORSE("wooden_horse", V3(0.05f, 0.057f, 0.02f), "giant wooden horse of planks on a wheeled platform with a hatch in its belly; head toward +X; color is the wood"),
+    WARRIOR("warrior", V3(0.013f, 0.018f, 0.007f), "ancient warrior with bronze armour, crested helmet, round shield and spear; faces +Z; color is the tunic and shield"),
     ;
 
     companion object {
@@ -105,6 +106,7 @@ object ModelLibrary {
             ModelKind.TENT -> tent()
             ModelKind.GALLEY -> galley()
             ModelKind.WOODEN_HORSE -> woodenHorse()
+            ModelKind.WARRIOR -> warrior()
         }
     }.parts
 
@@ -552,6 +554,27 @@ object ModelLibrary {
             ellipsoid(V3(0.0098f + 0.0055f * t, 0.039f + 0.0135f * t, 0f), V3(0.0016f, 0.0024f, 0.001f), PartColor.DARK)
         }
         tube(V3(-0.0165f, 0.033f, 0f), V3(-0.0215f, 0.019f, 0f), 0.0013f, 0.0005f, PartColor.DARK)
+    }
+
+    private fun Recipe.warrior() = sculpt {
+        // Bronze Age warrior facing +Z: bronze greaves and cuirass, crested helmet, round shield on the left
+        // arm and an upright spear in the right hand. The color is the tunic and the shield's face.
+        listOf(-1f, 1f).forEach { side ->
+            block(side * 0.0011f, 0f, 0.0004f, 0.0012f, 0.0005f, 0.0022f, PartColor.DARK_WOOD)
+            tube(V3(side * 0.0011f, 0.0004f, 0f), V3(side * 0.0009f, 0.0068f, 0f), 0.00068f, 0.0009f, PartColor.SKIN)
+            tube(V3(side * 0.0011f, 0.0012f, 0f), V3(side * 0.001f, 0.0043f, 0f), 0.00088f, 0.00098f, PartColor.BRONZE)
+        }
+        tube(V3(0f, 0.0058f, 0f), V3(0f, 0.0086f, 0f), 0.0024f, 0.0019f, PartColor.MAIN, seg = 8)
+        ellipsoid(V3(0f, 0.0104f, 0f), V3(0.0022f, 0.0026f, 0.0016f), PartColor.BRONZE)
+        tube(V3(0.0023f, 0.0119f, 0f), V3(0.0033f, 0.0089f, 0.001f), 0.0006f, 0.0005f, PartColor.SKIN)
+        tube(V3(-0.0023f, 0.0119f, 0f), V3(-0.0028f, 0.0092f, 0.0014f), 0.0006f, 0.0005f, PartColor.SKIN)
+        ellipsoid(V3(0f, 0.0139f, 0f), V3(0.0013f, 0.0015f, 0.0013f), PartColor.SKIN)
+        ellipsoid(V3(0f, 0.0147f, -0.0001f), V3(0.0015f, 0.0012f, 0.0015f), PartColor.BRONZE)
+        block(0f, 0.0154f, -0.0002f, 0.0006f, 0.0023f, 0.0034f, PartColor.RED)
+        tube(V3(-0.0031f, 0.0092f, 0.0016f), V3(-0.0031f, 0.0092f, 0.0025f), 0.0034f, 0.0034f, PartColor.MAIN, seg = 14)
+        ellipsoid(V3(-0.0031f, 0.0092f, 0.0026f), V3(0.0008f, 0.0008f, 0.0007f), PartColor.BRONZE)
+        tube(V3(0.0034f, 0.0004f, 0.001f), V3(0.0034f, 0.0171f, 0.001f), 0.00025f, 0.00025f, PartColor.WOOD, seg = 5)
+        tube(V3(0.0034f, 0.0171f, 0.001f), V3(0.0034f, 0.018f, 0.001f), 0.0005f, 0f, PartColor.STEEL, seg = 5)
     }
 
     // ---- Geometry helpers (natural coordinates) ----

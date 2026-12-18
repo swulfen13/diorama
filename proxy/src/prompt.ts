@@ -48,6 +48,7 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "tent": ridge tent with poles, door at +X. Natural [0.016, 0.012, 0.016]. Color = canvas.
 - "galley": ancient oared warship with one square sail, bronze ram and painted eyes, bow to +X. Natural [0.09, 0.055, 0.024]. Color = hull.
 - "wooden_horse": giant wooden horse of planks on a wheeled platform, with a hatch in its belly, head to +X. Natural [0.05, 0.057, 0.02]. Color = wood.
+- "warrior": ancient warrior with bronze armour, crested helmet, round shield and spear, faces +Z. Natural [0.013, 0.018, 0.007]. Color = tunic and shield. Use it for Bronze Age and classical soldiers, single or in small groups.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema
