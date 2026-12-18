@@ -42,6 +42,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     LINER_STERN("liner_stern", V3(0.085f, 0.08f, 0.025f), "the broken-off stern of the ocean liner standing almost upright in the water; color is the hull"),
     WRECK("wreck", V3(0.11f, 0.026f, 0.025f), "rusty bow half of a ship wreck on the sea floor, bow toward +X; color is the rust"),
     ICEBERG("iceberg", V3(0.062f, 0.05f, 0.045f), "jagged iceberg with a tall main peak and a lower second peak; color is the ice"),
+    STEAMER("steamer", V3(0.11f, 0.04f, 0.0162f), "smaller steamer with one red funnel, white deckhouse and two masts; bow points to +X; color is the hull"),
     ;
 
     companion object {
@@ -124,6 +125,7 @@ object ModelLibrary {
             ModelKind.LINER_STERN -> linerStern()
             ModelKind.WRECK -> wreck()
             ModelKind.ICEBERG -> iceberg()
+            ModelKind.STEAMER -> steamer()
         }
     }.parts
 
@@ -779,6 +781,32 @@ object ModelLibrary {
         val second = peak(0.012f, 0.004f, 0.03f, 0.012f, 1.1f)
         mesh(loft(second, false, true), PartColor.MAIN)
         mesh(cap(base.last(), up = true), PartColor.LIGHT)
+    }
+
+    private fun Recipe.steamer() {
+        // A smaller passenger or cargo steamer: black hull, white deckhouse amidships, one red funnel with a
+        // black top, two masts and a few lit portholes. Bow toward +X.
+        val outline = mirrored(
+            listOf(-0.054f to 0.003f, -0.05f to 0.0065f, -0.04f to 0.0078f, 0.025f to 0.0078f, 0.042f to 0.0055f, 0.05f to 0.0025f),
+            tip = 0.055f,
+        )
+        mesh(loft(listOf(ring(outline, 0f, 0.97f, 0.7f), ring(outline, 0.004f, 0.99f, 0.92f), ring(outline, 0.011f, 1f, 1f)), true, false), PartColor.MAIN)
+        mesh(cap(ring(outline, 0.011f, 1f, 1f), up = true), PartColor.DECK)
+        box(-0.006f, 0.011f, 0f, 0.036f, 0.007f, 0.0125f, PartColor.WHITE)
+        box(0.006f, 0.018f, 0f, 0.01f, 0.004f, 0.012f, PartColor.WHITE) // bridge
+        rod(V3(-0.008f, 0.018f, 0f), V3(-0.0095f, 0.033f, 0f), 0.0032f, PartColor.RED)
+        rod(V3(-0.0095f, 0.033f, 0f), V3(-0.01f, 0.0365f, 0f), 0.0033f, PartColor.BLACK)
+        rod(V3(0.033f, 0.011f, 0f), V3(0.032f, 0.04f, 0f), 0.0005f, PartColor.DARK_WOOD)
+        rod(V3(-0.038f, 0.011f, 0f), V3(-0.039f, 0.037f, 0f), 0.0005f, PartColor.DARK_WOOD)
+        sculpt {
+            listOf(-1f, 1f).forEach { side ->
+                var x = -0.035f
+                while (x < 0.03f) {
+                    block(x, 0.0068f, side * 0.0078f, 0.0018f, 0.0012f, 0.0004f, PartColor.FLAME)
+                    x += 0.0055f
+                }
+            }
+        }
     }
 
     // ---- Geometry helpers (natural coordinates) ----
