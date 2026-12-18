@@ -65,6 +65,7 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "lunar_module": Apollo lunar module Eagle, gold-foil descent stage on four legs and silver cabin, hatch and ladder to +X. Natural [0.02, 0.0188, 0.02]. Color = cabin.
 - "lm_descent": the lunar module descent stage left behind on the Moon. Natural [0.02, 0.0105, 0.02].
 - "lm_ascent": the lunar module ascent stage (crew cabin) alone, as it lifts off. Natural [0.013, 0.0083, 0.0097]. Color = cabin.
+- "astronaut": Apollo astronaut in a white spacesuit with backpack and gold visor, faces +Z. Natural [0.008, 0.0158, 0.0062]. Color = suit.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema

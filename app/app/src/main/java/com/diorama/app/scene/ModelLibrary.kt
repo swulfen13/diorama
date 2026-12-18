@@ -50,6 +50,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     LUNAR_MODULE("lunar_module", V3(0.02f, 0.0188f, 0.02f), "Apollo lunar module (Eagle): gold-foil descent stage on four legs, silver crew cabin; hatch and ladder face +X; color is the cabin"),
     LM_DESCENT("lm_descent", V3(0.02f, 0.0105f, 0.02f), "descent stage of the lunar module left on the Moon: gold foil on four legs; ladder faces +X"),
     LM_ASCENT("lm_ascent", V3(0.013f, 0.0083f, 0.0097f), "ascent stage of the lunar module (crew cabin) on its own, lifting off; front faces +X; color is the cabin"),
+    ASTRONAUT("astronaut", V3(0.008f, 0.0158f, 0.0062f), "Apollo astronaut in a white spacesuit with backpack and gold visor; faces +Z; color is the suit"),
     ;
 
     companion object {
@@ -140,6 +141,7 @@ object ModelLibrary {
             ModelKind.LUNAR_MODULE -> lunarModule()
             ModelKind.LM_DESCENT -> lmDescent()
             ModelKind.LM_ASCENT -> lmAscent()
+            ModelKind.ASTRONAUT -> astronaut()
         }
     }.parts
 
@@ -969,6 +971,22 @@ object ModelLibrary {
 
     private fun Recipe.lmDescent() = lunarModule(ascent = false)
     private fun Recipe.lmAscent() = lunarModule(descent = false)
+
+    private fun Recipe.astronaut() = sculpt {
+        // Apollo spacesuit facing +Z: boots, legs, torso with chest control box, backpack (life support),
+        // arms with gloves, helmet with a gold visor.
+        for (side in listOf(-1f, 1f)) {
+            block(side * 0.0012f, 0f, 0.0002f, 0.0016f, 0.0012f, 0.0024f, PartColor.STEEL)
+            tube(V3(side * 0.0011f, 0.0074f, 0f), V3(side * 0.0012f, 0.0011f, 0f), 0.001f, 0.00085f, PartColor.MAIN)
+            tube(V3(side * 0.0023f, 0.0118f, 0f), V3(side * 0.003f, 0.0086f, 0.0008f), 0.00085f, 0.00075f, PartColor.MAIN)
+            ellipsoid(V3(side * 0.0031f, 0.0079f, 0.001f), V3(0.0006f, 0.0007f, 0.0006f), PartColor.STEEL, seg = 6, rings = 4)
+        }
+        ellipsoid(V3(0f, 0.0097f, 0f), V3(0.0024f, 0.0033f, 0.0017f), PartColor.MAIN)
+        block(0f, 0.0074f, -0.0022f, 0.0036f, 0.0054f, 0.0018f, PartColor.WHITE)
+        block(0f, 0.0086f, 0.0014f, 0.0022f, 0.0012f, 0.0008f, PartColor.STEEL)
+        ellipsoid(V3(0f, 0.0141f, 0.0002f), V3(0.0017f, 0.0017f, 0.0017f), PartColor.WHITE)
+        ellipsoid(V3(0f, 0.0141f, 0.0008f), V3(0.0014f, 0.0012f, 0.0013f), PartColor.BUFF)
+    }
 
     // ---- Geometry helpers (natural coordinates) ----
 
