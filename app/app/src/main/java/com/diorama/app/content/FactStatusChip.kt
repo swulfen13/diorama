@@ -19,10 +19,10 @@ import com.pico.spatial.ui.design.Text
  */
 private val FactStatus.chipColor: Color
     get() = when (this) {
-        FactStatus.ESTABLISHED -> Color(0xFF8FD9A0) // green
-        FactStatus.DISPUTED -> Color(0xFFFFC266) // amber
-        FactStatus.THEORY -> Color(0xFF9CC8FF) // blue
-        FactStatus.LEGEND -> Color(0xFFE0A8F0) // violet
+        FactStatus.ESTABLISHED -> Color(0xFF6CCB85) // green
+        FactStatus.DISPUTED -> Color(0xFFFFB547) // amber
+        FactStatus.THEORY -> Color(0xFF7DB5FF) // blue
+        FactStatus.LEGEND -> Color(0xFFD18BEB) // violet
     }
 
 private val ChipText = Color(0xFF14161A)
