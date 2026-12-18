@@ -35,6 +35,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     WOODEN_HORSE("wooden_horse", V3(0.05f, 0.057f, 0.02f), "giant wooden horse of planks on a wheeled platform with a hatch in its belly; head toward +X; color is the wood"),
     WARRIOR("warrior", V3(0.013f, 0.018f, 0.007f), "ancient warrior with bronze armour, crested helmet, round shield and spear; faces +Z; color is the tunic and shield"),
     SERPENT("serpent", V3(0.05f, 0.029f, 0.014f), "sea serpent: coils arching out of the water and a raised horned head; swims toward +X; color is the scales"),
+    FIRE("fire", V3(0.03f, 0.058f, 0.03f), "blazing fire with flame tongues and a smoke column drifting toward +X; color is the smoke"),
     ;
 
     companion object {
@@ -56,6 +57,7 @@ enum class PartColor(val fixedHex: String?) {
     SAIL("#EDE6D6"), WOOD("#8B6A47"), DARK_WOOD("#5A4030"), DECK("#B89A6E"),
     SKIN("#E0B48C"), ROOF("#A9452F"), LAVA("#E8622C"), RED("#B0302A"),
     HORSE("#5B3A24"), BRONZE("#A67C3A"), BLACK("#1E1E22"), WHITE("#ECE8DF"), STEEL("#A3A9AE"),
+    FLAME("#FFC23C"), ICE("#DDF0F7"),
 }
 
 sealed interface PartShape {
@@ -109,6 +111,7 @@ object ModelLibrary {
             ModelKind.WOODEN_HORSE -> woodenHorse()
             ModelKind.WARRIOR -> warrior()
             ModelKind.SERPENT -> serpent()
+            ModelKind.FIRE -> fire()
         }
     }.parts
 
@@ -609,6 +612,27 @@ object ModelLibrary {
         }
         listOf(-0.0205f, -0.011f, -0.008f, 0.0025f, 0.0065f).forEach { x ->
             ellipsoid(V3(x, 0.0006f, 0f), V3(0.0036f, 0.0006f, 0.0032f), PartColor.WHITE, seg = 10, rings = 4)
+        }
+    }
+
+    private fun Recipe.fire() = sculpt {
+        // A blaze: glowing embers, a ring of flame tongues around a taller yellow core, and a smoke column
+        // drifting a little toward +X. The color is the smoke.
+        ellipsoid(V3(0f, 0.002f, 0f), V3(0.012f, 0.002f, 0.011f), PartColor.RED, seg = 12, rings = 4)
+        (0 until 9).forEach { i ->
+            val a = 2f * PI.toFloat() * i / 9f
+            val base = V3(cos(a) * 0.0068f, 0.0025f, sin(a) * 0.006f)
+            val tip = V3(cos(a + 0.4f) * 0.0035f, 0.012f + 0.006f * ((i * 5) % 3) / 2f, sin(a + 0.4f) * 0.003f)
+            tube(base, tip, 0.0034f, 0f, PartColor.LAVA, seg = 6)
+        }
+        (0 until 4).forEach { i ->
+            val a = 2f * PI.toFloat() * i / 4f + 0.6f
+            tube(V3(cos(a) * 0.0025f, 0.003f, sin(a) * 0.0022f), V3(cos(a) * 0.001f, 0.021f + 0.002f * i, sin(a) * 0.001f), 0.003f, 0f, PartColor.FLAME, seg = 6)
+        }
+        (0 until 6).forEach { i ->
+            val t = i / 5f
+            val rr = 0.0045f + 0.005f * t
+            ellipsoid(V3(0.001f + 0.004f * t, 0.022f + 0.029f * t, 0.0006f * sin(i * 1.7f)), V3(rr, rr * 0.75f, rr * 0.9f), PartColor.MAIN, seg = 10, rings = 5)
         }
     }
 
