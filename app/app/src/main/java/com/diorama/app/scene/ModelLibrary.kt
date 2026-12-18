@@ -47,6 +47,9 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     ELEPHANT("elephant", V3(0.034f, 0.03f, 0.014f), "war elephant with tusks, red saddle cloth and a mahout on its neck; faces +X; color is the hide (grey)"),
     MOUNTAIN("mountain", V3(0.12f, 0.09f, 0.1f), "alpine mountain range: three jagged rock peaks with snowcaps; color is the rock"),
     SATURN_V("saturn_v", V3(0.016f, 0.12f, 0.016f), "Saturn V moon rocket standing upright: white stages with black bands, fins, silver Apollo spacecraft on top; color is the white paint"),
+    LUNAR_MODULE("lunar_module", V3(0.02f, 0.0188f, 0.02f), "Apollo lunar module (Eagle): gold-foil descent stage on four legs, silver crew cabin; hatch and ladder face +X; color is the cabin"),
+    LM_DESCENT("lm_descent", V3(0.02f, 0.0105f, 0.02f), "descent stage of the lunar module left on the Moon: gold foil on four legs; ladder faces +X"),
+    LM_ASCENT("lm_ascent", V3(0.013f, 0.0083f, 0.0097f), "ascent stage of the lunar module (crew cabin) on its own, lifting off; front faces +X; color is the cabin"),
     ;
 
     companion object {
@@ -134,6 +137,9 @@ object ModelLibrary {
             ModelKind.ELEPHANT -> elephant()
             ModelKind.MOUNTAIN -> mountain()
             ModelKind.SATURN_V -> saturnV()
+            ModelKind.LUNAR_MODULE -> lunarModule()
+            ModelKind.LM_DESCENT -> lmDescent()
+            ModelKind.LM_ASCENT -> lmAscent()
         }
     }.parts
 
@@ -928,6 +934,41 @@ object ModelLibrary {
         stage(0.111f, 0.1155f, 0.0032f, 0.0008f, PartColor.STEEL)
         tube(V3(0f, 0.1155f, 0f), V3(0f, 0.12f, 0f), 0.0005f, 0.0002f, PartColor.RED, seg = 6)
     }
+
+    /** Apollo lunar module, front (hatch, ladder) toward +X. [descent]/[ascent] choose the stages built. */
+    private fun Recipe.lunarModule(descent: Boolean = true, ascent: Boolean = true) = sculpt {
+        if (descent) {
+            // Octagonal descent stage in gold foil, engine bell, four legs with footpads, ladder on the front leg.
+            tube(V3(0f, 0.0045f, 0f), V3(0f, 0.0105f, 0f), 0.0065f, 0.0065f, PartColor.BUFF, seg = 8)
+            tube(V3(0f, 0.0045f, 0f), V3(0f, 0.0025f, 0f), 0.0012f, 0.002f, PartColor.BLACK, seg = 8)
+            for ((dx, dz) in listOf(1f to 0f, -1f to 0f, 0f to 1f, 0f to -1f)) {
+                tube(V3(dx * 0.0058f, 0.009f, dz * 0.0058f), V3(dx * 0.0088f, 0.0006f, dz * 0.0088f), 0.0004f, 0.0004f, PartColor.STEEL)
+                tube(V3(dx * 0.0055f, 0.005f, dz * 0.0055f), V3(dx * 0.008f, 0.0025f, dz * 0.008f), 0.00025f, 0.00025f, PartColor.STEEL, seg = 4)
+                tube(V3(dx * 0.0088f, 0f, dz * 0.0088f), V3(dx * 0.0088f, 0.0006f, dz * 0.0088f), 0.0012f, 0.0012f, PartColor.STEEL, seg = 8)
+            }
+            for (k in 0..4) {
+                val y = 0.0022f + k * 0.0015f
+                tube(V3(0.0066f + (0.0094f - y) * 0.36f, y, -0.0008f), V3(0.0066f + (0.0094f - y) * 0.36f, y, 0.0008f), 0.00012f, 0.00012f, PartColor.STEEL, seg = 4)
+            }
+        }
+        if (ascent) {
+            // Ascent stage: angular crew cabin with two triangular windows, docking tunnel, antenna dish.
+            val dy = if (descent) 0f else -0.0105f
+            block(0.0005f, 0.0105f + dy, 0f, 0.009f, 0.006f, 0.008f, PartColor.STEEL)
+            ellipsoid(V3(0.0035f, 0.0135f + dy, 0f), V3(0.0028f, 0.003f, 0.0035f), PartColor.MAIN)
+            for (side in listOf(-1f, 1f)) {
+                block(0.006f, 0.0142f + dy, side * 0.0013f, 0.0006f, 0.001f, 0.0011f, PartColor.BLACK)
+                block(-0.0045f + 0.0009f, 0.0128f + dy, side * 0.0045f, 0.0012f, 0.0012f, 0.0006f, PartColor.BLACK)
+            }
+            block(0.0062f, 0.0113f + dy, 0f, 0.0006f, 0.0018f, 0.0016f, PartColor.DARK) // hatch
+            tube(V3(0f, 0.0165f + dy, 0f), V3(0f, 0.0182f + dy, 0f), 0.0012f, 0.0012f, PartColor.STEEL, seg = 8)
+            tube(V3(-0.002f, 0.0165f + dy, 0.0025f), V3(-0.003f, 0.0182f + dy, 0.003f), 0.0001f, 0.0001f, PartColor.STEEL, seg = 3)
+            ellipsoid(V3(-0.003f, 0.0185f + dy, 0.003f), V3(0.0012f, 0.0003f, 0.0012f), PartColor.WHITE, seg = 8, rings = 4)
+        }
+    }
+
+    private fun Recipe.lmDescent() = lunarModule(ascent = false)
+    private fun Recipe.lmAscent() = lunarModule(descent = false)
 
     // ---- Geometry helpers (natural coordinates) ----
 
