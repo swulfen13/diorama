@@ -32,6 +32,7 @@
     <string name="suggestion_mary_celeste">The last voyage of the Mary Celeste</string>
     <string name="suggestion_pompeii">Pompeii, the day of the eruption</string>
     <string name="suggestion_troy">The fall of Troy</string>
+    <string name="suggestion_titanic">The sinking of the Titanic</string>
     <string name="building_scene">Building your diorama…</string>
     <string name="live_scene">Scene written live by Claude. Check the sources.</string>
     <string name="offline_no_proxy">Offline example – connect a proxy for live scenes.</string>
