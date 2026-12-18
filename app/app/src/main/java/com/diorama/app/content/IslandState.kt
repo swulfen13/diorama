@@ -24,6 +24,9 @@ object IslandState {
     /** Zoom factor, see [IslandLayout]: 1 = table-sized hologram, [IslandLayout.WALK_IN_ZOOM] = walk-in size. */
     val zoom = MutableStateFlow(1f)
 
+    /** Where the island floats on the floor plan: straight ahead, or moved aside when a wall is in the way. */
+    val spot = MutableStateFlow(IslandLayout.HOME)
+
     /** Turn of the island around its vertical axis, in degrees. */
     val yaw = MutableStateFlow(0f)
 

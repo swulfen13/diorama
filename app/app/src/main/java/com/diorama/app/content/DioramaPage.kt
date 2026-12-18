@@ -10,6 +10,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -154,7 +155,7 @@ private class DioramaSceneState {
      */
     fun placeIslandPanels(zoom: Float) {
         val worldRoot = worldRoot ?: return
-        val target = IslandState.consolePin.value ?: IslandLayout.consolePose(zoom)
+        val target = IslandState.consolePin.value ?: IslandLayout.consolePose(zoom, IslandState.spot.value)
         val c = consoleNow?.let { glide(it, target) } ?: target
         consoleNow = c
         consoleHolder?.components?.get(TransformComponent::class.java)?.apply {
@@ -174,7 +175,7 @@ private class DioramaSceneState {
             return
         }
         val top = Vector3(bounds.center.x, bounds.max.y, bounds.center.z)
-        val a = IslandLayout.infoAnchor(zoom, top.x, top.y, top.z)
+        val a = IslandLayout.infoAnchor(zoom, top.x, top.y, top.z, IslandState.spot.value)
         panel.components.get(TransformComponent::class.java)?.apply {
             position = Vector3(a.x, a.y, a.z)
             eulerAngles = EulerAngles(0f, a.yaw, 0f)
@@ -231,9 +232,10 @@ private class DioramaSceneState {
         val s = IslandLayout.worldScale(zoom)
         val surface = IslandLayout.surfaceHeight(zoom)
         val floating = IslandLayout.undersideVisible(zoom)
+        val spot = IslandState.spot.value
         owner.components.get(TransformComponent::class.java)?.apply {
-            position = Vector3(IslandLayout.CENTER_X, surface + if (floating) bob else 0f, IslandLayout.CENTER_Z)
-            eulerAngles = EulerAngles(0f, IslandLayout.FACING_YAW + yaw, 0f)
+            position = Vector3(spot.x, surface + if (floating) bob else 0f, spot.z)
+            eulerAngles = EulerAngles(0f, spot.facingYaw + yaw, 0f)
         }
         fittedRoot.components.get(TransformComponent::class.java)?.apply {
             scaleVector = Vector3(s, s, s)
@@ -244,7 +246,7 @@ private class DioramaSceneState {
         val projector = projector
         if (hologram != null && projector != null) {
             hologram.applyProjector(
-                projector, IslandLayout.CENTER_X, IslandLayout.CENTER_Z,
+                projector, spot.x, spot.z,
                 IslandLayout.ISLAND_RADIUS * s, IslandLayout.beamLength(zoom), floating,
             )
         }
@@ -375,7 +377,7 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
                         },
                         onLeave = { IslandState.wanted.value = false },
                         onMove = { dx, dy, dz ->
-                            val now = scene.consoleNow ?: IslandLayout.consolePose(IslandState.zoom.value)
+                            val now = scene.consoleNow ?: IslandLayout.consolePose(IslandState.zoom.value, IslandState.spot.value)
                             IslandState.moveConsole(now, dx, dy, dz)
                         },
                     )
@@ -524,8 +526,12 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
     if (island) {
         // The console replaces the main window while the island is open, so it is minimized; the main
         // window brings it back before it closes the Stage (restoring only works while a Stage is open).
+        val context = LocalContext.current
+        // Keep the island out of the room's walls while it is open.
+        LaunchedEffect(Unit) { RoomWalls.watch(context) }
         DisposableEffect(Unit) {
             IslandState.shown.value = true
+            IslandState.spot.value = IslandLayout.HOME
             // Stage space starts at the user's feet each time, so a console placed last time starts fresh.
             IslandState.consolePin.value = null
             navigator.minimizeWindowContainer(WindowIds.MAIN)

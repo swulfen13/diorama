@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import com.diorama.app.content.FigureVoice
 import com.diorama.app.content.IslandState
+import com.diorama.app.content.RoomWalls
 import com.diorama.app.content.NarratorTour
 import com.diorama.app.content.PlanStore
 import com.diorama.app.content.SelectionState
@@ -46,6 +47,13 @@ class SpatialApplication : Application() {
                         }
                         if (intent.hasExtra("zoom")) IslandState.zoom.value = com.diorama.app.scene.IslandLayout.clampZoom(intent.getFloatExtra("zoom", 1f))
                         if (intent.hasExtra("yaw")) IslandState.yaw.value = com.diorama.app.scene.IslandLayout.wrapYaw(intent.getFloatExtra("yaw", 0f))
+                        // A test wall across the view, wall_z meters ahead (wall_half wide each side); wall_z <= 0 clears.
+                        if (intent.hasExtra("wall_z")) {
+                            val z = intent.getFloatExtra("wall_z", 0f)
+                            val half = intent.getFloatExtra("wall_half", 3f)
+                            RoomWalls.testWalls.value =
+                                if (z > 0f) listOf(com.diorama.app.scene.IslandLayout.Wall(-half, -z, half, -z)) else emptyList()
+                        }
                         when (intent.getStringExtra("console")) {
                             "fold" -> IslandState.consoleCollapsed.value = true
                             "unfold" -> IslandState.consoleCollapsed.value = false
@@ -54,7 +62,7 @@ class SpatialApplication : Application() {
                         if (intent.hasExtra("console_dx") || intent.hasExtra("console_dy") || intent.hasExtra("console_dz")) {
                             val layout = com.diorama.app.scene.IslandLayout
                             IslandState.moveConsole(
-                                layout.consolePose(IslandState.zoom.value),
+                                layout.consolePose(IslandState.zoom.value, IslandState.spot.value),
                                 intent.getFloatExtra("console_dx", 0f),
                                 intent.getFloatExtra("console_dy", 0f),
                                 intent.getFloatExtra("console_dz", 0f),
