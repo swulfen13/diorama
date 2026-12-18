@@ -104,4 +104,81 @@ object IslandLayout {
         val r = degrees % 360f
         return if (r < 0f) r + 360f else r
     }
+
+    /** Gap (meters) between the island's rim and the console in front of it. */
+    const val CONSOLE_GAP = 0.1f
+
+    /** The console sits this far below the ground surface, like a lectern in front of the island. */
+    const val CONSOLE_DROP = 0.16f
+
+    /** Tilt of the console (degrees around X): its top leans away so it faces up toward the eyes. */
+    const val CONSOLE_PITCH = -28f
+
+    /** When the island's front edge is closer than this to the user, the console stands on its own. */
+    const val CONSOLE_MIN_CLEARANCE = 0.5f
+
+    /** Where the console stands when the island is too big to put it in front (meters ahead / height). */
+    const val CONSOLE_NEAR_DISTANCE = 0.55f
+    const val CONSOLE_NEAR_HEIGHT = 1.05f
+
+    /** Gap (meters) between the island's rim and the info panel's inner edge. */
+    const val INFO_GAP = 0.08f
+
+    /** Height range (meters) for the info panel, so it never sinks to the floor or floats over the head. */
+    const val INFO_MIN_HEIGHT = 0.9f
+    const val INFO_MAX_HEIGHT = 1.8f
+
+    /** A panel's place in Stage space, turned by [yaw] (around Y) and tilted by [pitch] (around X), in degrees. */
+    data class PanelPose(val x: Float, val y: Float, val z: Float, val yaw: Float, val pitch: Float = 0f)
+
+    /** Unit vector on the floor from the user's start toward the island. */
+    private fun towardIsland(): Pair<Float, Float> {
+        val d = DISTANCE.takeIf { it > 1e-4f } ?: return 0f to -1f
+        return CENTER_X / d to CENTER_Z / d
+    }
+
+    /** Yaw (degrees) that turns a panel at ([x], [z]) to face the user's start position. */
+    fun yawToUser(x: Float, z: Float): Float = Math.toDegrees(atan2(-x, -z).toDouble()).toFloat()
+
+    /** World radius of the island's ground disc at [zoom]. */
+    fun radiusAt(zoom: Float): Float = diameterAt(zoom) / 2f
+
+    /**
+     * The console with the timeline and controls: in front of the island's rim toward the user, a little
+     * below its ground and tilted up like a lectern. When the island is so big that its front edge comes
+     * close to the user (or surrounds them), the console stands on its own just ahead of the user.
+     */
+    fun consolePose(zoom: Float): PanelPose {
+        val (dx, dz) = towardIsland()
+        val r = radiusAt(zoom)
+        val frontEdge = DISTANCE - r
+        if (frontEdge - CONSOLE_GAP < CONSOLE_MIN_CLEARANCE) {
+            val x = dx * CONSOLE_NEAR_DISTANCE
+            val z = dz * CONSOLE_NEAR_DISTANCE
+            return PanelPose(x, CONSOLE_NEAR_HEIGHT, z, yawToUser(x, z), CONSOLE_PITCH)
+        }
+        val x = CENTER_X - dx * (r + CONSOLE_GAP)
+        val z = CENTER_Z - dz * (r + CONSOLE_GAP)
+        return PanelPose(x, surfaceHeight(zoom) - CONSOLE_DROP, z, yawToUser(x, z), CONSOLE_PITCH)
+    }
+
+    /**
+     * Where the info panel's inner (right) edge goes for a tapped object whose top is at ([ax], [ay], [az]):
+     * beside the island on the user's left, at the object's height. When the user stands inside the island,
+     * it goes just left of the object instead. A thin line connects the object to this point.
+     */
+    fun infoAnchor(zoom: Float, ax: Float, ay: Float, az: Float): PanelPose {
+        val (dx, dz) = towardIsland()
+        // Left of the view direction toward the island.
+        val lx = dz
+        val lz = -dx
+        val (x, z) = if (userInside(zoom)) {
+            (ax + lx * 0.3f) to (az + lz * 0.3f)
+        } else {
+            val reach = radiusAt(zoom) + INFO_GAP
+            (CENTER_X + lx * reach) to (CENTER_Z + lz * reach)
+        }
+        val y = (ay + 0.06f).coerceIn(INFO_MIN_HEIGHT, INFO_MAX_HEIGHT)
+        return PanelPose(x, y, z, yawToUser(x, z))
+    }
 }

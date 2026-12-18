@@ -93,6 +93,11 @@ and timeline need per-entity placement and animation. A volumetric window gives 
   `HologramBuilder.kt` the rim, projector, light pillar, scan ring and sparks; `SceneBuilder.buildIslandTop/Rock` the
   ground disc and rock. `IslandState` (zoom, yaw, wanted/shown) is shared by gestures, main-window controls and the
   broadcast; `HomePage` opens/closes the Stage and falls back to the volumetric window.
+  Island panels (`IslandPanels.kt`): console (`IslandConsole`) and info panel (`IslandInfoPanel`) are SpatialView
+  attachments under an identity `worldRoot` in Stage space, placed every frame by `IslandLayout.consolePose` /
+  `infoAnchor`; `HologramBuilder.buildLeader/applyLeader` draws the line from the tapped object to the panel. The
+  Stage minimizes the main window on open (`IslandState.mainHidden`); `HomePage` restores it **before**
+  `closeStage()` – restoring fails once no Stage is open.
 - `app/src/main/AndroidManifest.xml` – window container metadata (size, style, scale).
 - `app/build.gradle.kts` – Spatial BOM deps; `noCompress` for `usdz`/`glb`/`bundle`; `BuildConfig.PROXY_URL` from
   `local.properties`.

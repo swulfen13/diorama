@@ -22,14 +22,18 @@ import com.pico.spatial.core.ecs.resource.MeshResource
 import com.pico.spatial.core.ecs.resource.PhysicallyBasedMaterial
 import com.pico.spatial.core.ecs.resource.UnlitMaterial
 import com.pico.spatial.core.math.Color4
+import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Int3
 import com.pico.spatial.core.math.Vector2
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.core.math.Vector4
 import kotlin.math.abs
+import kotlin.math.acos
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
+import kotlin.math.sqrt
 
 /** Hologram cyan. */
 private val HOLO = Color4(0.35f, 0.9f, 1f, 1f)
@@ -50,6 +54,11 @@ private const val BEAM_OPACITY = 0.14f
 private const val SCAN_OPACITY = 0.35f
 private const val SCAN_PERIOD = 3.2f
 private const val SPARK_SPEED = 0.22f
+
+/** Leader line to the info panel: radius of the thread and of the lights at its ends (meters), opacity. */
+private const val LEADER_RADIUS = 0.0012f
+private const val LEADER_DOT = 0.006f
+private const val LEADER_OPACITY = 0.85f
 
 /**
  * Hologram look of the island in the Stage: a glowing cyan rim around the ground disc, and a projector on
@@ -158,6 +167,56 @@ class HologramBuilder {
             scaleVector = Vector3(r, 1f, r)
         }
         p.scanMaterial.setOpacity(SCAN_OPACITY * sin(u * Math.PI.toFloat()))
+    }
+
+    /** Thin glowing line from a tapped object to its info panel, with a small light at each end (Stage space). */
+    class Leader(val root: Entity, val yawHolder: Entity, val pitchHolder: Entity, val line: Entity, val start: Entity, val end: Entity)
+
+    fun buildLeader(): Leader {
+        val root = Entity()
+        val yawHolder = Entity()
+        val pitchHolder = Entity()
+        // Unit-length thread along +Y from 0 to 1, stretched to the distance by applyLeader.
+        val line = Entity().apply { components.set(ModelComponent(tube(LEADER_RADIUS, LEADER_RADIUS, 0f, 1f, "holo-leader"), glow(LEADER_OPACITY))) }
+        val dotMesh = MeshResource.createSphere(LEADER_DOT)
+        val dotMaterial = glow(0.95f)
+        val start = Entity().apply { components.set(ModelComponent(dotMesh, dotMaterial)) }
+        val end = Entity().apply { components.set(ModelComponent(dotMesh, dotMaterial)) }
+        root.addChild(yawHolder)
+        yawHolder.addChild(pitchHolder)
+        pitchHolder.addChild(line)
+        root.addChild(start)
+        root.addChild(end)
+        root.enabled = false
+        return Leader(root, yawHolder, pitchHolder, line, start, end)
+    }
+
+    /** Stretches the leader from [from] to [to] (Stage space), or hides it when either is null. */
+    fun applyLeader(leader: Leader, from: Vector3?, to: Vector3?) {
+        if (from == null || to == null) {
+            leader.root.enabled = false
+            return
+        }
+        val dx = to.x - from.x
+        val dy = to.y - from.y
+        val dz = to.z - from.z
+        val length = sqrt(dx * dx + dy * dy + dz * dz)
+        if (length < 1e-3f) {
+            leader.root.enabled = false
+            return
+        }
+        // +Y tilted by pitch around X, then turned by yaw around Y, points along (dx, dy, dz).
+        val pitch = Math.toDegrees(acos((dy / length).coerceIn(-1f, 1f)).toDouble()).toFloat()
+        val yaw = Math.toDegrees(atan2(dx, dz).toDouble()).toFloat()
+        leader.yawHolder.transform().apply {
+            position = from
+            eulerAngles = EulerAngles(0f, yaw, 0f)
+        }
+        leader.pitchHolder.transform().eulerAngles = EulerAngles(pitch, 0f, 0f)
+        leader.line.transform().scaleVector = Vector3(1f, length, 1f)
+        leader.start.transform().position = from
+        leader.end.transform().position = to
+        leader.root.enabled = true
     }
 
     private fun glow(opacity: Float) = UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {

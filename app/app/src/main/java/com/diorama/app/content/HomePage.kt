@@ -57,6 +57,10 @@ fun HomePage() {
                     }
                 }
             } else if (IslandState.shown.value) {
+                if (IslandState.mainHidden.value) {
+                    navigator.restoreWindowContainer(WindowIds.MAIN)
+                    IslandState.mainHidden.value = false
+                }
                 navigator.closeStage()
                 openDiorama()
             }

@@ -54,6 +54,7 @@ import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialScaleGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
+import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.abs
@@ -67,6 +68,10 @@ private const val VIEW_MARGIN = 0.15f
 
 /** Attachment id of the speech bubble. */
 private const val SPEECH_PANEL = "speech"
+
+/** Island only: attachment ids of the console (timeline + controls) and the info panel beside the island. */
+private const val CONSOLE_PANEL = "console"
+private const val INFO_PANEL = "info"
 
 /** Meters between a speaking figure's top/front and its speech bubble. */
 private const val BUBBLE_GAP = 0.006f
@@ -96,6 +101,16 @@ private class DioramaSceneState {
     var skyBuilder: SkyBuilder? = null
     var sky: SkyBuilder.Sky? = null
 
+    /**
+     * Island only: identity root in Stage space for what does not turn or scale with the island: the console
+     * (yaw holder -> tilted panel), the info panel and the leader line from the tapped object to it.
+     */
+    var worldRoot: Entity? = null
+    var consoleHolder: Entity? = null
+    var consolePanel: Entity? = null
+    var infoPanel: Entity? = null
+    var leader: HologramBuilder.Leader? = null
+
     /** Speech bubble panel (a SpatialView attachment), child of the unscaled owner so its text keeps its size. */
     var speechPanel: Entity? = null
 
@@ -105,14 +120,52 @@ private class DioramaSceneState {
     /** Hand/controller roll at the previous drag event, for turning the dial by twisting the wrist. */
     var lastRoll: Float? = null
 
-    fun isDial(entity: Entity): Boolean {
-        val dial = dial ?: return false
+    fun isDial(entity: Entity): Boolean = dial?.let { isUnder(entity, it.root) } ?: false
+
+    /** True for the island's console and info panel (their own buttons handle taps and drags). */
+    fun isPanel(entity: Entity): Boolean =
+        listOfNotNull(consoleHolder, infoPanel).any { isUnder(entity, it) }
+
+    private fun isUnder(entity: Entity, root: Entity): Boolean {
         var e: Entity? = entity
         while (e != null) {
-            if (e == dial.root) return true
+            if (e == root) return true
             e = e.getParent()
         }
         return false
+    }
+
+    /**
+     * Island: puts the console in front of the island at [zoom], and the info panel beside it with the
+     * leader line from the selected object's top to the panel's edge (hidden while nothing is selected).
+     */
+    fun placeIslandPanels(zoom: Float) {
+        val worldRoot = worldRoot ?: return
+        val c = IslandLayout.consolePose(zoom)
+        consoleHolder?.components?.get(TransformComponent::class.java)?.apply {
+            position = Vector3(c.x, c.y, c.z)
+            eulerAngles = EulerAngles(0f, c.yaw, 0f)
+        }
+        consolePanel?.components?.get(TransformComponent::class.java)?.eulerAngles = EulerAngles(c.pitch, 0f, 0f)
+
+        val id = SelectionState.selectedId.value
+        val entity = id?.let { primitives[it] ?: pendingModels.firstOrNull { m -> m.obj.id == it }?.entity }
+        val bounds = entity?.takeIf { placed }?.getVisualBounds(worldRoot, true, true)?.takeIf { !it.isEmpty() }
+        val panel = infoPanel
+        val leader = leader
+        if (bounds == null || panel == null) {
+            panel?.enabled = false
+            leader?.let { hologram?.applyLeader(it, null, null) }
+            return
+        }
+        val top = Vector3(bounds.center.x, bounds.max.y, bounds.center.z)
+        val a = IslandLayout.infoAnchor(zoom, top.x, top.y, top.z)
+        panel.components.get(TransformComponent::class.java)?.apply {
+            position = Vector3(a.x, a.y, a.z)
+            eulerAngles = EulerAngles(0f, a.yaw, 0f)
+        }
+        panel.enabled = true
+        leader?.let { hologram?.applyLeader(it, top, Vector3(a.x, a.y, a.z)) }
     }
 
     /**
@@ -238,15 +291,20 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
     val resolved = remember(plan) { Timeline.resolve(plan) }
     val context = LocalContext.current
     val bubbleStyle = remember { AttachmentPanelStyle(backgroundMaterial = Material.Regular, cornerRadius = 20.dp) }
+    val consoleStyle = remember { AttachmentPanelStyle(backgroundMaterial = Material.Regular, cornerRadius = 32.dp) }
+    val infoStyle = remember { AttachmentPanelStyle(backgroundMaterial = Material.Thin, cornerRadius = 28.dp) }
+    val navigator = LocalSpatialNavigator.current
 
     SpatialView(
         modifier = Modifier
             .fillMaxSize()
             .onSizeChanged { viewSizePx = it }
             .pointerInput(Unit) {
-                // Tap an object to see its info in the main window; tap it again to close.
-                detectSpatialTapGesture(context, TargetEntity.any { !scene.isDial(it) }) { tap ->
-                    scene.idOf(tap.targetEntity)?.let { SelectionState.toggle(it) }
+                // Tap an object to see its info (main window, or the island's side panel); tap it again to close.
+                // On the island, tapping its bare ground closes the panel too.
+                detectSpatialTapGesture(context, TargetEntity.any { !scene.isDial(it) && !scene.isPanel(it) }) { tap ->
+                    val id = scene.idOf(tap.targetEntity)
+                    if (id != null) SelectionState.toggle(id) else if (island) SelectionState.selectedId.value = null
                 }
             }
             .pointerInput(Unit) {
@@ -276,7 +334,7 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
                 // Island: drag anywhere on it (not the dial) to turn it and see it from every side.
                 detectSpatialDragGesture(
                     context,
-                    targetedToEntity = TargetEntity.any { !scene.isDial(it) },
+                    targetedToEntity = TargetEntity.any { !scene.isDial(it) && !scene.isPanel(it) },
                     onDragStart = { _, _ -> },
                     onDragEnd = { _ -> },
                     onDragCancel = { _ -> },
@@ -290,6 +348,23 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
         attachments = {
             AttachmentPanel(SPEECH_PANEL, bubbleStyle, alignment = AttachmentPanelComponent.Alignment.BOTTOM_CENTER) {
                 SpeechBubble()
+            }
+            if (island) {
+                AttachmentPanel(CONSOLE_PANEL, consoleStyle, alignment = AttachmentPanelComponent.Alignment.CENTER) {
+                    IslandConsole(
+                        plan,
+                        onToggleMenu = {
+                            if (IslandState.mainHidden.value) navigator.restoreWindowContainer(WindowIds.MAIN)
+                            else navigator.minimizeWindowContainer(WindowIds.MAIN)
+                            IslandState.mainHidden.value = !IslandState.mainHidden.value
+                        },
+                        onLeave = { IslandState.wanted.value = false },
+                    )
+                }
+                // Anchored at its right edge, where the leader line from the tapped object ends.
+                AttachmentPanel(INFO_PANEL, infoStyle, alignment = AttachmentPanelComponent.Alignment.CENTER_RIGHT) {
+                    IslandInfoPanel(plan)
+                }
             }
         },
         initial = { content, attachments ->
@@ -308,6 +383,22 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
                 scene.projector = hologram.buildProjector().also {
                     content.addEntity(it.root)
                     content.addEntity(it.sparkEmitter)
+                }
+                val worldRoot = Entity()
+                content.addEntity(worldRoot)
+                scene.worldRoot = worldRoot
+                scene.leader = hologram.buildLeader().also { worldRoot.addChild(it.root) }
+                attachments.entity(CONSOLE_PANEL)?.let { panel ->
+                    val holder = Entity()
+                    worldRoot.addChild(holder)
+                    holder.addChild(panel)
+                    scene.consoleHolder = holder
+                    scene.consolePanel = panel
+                }
+                attachments.entity(INFO_PANEL)?.let { panel ->
+                    panel.enabled = false
+                    worldRoot.addChild(panel)
+                    scene.infoPanel = panel
                 }
             } else {
                 fittedRoot.addChild(builder.buildBase(plan.ground))
@@ -402,6 +493,7 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
                 val zoom = IslandState.zoom.value
                 val bob = IslandLayout.BOB_AMPLITUDE * sin(seconds * 2f * Math.PI.toFloat() / IslandLayout.BOB_PERIOD)
                 scene.applyIslandPose(zoom, IslandState.yaw.value, bob)
+                scene.placeIslandPanels(zoom)
                 scene.islandRock?.stones?.components?.get(TransformComponent::class.java)?.eulerAngles =
                     EulerAngles(0f, seconds * 4f, 0f)
                 scene.hologram?.animate(scene.rim, scene.projector, IslandLayout.beamLength(zoom), seconds)
@@ -410,8 +502,12 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
     }
 
     if (island) {
+        // The console replaces the main window while the island is open, so it is minimized; the main
+        // window brings it back before it closes the Stage (restoring only works while a Stage is open).
         DisposableEffect(Unit) {
             IslandState.shown.value = true
+            navigator.minimizeWindowContainer(WindowIds.MAIN)
+            IslandState.mainHidden.value = true
             onDispose { IslandState.shown.value = false }
         }
     }
@@ -423,6 +519,12 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
                 it.sparkEmitter.destroy(true)
             }
             scene.projector = null
+            scene.worldRoot?.destroy(true)
+            scene.worldRoot = null
+            scene.consoleHolder = null
+            scene.consolePanel = null
+            scene.infoPanel = null
+            scene.leader = null
             scene.rim = null
             scene.islandRock = null
             scene.hologram = null

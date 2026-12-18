@@ -74,4 +74,44 @@ class IslandLayoutTest {
         assertEquals(10f, IslandLayout.wrapYaw(370f), 1e-4f)
         assertEquals(0f, IslandLayout.wrapYaw(Float.POSITIVE_INFINITY), 1e-6f)
     }
+
+    @Test
+    fun consoleStandsBetweenUserAndIslandBelowItsGround() {
+        val c = IslandLayout.consolePose(1f)
+        val distance = kotlin.math.hypot(c.x, c.z)
+        assertTrue("console $distance m away", distance < IslandLayout.DISTANCE - IslandLayout.radiusAt(1f))
+        assertTrue(distance > 0.3f)
+        assertTrue(c.y < IslandLayout.surfaceHeight(1f))
+        assertTrue(c.pitch < 0f)
+        assertEquals(0f, c.yaw, 1e-3f)
+    }
+
+    @Test
+    fun consoleStandsOnItsOwnWhenTheIslandSurroundsTheUser() {
+        val c = IslandLayout.consolePose(IslandLayout.WALK_IN_ZOOM)
+        assertEquals(IslandLayout.CONSOLE_NEAR_HEIGHT, c.y, 1e-5f)
+        assertEquals(IslandLayout.CONSOLE_NEAR_DISTANCE, kotlin.math.hypot(c.x, c.z), 1e-4f)
+    }
+
+    @Test
+    fun infoPanelGoesLeftOfTheIslandAtObjectHeight() {
+        val a = IslandLayout.infoAnchor(1f, 0.05f, 1.5f, IslandLayout.CENTER_Z)
+        assertTrue("left of the island", a.x < IslandLayout.CENTER_X - IslandLayout.radiusAt(1f))
+        assertEquals(1.56f, a.y, 1e-4f)
+        assertTrue("turned toward the user", a.yaw > 0f)
+    }
+
+    @Test
+    fun infoPanelHeightIsClamped() {
+        assertEquals(IslandLayout.INFO_MIN_HEIGHT, IslandLayout.infoAnchor(1f, 0f, 0.1f, -1f).y, 1e-5f)
+        assertEquals(IslandLayout.INFO_MAX_HEIGHT, IslandLayout.infoAnchor(1f, 0f, 5f, -1f).y, 1e-5f)
+    }
+
+    @Test
+    fun walkedInTheInfoPanelStaysNearTheObject() {
+        val a = IslandLayout.infoAnchor(IslandLayout.WALK_IN_ZOOM, 1f, 0.5f, -2f)
+        assertEquals(0.7f, a.x, 1e-4f)
+        assertEquals(-2f, a.z, 1e-4f)
+    }
 }
+

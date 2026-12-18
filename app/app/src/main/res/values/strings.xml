@@ -13,6 +13,9 @@
     <string name="island_walk_in">Walk in</string>
     <string name="island_float">Float again</string>
     <string name="island_reset">Reset</string>
+    <string name="island_menu">Show or hide the main window</string>
+    <string name="kicker_person">Person</string>
+    <string name="kicker_object">Object</string>
     <string name="plan_invalid">This scene plan could not be used.</string>
     <string name="moment_counter">%1$d / %2$d</string>
     <string name="tap_hint">Tap an object in the diorama to learn more about it.</string>

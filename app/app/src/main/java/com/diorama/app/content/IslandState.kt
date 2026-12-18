@@ -18,6 +18,9 @@ object IslandState {
     /** True while the island's content is on screen. */
     val shown = MutableStateFlow(false)
 
+    /** True while the main window is minimized because the island's console replaces it. */
+    val mainHidden = MutableStateFlow(false)
+
     /** Zoom factor, see [IslandLayout]: 1 = table-sized hologram, [IslandLayout.WALK_IN_ZOOM] = walk-in size. */
     val zoom = MutableStateFlow(1f)
 
