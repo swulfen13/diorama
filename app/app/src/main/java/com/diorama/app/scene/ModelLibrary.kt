@@ -23,6 +23,11 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     PERSON("person", V3(0.0075f, 0.0158f, 0.004f), "standing figure; color is the clothing"),
     CART("cart", V3(0.022f, 0.0105f, 0.0124f), "two-wheeled cart with sacks; shaft points to +X"),
     TREE("tree", V3(0.02f, 0.038f, 0.02f), "tree with a round crown; color is the foliage"),
+    REGIMENT("regiment", V3(0.05f, 0.03f, 0.016f), "block of soldiers in three ranks with muskets and a flag; front faces +Z; color is the coats"),
+    HORSEMAN("horseman", V3(0.02f, 0.022f, 0.007f), "rider on a horse; horse faces +X; color is the rider's coat"),
+    CANNON("cannon", V3(0.022f, 0.009f, 0.012f), "field gun on a two-wheeled carriage; barrel points to +X; color is the carriage"),
+    HILL("hill", V3(0.12f, 0.03f, 0.09f), "gentle hill with a broad, almost flat top (things on top need elevation ≈ 0.9 × height); color is the grass"),
+    POND("pond", V3(0.08f, 0.002f, 0.05f), "flat pond or lake with an irregular shore; color is the water or ice"),
     ;
 
     companion object {
@@ -43,6 +48,7 @@ enum class PartColor(val fixedHex: String?) {
     MAIN(null), DARK(null), LIGHT(null),
     SAIL("#EDE6D6"), WOOD("#8B6A47"), DARK_WOOD("#5A4030"), DECK("#B89A6E"),
     SKIN("#E0B48C"), ROOF("#A9452F"), LAVA("#E8622C"), RED("#B0302A"),
+    HORSE("#5B3A24"), BRONZE("#A67C3A"), BLACK("#1E1E22"), WHITE("#ECE8DF"), STEEL("#A3A9AE"),
 }
 
 sealed interface PartShape {
@@ -80,6 +86,11 @@ object ModelLibrary {
             ModelKind.PERSON -> person()
             ModelKind.CART -> cart()
             ModelKind.TREE -> tree()
+            ModelKind.REGIMENT -> regiment()
+            ModelKind.HORSEMAN -> horseman()
+            ModelKind.CANNON -> cannon()
+            ModelKind.HILL -> hill()
+            ModelKind.POND -> pond()
         }
     }.parts
 
@@ -217,6 +228,85 @@ object ModelLibrary {
         cylinder(0f, 0f, 0f, 0.003f, 0.022f, PartColor.DARK_WOOD)
         sphere(0f, 0.026f, 0f, 0.019f, 0.014f, 0.019f, PartColor.MAIN)
         sphere(0.002f, 0.032f, -0.001f, 0.012f, 0.01f, 0.012f, PartColor.LIGHT)
+    }
+
+    /** One soldier standing at ([x], [z]): legs, coat with white crossbelts, tall black hat, musket on the shoulder. */
+    private fun Recipe.soldier(x: Float, z: Float) {
+        box(x, 0f, z, 0.0026f, 0.0075f, 0.002f, PartColor.WHITE) // trousers
+        box(x, 0.0072f, z, 0.0038f, 0.0072f, 0.0026f, PartColor.MAIN) // coat
+        box(x, 0.0095f, z + 0.0013f, 0.0039f, 0.0009f, 0.0003f, PartColor.WHITE) // crossbelt
+        sphere(x, 0.0158f, z, 0.0026f, 0.0028f, 0.0026f, PartColor.SKIN) // head
+        box(x, 0.0168f, z, 0.0028f, 0.0026f, 0.0028f, PartColor.BLACK) // shako
+        rod(V3(x + 0.0022f, 0.0075f, z), V3(x + 0.0022f, 0.0215f, z - 0.0006f), 0.00028f, PartColor.STEEL) // musket and bayonet
+    }
+
+    private fun Recipe.regiment() {
+        // Three ranks of five, the front rank toward +Z, slightly staggered so it reads as a crowd.
+        listOf(0.0052f, 0f, -0.0052f).forEachIndexed { rank, z ->
+            (0 until 5).forEach { file ->
+                val x = -0.0196f + file * 0.0098f + if (rank == 1) 0.0025f else 0f
+                soldier(x, z)
+            }
+        }
+        // Flag on a pole in the middle rank, cloth in the coat color with a light stripe.
+        rod(V3(-0.002f, 0f, 0f), V3(-0.002f, 0.03f, 0f), 0.00035f, PartColor.DARK_WOOD)
+        box(0.0035f, 0.0215f, 0f, 0.011f, 0.0075f, 0.0005f, PartColor.MAIN)
+        box(0.0035f, 0.0238f, 0f, 0.011f, 0.0025f, 0.0006f, PartColor.WHITE)
+    }
+
+    private fun Recipe.horseman() {
+        // Horse: body, neck and head toward +X, four legs, tail.
+        sphere(0f, 0.0105f, 0f, 0.0125f, 0.0068f, 0.0058f, PartColor.HORSE)
+        rod(V3(0.0048f, 0.0118f, 0f), V3(0.0068f, 0.0156f, 0f), 0.0016f, PartColor.HORSE)
+        sphere(0.0077f, 0.0158f, 0f, 0.0042f, 0.0024f, 0.0022f, PartColor.HORSE)
+        listOf(-0.004f, 0.0038f).forEach { x ->
+            listOf(-0.0017f, 0.0017f).forEach { z -> rod(V3(x, 0f, z), V3(x, 0.009f, z), 0.0005f, PartColor.HORSE) }
+        }
+        rod(V3(-0.0062f, 0.0118f, 0f), V3(-0.0082f, 0.0055f, 0f), 0.0006f, PartColor.BLACK)
+        // Rider: legs along the flanks, coat, head and bicorne hat.
+        box(0f, 0.0105f, 0f, 0.0032f, 0.004f, 0.0068f, PartColor.WHITE)
+        box(-0.0004f, 0.0135f, 0f, 0.0042f, 0.0058f, 0.0036f, PartColor.MAIN)
+        sphere(-0.0004f, 0.0202f, 0f, 0.0026f, 0.0028f, 0.0026f, PartColor.SKIN)
+        box(-0.0004f, 0.0208f, 0f, 0.0018f, 0.0012f, 0.0044f, PartColor.BLACK)
+    }
+
+    private fun Recipe.cannon() {
+        // Trail on the ground behind (-X), carriage over the axle, bronze barrel toward +X.
+        rod(V3(-0.0103f, 0.0008f, 0f), V3(-0.001f, 0.0042f, 0f), 0.0008f, PartColor.MAIN)
+        box(-0.0005f, 0.0034f, 0f, 0.006f, 0.0018f, 0.0042f, PartColor.MAIN)
+        rod(V3(-0.0006f, 0.0045f, -0.006f), V3(-0.0006f, 0.0045f, -0.0045f), 0.0045f, PartColor.DARK_WOOD) // wheels
+        rod(V3(-0.0006f, 0.0045f, 0.0045f), V3(-0.0006f, 0.0045f, 0.006f), 0.0045f, PartColor.DARK_WOOD)
+        rod(V3(-0.004f, 0.0058f, 0f), V3(0.0105f, 0.0064f, 0f), 0.0011f, PartColor.BRONZE)
+    }
+
+    /** Ring of an irregular shape around the Y axis, [rx] x [rz] wide at height [y]. */
+    private fun blob(y: Float, rx: Float, rz: Float, phase: Float, wobble: Float = 0.08f, n: Int = 20) = (0 until n).map { j ->
+        val a = 2 * PI.toFloat() * j / n
+        val k = 1f + wobble * sin(j * 2.1f + phase) + wobble * 0.6f * cos(j * 1.3f + 2 * phase)
+        V3(cos(a) * rx * k, y, sin(a) * rz * k)
+    }
+
+    private fun Recipe.hill() {
+        // Soft slopes rising to a broad plateau (flat enough to stand units on at 90 % of the height).
+        val h = 0.03f
+        val rings = listOf(
+            blob(0f, 0.052f, 0.039f, 0f),
+            blob(h * 0.35f, 0.045f, 0.034f, 0.3f),
+            blob(h * 0.7f, 0.036f, 0.027f, 0.6f),
+            blob(h * 0.9f, 0.028f, 0.021f, 0.9f),
+            blob(h, 0.016f, 0.012f, 1.2f, wobble = 0.05f),
+        )
+        mesh(loft(rings.take(3), false, false), PartColor.MAIN)
+        mesh(loft(rings.drop(2), false, false), PartColor.LIGHT)
+        mesh(cap(rings.last(), up = true), PartColor.LIGHT)
+    }
+
+    private fun Recipe.pond() {
+        // Muddy shore ring, then the water (or ice) surface just above it.
+        val shore = blob(0.0012f, 0.034f, 0.021f, 0.4f, wobble = 0.1f, n = 24)
+        mesh(loft(listOf(blob(0f, 0.034f, 0.021f, 0.4f, wobble = 0.1f, n = 24), shore), false, true), PartColor.DARK_WOOD)
+        mesh(cap(blob(0.0018f, 0.031f, 0.019f, 0.4f, wobble = 0.1f, n = 24), up = true), PartColor.MAIN)
+        mesh(cap(blob(0.002f, 0.014f, 0.008f, 1.4f, wobble = 0.12f, n = 16), up = true), PartColor.LIGHT) // glint
     }
 
     // ---- Geometry helpers (natural coordinates) ----
