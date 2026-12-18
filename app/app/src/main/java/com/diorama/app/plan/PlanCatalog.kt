@@ -43,7 +43,16 @@ object BundledPlans {
         names = listOf("troy", "trojan horse", "wooden horse", "trojan war", "fall of troy", "hisarlik"),
     )
 
-    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII, TROY)
+    val TITANIC = BundledPlan(
+        asset = "scenes/titanic.json",
+        keywords = listOf(
+            "titanic", "iceberg", "ice", "1912", "liner", "ocean liner", "white star", "carpathia", "californian",
+            "lifeboat", "lifeboats", "sinking", "sank", "sink", "unsinkable", "atlantic", "smith", "andrews", "ballard",
+        ),
+        names = listOf("titanic", "carpathia"),
+    )
+
+    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII, TROY, TITANIC)
     val DEFAULT = AUSTERLITZ
 }
 

@@ -45,6 +45,13 @@ class PlanMatcherTest {
     }
 
     @Test
+    fun titanicQuestionsPickTitanic() {
+        listOf("Show me the sinking of the Titanic", "Why did the iceberg sink the ship in 1912?", "Who rescued the survivors in the lifeboats?")
+            .forEach { assertEquals(it, BundledPlans.TITANIC, PlanMatcher.bestMatch(it)) }
+        assertEquals(BundledPlans.TITANIC, PlanMatcher.curatedMatch("What happened to the Titanic?"))
+    }
+
+    @Test
     fun unknownOrEmptyQuestionFallsBackToDefault() {
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("The moon landing in 1969"))
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch(""))
