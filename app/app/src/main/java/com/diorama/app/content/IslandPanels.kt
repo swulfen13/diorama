@@ -117,7 +117,7 @@ fun IslandConsole(plan: ScenePlan, onToggleMenu: () -> Unit, onLeave: () -> Unit
             }
             Text(text = current.title, style = PicoTheme.typography.titleLarge, color = PicoTheme.colorScheme.labelPrimary)
             tour.narration?.let {
-                Text(text = it, style = PicoTheme.typography.bodyLargeMultiline, color = PicoTheme.colorScheme.labelSecondary)
+                Text(text = rememberSpokenPart(it), style = PicoTheme.typography.bodyLargeMultiline, color = PicoTheme.colorScheme.labelSecondary)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ConsoleIcon(

@@ -100,7 +100,7 @@ private fun Subtitle(text: String) {
             color = PicoTheme.colorScheme.labelTertiary,
         )
         Text(
-            text = text,
+            text = rememberSpokenPart(text),
             style = PicoTheme.typography.bodyLargeMultiline,
             color = PicoTheme.colorScheme.labelPrimary,
         )
