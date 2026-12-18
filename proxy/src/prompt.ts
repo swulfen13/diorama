@@ -56,6 +56,7 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "sinking_liner": the ocean liner sinking bow first, stern rising, lights on, bow to +X. Natural [0.2, 0.07, 0.025]. Color = hull.
 - "liner_stern": the broken-off stern of the liner standing almost upright in the water. Natural [0.085, 0.08, 0.025]. Color = hull.
 - "wreck": rusty bow half of a ship wreck on the sea floor, bow to +X. Natural [0.11, 0.026, 0.025]. Color = rust.
+- "iceberg": jagged iceberg with a tall main peak and a lower second peak. Natural [0.062, 0.05, 0.045]. Color = ice (e.g. "#DDEFF6").
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema

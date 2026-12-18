@@ -41,6 +41,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     SINKING_LINER("sinking_liner", V3(0.2f, 0.07f, 0.025f), "the ocean liner sinking bow first, stern rising, lights still on; bow toward +X; color is the hull"),
     LINER_STERN("liner_stern", V3(0.085f, 0.08f, 0.025f), "the broken-off stern of the ocean liner standing almost upright in the water; color is the hull"),
     WRECK("wreck", V3(0.11f, 0.026f, 0.025f), "rusty bow half of a ship wreck on the sea floor, bow toward +X; color is the rust"),
+    ICEBERG("iceberg", V3(0.062f, 0.05f, 0.045f), "jagged iceberg with a tall main peak and a lower second peak; color is the ice"),
     ;
 
     companion object {
@@ -122,6 +123,7 @@ object ModelLibrary {
             ModelKind.SINKING_LINER -> sinkingLiner()
             ModelKind.LINER_STERN -> linerStern()
             ModelKind.WRECK -> wreck()
+            ModelKind.ICEBERG -> iceberg()
         }
     }.parts
 
@@ -759,6 +761,25 @@ object ModelLibrary {
     private fun Recipe.linerStern() = liner(angle = 62f, pivotX = -0.012f, keepFrom = -0.1f, keepTo = -0.012f, sink = 0.006f)
 
     private fun Recipe.wreck() = liner(angle = 0f, keepFrom = -0.01f, keepTo = 0.1f, sink = 0.004f, wreck = true)
+
+    private fun Recipe.iceberg() {
+        // Jagged ice: a broad base, a main peak and a lower second peak, pale blue in the cracks (DARK)
+        // and bright on top (LIGHT). The color is the ice.
+        val base = listOf(blob(0f, 0.027f, 0.019f, 0.3f, wobble = 0.14f, n = 14), blob(0.008f, 0.025f, 0.018f, 0.9f, wobble = 0.16f, n = 14))
+        mesh(loft(base, false, false), PartColor.DARK)
+        fun peak(dx: Float, dz: Float, h: Float, r: Float, phase: Float) = listOf(
+            blob(0.008f, r, r * 0.75f, phase, wobble = 0.18f, n = 12),
+            blob(h * 0.45f, r * 0.72f, r * 0.55f, phase + 0.7f, wobble = 0.2f, n = 12),
+            blob(h * 0.8f, r * 0.36f, r * 0.3f, phase + 1.3f, wobble = 0.22f, n = 12),
+            blob(h, r * 0.08f, r * 0.07f, phase + 1.9f, wobble = 0.1f, n = 12),
+        ).map { ring -> ring.map { V3(it.x + dx, it.y, it.z + dz) } }
+        val main = peak(-0.005f, 0f, 0.05f, 0.019f, 0.2f)
+        mesh(loft(main.take(3), false, false), PartColor.MAIN)
+        mesh(loft(main.drop(2), false, true), PartColor.LIGHT)
+        val second = peak(0.012f, 0.004f, 0.03f, 0.012f, 1.1f)
+        mesh(loft(second, false, true), PartColor.MAIN)
+        mesh(cap(base.last(), up = true), PartColor.LIGHT)
+    }
 
     // ---- Geometry helpers (natural coordinates) ----
 
