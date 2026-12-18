@@ -46,6 +46,20 @@ class SpatialApplication : Application() {
                         }
                         if (intent.hasExtra("zoom")) IslandState.zoom.value = com.diorama.app.scene.IslandLayout.clampZoom(intent.getFloatExtra("zoom", 1f))
                         if (intent.hasExtra("yaw")) IslandState.yaw.value = com.diorama.app.scene.IslandLayout.wrapYaw(intent.getFloatExtra("yaw", 0f))
+                        when (intent.getStringExtra("console")) {
+                            "fold" -> IslandState.consoleCollapsed.value = true
+                            "unfold" -> IslandState.consoleCollapsed.value = false
+                            "home" -> IslandState.consolePin.value = null
+                        }
+                        if (intent.hasExtra("console_dx") || intent.hasExtra("console_dy") || intent.hasExtra("console_dz")) {
+                            val layout = com.diorama.app.scene.IslandLayout
+                            IslandState.moveConsole(
+                                layout.consolePose(IslandState.zoom.value),
+                                intent.getFloatExtra("console_dx", 0f),
+                                intent.getFloatExtra("console_dy", 0f),
+                                intent.getFloatExtra("console_dz", 0f),
+                            )
+                        }
                     }
                     ACTION_TOUR -> when (intent.getStringExtra("action")) {
                         "stop" -> NarratorTour.stop("debug broadcast")
