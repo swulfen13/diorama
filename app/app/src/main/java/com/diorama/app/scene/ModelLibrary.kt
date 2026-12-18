@@ -38,6 +38,9 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     FIRE("fire", V3(0.03f, 0.058f, 0.03f), "blazing fire with flame tongues and a smoke column drifting toward +X; color is the smoke"),
     RUINS("ruins", V3(0.08f, 0.0162f, 0.06f), "excavated ruins on a mound: low room walls, a trench and a cut-away block of stacked city layers at +Z; color is the earth"),
     LINER("liner", V3(0.2f, 0.05f, 0.025f), "ocean liner with four funnels, black hull, white decks and lit windows; bow points to +X; color is the hull"),
+    SINKING_LINER("sinking_liner", V3(0.2f, 0.07f, 0.025f), "the ocean liner sinking bow first, stern rising, lights still on; bow toward +X; color is the hull"),
+    LINER_STERN("liner_stern", V3(0.085f, 0.08f, 0.025f), "the broken-off stern of the ocean liner standing almost upright in the water; color is the hull"),
+    WRECK("wreck", V3(0.11f, 0.026f, 0.025f), "rusty bow half of a ship wreck on the sea floor, bow toward +X; color is the rust"),
     ;
 
     companion object {
@@ -116,6 +119,9 @@ object ModelLibrary {
             ModelKind.FIRE -> fire()
             ModelKind.RUINS -> ruins()
             ModelKind.LINER -> oceanLiner()
+            ModelKind.SINKING_LINER -> sinkingLiner()
+            ModelKind.LINER_STERN -> linerStern()
+            ModelKind.WRECK -> wreck()
         }
     }.parts
 
@@ -727,8 +733,9 @@ object ModelLibrary {
             }
             Triple(color, out, own)
         }.filter { it.second.isNotEmpty() }
-        val movedRods = rods.map { (ends, style) -> (move(ends.first) to move(ends.second)) to style }.filter { it.first.second.y > 0.002f }
-        val xs = moved.flatMap { it.second.map { v -> v.x } }
+        val movedRods = rods.filter { it.first.first.x in keepFrom..keepTo }
+            .map { (ends, style) -> (move(ends.first) to move(ends.second)) to style }.filter { it.first.second.y > 0.002f }
+        val xs = moved.flatMap { it.second.map { v -> v.x } } + movedRods.flatMap { listOf(it.first.first.x, it.first.second.x) }
         val shift = (xs.minOrNull()!! + xs.maxOrNull()!!) / 2f
         fun center(v: V3) = V3(v.x - shift, v.y, v.z)
         moved.forEach { (color, tris, own) ->
@@ -746,6 +753,12 @@ object ModelLibrary {
     }
 
     private fun Recipe.oceanLiner() = liner()
+
+    private fun Recipe.sinkingLiner() = liner(angle = 14f, pivotX = 0.035f, sink = 0.004f)
+
+    private fun Recipe.linerStern() = liner(angle = 62f, pivotX = -0.012f, keepFrom = -0.1f, keepTo = -0.012f, sink = 0.006f)
+
+    private fun Recipe.wreck() = liner(angle = 0f, keepFrom = -0.01f, keepTo = 0.1f, sink = 0.004f, wreck = true)
 
     // ---- Geometry helpers (natural coordinates) ----
 

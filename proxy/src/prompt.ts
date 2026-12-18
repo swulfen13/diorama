@@ -53,6 +53,9 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "fire": blaze with flame tongues and a smoke column drifting to +X. Natural [0.03, 0.058, 0.03]. Color = smoke. Use it for burning towns, ships or camps.
 - "ruins": excavated ruins on a mound with room walls, a trench and a cut-away block of stacked city layers at +Z. Natural [0.08, 0.0162, 0.06]. Color = earth.
 - "liner": ocean liner with four funnels, black hull, white decks and lit windows, bow to +X. Natural [0.2, 0.05, 0.025]. Color = hull.
+- "sinking_liner": the ocean liner sinking bow first, stern rising, lights on, bow to +X. Natural [0.2, 0.07, 0.025]. Color = hull.
+- "liner_stern": the broken-off stern of the liner standing almost upright in the water. Natural [0.085, 0.08, 0.025]. Color = hull.
+- "wreck": rusty bow half of a ship wreck on the sea floor, bow to +X. Natural [0.11, 0.026, 0.025]. Color = rust.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema
