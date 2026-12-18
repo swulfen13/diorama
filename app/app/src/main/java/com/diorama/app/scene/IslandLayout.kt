@@ -36,11 +36,11 @@ object IslandLayout {
     const val DEGREES_PER_PIXEL = 0.3f
 
     /**
-     * Center of the island on the floor plan, in meters from the user's feet: front-left, so the main
-     * window (straight ahead) does not cover it and the user turns a little to face it.
+     * Center of the island on the floor plan, in meters from the user's feet: straight ahead, a little
+     * closer than the main window so the island floats in front of it, not behind it.
      */
-    const val CENTER_X = -0.9f
-    const val CENTER_Z = -1.15f
+    const val CENTER_X = 0f
+    const val CENTER_Z = -0.95f
 
     /** Turn (degrees around +Y) that points the scene's front (+Z) at the user's starting position. */
     val FACING_YAW: Float = Math.toDegrees(atan2(-CENTER_X, -CENTER_Z).toDouble()).toFloat()

@@ -62,9 +62,10 @@ class IslandLayoutTest {
 
     @Test
     fun theIslandFacesTheUser() {
-        // Front-left of the user: turned toward +X (positive yaw) so its front points back at the user.
-        assertTrue(IslandLayout.CENTER_X < 0f && IslandLayout.CENTER_Z < 0f)
-        assertTrue(IslandLayout.FACING_YAW in 0f..90f)
+        // Straight ahead of the user (-Z): not turned, its front (+Z) already points at the user.
+        assertEquals(0f, IslandLayout.CENTER_X, 1e-6f)
+        assertTrue(IslandLayout.CENTER_Z < 0f)
+        assertEquals(0f, IslandLayout.FACING_YAW, 1e-4f)
     }
 
     @Test
