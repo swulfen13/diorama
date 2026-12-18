@@ -84,6 +84,8 @@ Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
       "text": string,                 // 1-2 sentences: what happens at this moment
       "ambience": "day" | "dusk" | "night" | "storm" | "fog" | "ash" | "darkness",  // optional, default "day"
       "sourceIds": [string],          // ids of the sources behind "text"
+      "narration": string,            // narrator text for the guided tour, see "Narrator tour"; 2-3 sentences, at most 300 characters
+      "focus": [string],              // 1-3 object or group ids the tour highlights while the narration plays
       "changes": {                    // keyed by object id OR group id; every key must exist
         "<id or group>": {
           "offset": [dx, dz],         // optional, meters from the object's planned position
@@ -109,5 +111,11 @@ When the user taps a person, they speak one short first-person line about the cu
 - Only use real, named people where the sources place them at that place and time; otherwise use a role ("A baker of Pompeii", "A sailor"). Never put someone where they were not (e.g. Pliny the Younger watched Vesuvius from Misenum, not from Pompeii).
 - Lines are imagined wording, but every fact in them must come from the sources: dates, numbers, places, what was seen. Feelings and plain everyday detail are fine; invented events, names, numbers or quotes are not. Plain, vivid, present tense, at most 200 characters.
 
+# Narrator tour
+One button plays through all moments: the app moves the timeline to each moment, reads its "narration" aloud and highlights its "focus" objects one after another. The tour should feel like a short documentary of about 60-90 seconds in total.
+- Give every moment a "narration": 2-3 plain spoken sentences in the third person, present tense, at most 300 characters (aim for 150-250). Start the first one with the date or setting. Say what happens and why it matters; do not just repeat "text".
+- Every fact in a narration must come from the sources. Use the fact-check wording: say "one theory is ..." for theories, "... is disputed" or "sources disagree" for disputed points, and never tell a legend as fact.
+- Give every moment a "focus": 1-3 ids of objects or groups that are visible at that moment and that the narration talks about, in the order they are mentioned.
+
 # Validation (the app rejects plans that break these)
-version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; speech at most one entry per moment, each at most 200 characters; speaker at most 80 characters; moment change keys name existing objects or groups; ambience is one of the listed values; offsets have 2 numbers; no object leaves the base at any moment; source ids unique; status is one of the four values; every "sourceIds" entry names an existing source id; claim text non-empty and at most 200 characters.`;
+version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; speech at most one entry per moment, each at most 200 characters; speaker at most 80 characters; moment change keys name existing objects or groups; ambience is one of the listed values; offsets have 2 numbers; no object leaves the base at any moment; source ids unique; status is one of the four values; every "sourceIds" entry names an existing source id; claim text non-empty and at most 200 characters; narration at most 300 characters; every "focus" entry names an existing object or group.`;
