@@ -2,7 +2,7 @@
   "version": 1,
   "title": "The Mary Celeste, December 1872",
   "summary": "The brigantine Mary Celeste drifting abandoned in the Atlantic, and the Dei Gratia that found her.",
-  "origin": "Hand-written example plan (ships simplified, not to scale). Tap a ship, its lifeboat or a person to learn more. Light and sky are a mood, not a weather record.",
+  "origin": "Hand-written example plan (ships simplified, not to scale). Tap a ship, its lifeboat or a person to learn more; people answer in imagined first-person lines based on the sources. Light and sky are a mood, not a weather record.",
   "ground": {
     "color": "#2F5D7C"
   },
@@ -76,7 +76,15 @@
       "elevation": 0.0305,
       "color": "#2E3A59",
       "group": "mary_celeste",
-      "info": "Ten people sailed from New York: Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter Sophia and seven crew. Why they left the ship is unknown."
+      "info": "Ten people sailed from New York: Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter Sophia and seven crew. Why they left the ship is unknown.",
+      "speaker": "A sailor of the Mary Celeste",
+      "speech": [
+        "Ten of us aboard: the captain, his wife, their little girl and seven crew. Genoa is a long way off.",
+        "Eighteen days out of New York, and land in sight at last: the Azores.",
+        null,
+        null,
+        null
+      ]
     },
     {
       "id": "mc_crew_2",
@@ -94,7 +102,15 @@
       "elevation": 0.0305,
       "color": "#6B2E2E",
       "group": "mary_celeste",
-      "info": "Benjamin Briggs was an experienced captain and part-owner of the ship. His family sailed with him on this voyage."
+      "info": "Benjamin Briggs was an experienced captain and part-owner of the ship. His family sailed with him on this voyage.",
+      "speaker": "Captain Benjamin Briggs",
+      "speech": [
+        "We sail for Genoa with 1,701 barrels of alcohol in the hold. My wife Sarah and our little daughter Sophia are aboard with me.",
+        "Santa Maria island in the Azores is in sight this morning. I have noted our position on the log slate.",
+        null,
+        null,
+        null
+      ]
     },
     {
       "id": "dg_hull",
@@ -113,6 +129,58 @@
       "color": "#4A4A52",
       "group": "dei_gratia",
       "info": "Canadian brigantine under Captain David Morehouse. She left New York about a week after the Mary Celeste, bound for Gibraltar. Her crew found the Mary Celeste on 4 December 1872 and sailed her to Gibraltar to claim salvage."
+    },
+    {
+      "id": "dg_morehouse",
+      "label": "Captain David Morehouse",
+      "model": "person",
+      "size": [
+        0.0045,
+        0.0095,
+        0.0025
+      ],
+      "position": [
+        0.07,
+        -0.085
+      ],
+      "elevation": 0.022,
+      "color": "#1F3B4D",
+      "group": "dei_gratia",
+      "info": "David Morehouse commanded the Dei Gratia. He stayed with his ship while his first mate boarded the Mary Celeste, and both crews later claimed salvage in Gibraltar.",
+      "speaker": "Captain David Morehouse, Dei Gratia",
+      "speech": [
+        null,
+        null,
+        "A brigantine off our bow, her sails in disorder and nobody at the wheel. No one answers us. I am sending my first mate across.",
+        "Deveau says she is deserted, yet still seaworthy. If we bring her in, we can claim salvage.",
+        "We reached Gibraltar on 12 December, a day ahead of Deveau and the Mary Celeste."
+      ]
+    },
+    {
+      "id": "dg_deveau",
+      "label": "Oliver Deveau, first mate",
+      "model": "person",
+      "size": [
+        0.0045,
+        0.0095,
+        0.0025
+      ],
+      "position": [
+        -0.035,
+        0.025
+      ],
+      "elevation": 0.0305,
+      "color": "#5A6B3A",
+      "group": "mary_celeste",
+      "info": "Oliver Deveau, first mate of the Dei Gratia, boarded the deserted Mary Celeste with second mate John Wright. He then sailed her to Gibraltar with two seamen.",
+      "speaker": "Oliver Deveau, first mate of the Dei Gratia",
+      "speech": [
+        null,
+        null,
+        null,
+        "Nobody aboard. Over a metre of water in the hold, the lifeboat gone, the papers missing except the log. Yet her cargo and six months of food and water are still here.",
+        "With just two seamen I sailed her here to Gibraltar. Now the court will decide on the salvage."
+      ]
     }
   ],
   "sources": [
@@ -151,6 +219,9 @@
           ]
         },
         "dei_gratia": {
+          "visible": false
+        },
+        "dg_deveau": {
           "visible": false
         }
       }
@@ -210,6 +281,9 @@
             -0.04,
             0.04
           ]
+        },
+        "dg_deveau": {
+          "visible": true
         }
       }
     },

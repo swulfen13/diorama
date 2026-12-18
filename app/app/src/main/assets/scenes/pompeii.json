@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Pompeii, AD 79",
   "summary": "A Roman town at the foot of Vesuvius on the day of the eruption, and its rediscovery in 1748.",
-  "origin": "Hand-written example plan (miniature models, distances not to scale). Tap an object to learn more. Light and sky are a mood for each moment.",
+  "origin": "Hand-written example plan (miniature models, distances not to scale). Tap an object to learn more; people answer in imagined first-person lines based on the sources. Light and sky are a mood for each moment.",
   "ground": {
     "color": "#8A7A5C"
   },
@@ -227,7 +227,15 @@
       "elevation": 0.004,
       "color": "#E0C9A6",
       "group": "people",
-      "info": "Pompeii was home to perhaps around 10,000 people or more. Most probably escaped during the hours of pumice fall; the remains of more than 1,000 victims have been found."
+      "info": "Pompeii was home to perhaps around 10,000 people or more. Most probably escaped during the hours of pumice fall; the remains of more than 1,000 victims have been found.",
+      "speaker": "A baker of Pompeii",
+      "speech": [
+        "The ovens have been hot since before dawn. The ground shook again in the night, but it often does here in Campania.",
+        "Look at Vesuvius! A cloud is climbing into the sky and spreading out at the top like a pine tree.",
+        "Pumice is raining down and it does not stop. The roofs groan under the weight. We are leaving now.",
+        null,
+        null
+      ]
     },
     {
       "id": "person_2",
@@ -245,7 +253,15 @@
       "elevation": 0.004,
       "color": "#7A4E3A",
       "group": "people",
-      "info": "Graffiti on the walls of Pompeii preserve election slogans, advertisements, jokes and greetings written by ordinary people."
+      "info": "Graffiti on the walls of Pompeii preserve election slogans, advertisements, jokes and greetings written by ordinary people.",
+      "speaker": "A shopkeeper at the forum",
+      "speech": [
+        "Wine, oil and figs! The forum is busy this morning, like any other day.",
+        "A roar from the mountain, then this cloud. Some say we should wait it out, others are already packing.",
+        "It is dark as night in the middle of the afternoon. I have my lamp and my purse, and we are taking the road out of town.",
+        null,
+        null
+      ]
     },
     {
       "id": "person_3",
@@ -262,7 +278,15 @@
       ],
       "color": "#4F6D8C",
       "group": "people",
-      "info": "Many people tried to escape towards the coast. At nearby Herculaneum, hundreds of skeletons were found in boat sheds on the ancient shore."
+      "info": "Many people tried to escape towards the coast. At nearby Herculaneum, hundreds of skeletons were found in boat sheds on the ancient shore.",
+      "speaker": "A carter",
+      "speech": [
+        "My cart is loaded for the road. The wheels find their way along the ruts in the paving stones.",
+        "My mule is frightened of the noise from the mountain, and so am I.",
+        "The road to the coast is full of people. Some hope to escape by boat, but the boats can hardly get near the shore.",
+        null,
+        null
+      ]
     },
     {
       "id": "tree_1",
@@ -347,7 +371,15 @@
       "elevation": 0.018,
       "color": "#2E3A59",
       "group": "excavation",
-      "info": "Excavations began in 1748 under the Bourbon rulers of Naples. From 1863 Giuseppe Fiorelli poured plaster into hollows left by bodies in the ash, creating the famous casts."
+      "info": "Excavations began in 1748 under the Bourbon rulers of Naples. From 1863 Giuseppe Fiorelli poured plaster into hollows left by bodies in the ash, creating the famous casts.",
+      "speaker": "An excavator, 1748",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        "We dig through metres of hardened ash and find walls, paintings and everyday things. We are not even sure yet which ancient town this is."
+      ]
     }
   ],
   "sources": [

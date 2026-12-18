@@ -31,6 +31,8 @@ data class ScenePlan(
         const val BASE_SIZE = 0.30f
         const val BASE_HALF = BASE_SIZE / 2f
         const val MAX_INFO_LENGTH = 400
+        const val MAX_SPEECH_LENGTH = 200
+        const val MAX_SPEAKER_LENGTH = 80
     }
 }
 
@@ -66,6 +68,14 @@ data class SceneObject(
     val group: String? = null,
     /** Optional short explanation, shown when the object is tapped. */
     val info: String? = null,
+    /** Who speaks when a figure is tapped, e.g. "Oliver Deveau, first mate of the Dei Gratia". Defaults to [label]. */
+    val speaker: String? = null,
+    /**
+     * Optional first-person lines, aligned with `moments` (entry i = what the figure says at moment i; null or ""
+     * = silent then). May be shorter than `moments`; missing entries are silent. For a plan without moments,
+     * entry 0 is the line. See [Speech].
+     */
+    val speech: List<String?> = emptyList(),
 ) {
     /** The built-in model kind, or null for primitives and asset models. Valid after [ScenePlanParser.validate]. */
     val modelKind: ModelKind? get() = model?.let { ModelKind.fromId(it) }
@@ -186,9 +196,27 @@ object ScenePlanParser {
             if ((obj.info?.length ?: 0) > ScenePlan.MAX_INFO_LENGTH) {
                 errors += "$at: info is longer than ${ScenePlan.MAX_INFO_LENGTH} characters"
             }
+            errors += validateSpeech(plan, obj, at)
         }
         // Moment positions are only meaningful once every object itself is valid.
         if (errors.isEmpty()) errors += validateMoments(plan)
+        return errors
+    }
+
+    private fun validateSpeech(plan: ScenePlan, obj: SceneObject, at: String): List<String> {
+        val errors = mutableListOf<String>()
+        val maxLines = maxOf(1, plan.moments.size)
+        if (obj.speech.size > maxLines) {
+            errors += "$at: speech has ${obj.speech.size} lines but the plan has only $maxLines moment(s)"
+        }
+        obj.speech.forEachIndexed { i, line ->
+            if ((line?.length ?: 0) > ScenePlan.MAX_SPEECH_LENGTH) {
+                errors += "$at: speech line ${i + 1} is longer than ${ScenePlan.MAX_SPEECH_LENGTH} characters"
+            }
+        }
+        if ((obj.speaker?.length ?: 0) > ScenePlan.MAX_SPEAKER_LENGTH) {
+            errors += "$at: speaker is longer than ${ScenePlan.MAX_SPEAKER_LENGTH} characters"
+        }
         return errors
     }
 
