@@ -47,8 +47,8 @@ private const val HIGHLIGHT_COLOR = "#F2C94C"
 private const val HIGHLIGHT_MIX = 0.6f
 
 /** Island underside: earth band below the ground disc and the rock cone below it. */
-private const val EARTH_COLOR = "#7A5A3C"
-private const val ROCK_COLOR = "#6B6660"
+private const val EARTH_COLOR = "#6E4C30"
+private const val ROCK_COLOR = "#5C5248"
 private const val STONE_COUNT = 5
 
 /** Lit (physically based) materials give the models shading; false = flat unlit colors. */

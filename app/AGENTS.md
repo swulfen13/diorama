@@ -86,7 +86,13 @@ and timeline need per-entity placement and animation. A volumetric window gives 
   `am broadcast -a com.diorama.app.SELECT -p com.diorama.app --es id mc_lifeboat` to select an object and
   `am broadcast -a com.diorama.app.ASK -p com.diorama.app --es q pompeii` to ask a question – one word, adb splits
   spaces) and `am broadcast -a com.diorama.app.TOUR -p com.diorama.app --es action start` (or `stop`) for the narrator
-  tour – and `LaunchActivity`.
+  tour, and `am broadcast -a com.diorama.app.ISLAND -p com.diorama.app --es action open` (or `close`; `--ef zoom 4
+  --ef yaw 90`) for the hologram island – and `LaunchActivity`.
+- Hologram island: `Stage` id `Island` (`Main.kt`), content `DioramaPage(SceneMode.ISLAND)`. Stage space has its
+  origin at the user's feet, -Z forward. `IslandLayout.kt` (pure, tested) owns position, zoom, height and walk-in;
+  `HologramBuilder.kt` the rim, projector, light pillar, scan ring and sparks; `SceneBuilder.buildIslandTop/Rock` the
+  ground disc and rock. `IslandState` (zoom, yaw, wanted/shown) is shared by gestures, main-window controls and the
+  broadcast; `HomePage` opens/closes the Stage and falls back to the volumetric window.
 - `app/src/main/AndroidManifest.xml` – window container metadata (size, style, scale).
 - `app/build.gradle.kts` – Spatial BOM deps; `noCompress` for `usdz`/`glb`/`bundle`; `BuildConfig.PROXY_URL` from
   `local.properties`.

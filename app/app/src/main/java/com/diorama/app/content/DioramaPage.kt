@@ -164,8 +164,8 @@ private class DioramaSceneState {
         val surface = IslandLayout.surfaceHeight(zoom)
         val floating = IslandLayout.undersideVisible(zoom)
         owner.components.get(TransformComponent::class.java)?.apply {
-            position = Vector3(0f, surface + if (floating) bob else 0f, -IslandLayout.DISTANCE)
-            eulerAngles = EulerAngles(0f, yaw, 0f)
+            position = Vector3(IslandLayout.CENTER_X, surface + if (floating) bob else 0f, IslandLayout.CENTER_Z)
+            eulerAngles = EulerAngles(0f, IslandLayout.FACING_YAW + yaw, 0f)
         }
         fittedRoot.components.get(TransformComponent::class.java)?.apply {
             scaleVector = Vector3(s, s, s)
@@ -175,7 +175,10 @@ private class DioramaSceneState {
         val hologram = hologram
         val projector = projector
         if (hologram != null && projector != null) {
-            hologram.applyProjector(projector, 0f, -IslandLayout.DISTANCE, IslandLayout.ISLAND_RADIUS * s, surface, floating)
+            hologram.applyProjector(
+                projector, IslandLayout.CENTER_X, IslandLayout.CENTER_Z,
+                IslandLayout.ISLAND_RADIUS * s, IslandLayout.beamLength(zoom), floating,
+            )
         }
         if (zoom != poseZoom) {
             poseZoom = zoom
@@ -401,7 +404,7 @@ private fun DioramaScene(plan: ScenePlan, mode: SceneMode) {
                 scene.applyIslandPose(zoom, IslandState.yaw.value, bob)
                 scene.islandRock?.stones?.components?.get(TransformComponent::class.java)?.eulerAngles =
                     EulerAngles(0f, seconds * 4f, 0f)
-                scene.hologram?.animate(scene.rim, scene.projector, IslandLayout.surfaceHeight(zoom), seconds)
+                scene.hologram?.animate(scene.rim, scene.projector, IslandLayout.beamLength(zoom), seconds)
             }
         }
     }

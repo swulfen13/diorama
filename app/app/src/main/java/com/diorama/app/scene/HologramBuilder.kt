@@ -43,15 +43,17 @@ private const val HALO_OPACITY = 0.16f
 /** Floor projector, in unit radius: the projector root is scaled to the island's world radius. */
 private const val PAD_RADIUS = 0.38f
 private const val PAD_HEIGHT = 0.03f
-private const val BEAM_BOTTOM = 0.34f
-private const val BEAM_OPACITY = 0.09f
+/** Light pillar from the pad up to the rock's tip: wide at the pad, narrow where it meets the rock. */
+private const val BEAM_BOTTOM = 0.3f
+private const val BEAM_TOP = 0.1f
+private const val BEAM_OPACITY = 0.14f
 private const val SCAN_OPACITY = 0.35f
 private const val SCAN_PERIOD = 3.2f
 private const val SPARK_SPEED = 0.22f
 
 /**
  * Hologram look of the island in the Stage: a glowing cyan rim around the ground disc, and a projector on
- * the floor whose cone of light reaches up around the rock, with a scan ring running up it and sparks
+ * the floor whose pillar of light reaches up to the rock's tip, with a scan ring running up it and sparks
  * rising in it. Only unlit/transparent materials, created once in [buildRim] and [buildProjector].
  */
 class HologramBuilder {
@@ -100,10 +102,10 @@ class HologramBuilder {
         val padRing = Entity().apply {
             components.set(ModelComponent(annulus(PAD_RADIUS * 0.72f, PAD_RADIUS * 0.92f, PAD_HEIGHT + 0.001f, "holo-pad-ring"), glow(0.9f)))
         }
-        // Unit-height cone of light, scaled in y to the beam length by applyProjector.
-        val beam = Entity().apply { components.set(ModelComponent(tube(BEAM_BOTTOM, 1f, 0f, 1f, "holo-beam"), glow(BEAM_OPACITY))) }
+        // Unit-height pillar of light, scaled in y to the beam length by applyProjector.
+        val beam = Entity().apply { components.set(ModelComponent(tube(BEAM_BOTTOM, BEAM_TOP, 0f, 1f, "holo-beam"), glow(BEAM_OPACITY))) }
         val scanMaterial = glow(SCAN_OPACITY)
-        val scan = Entity().apply { components.set(ModelComponent(annulus(0.93f, 1f, 0f, "holo-scan"), scanMaterial)) }
+        val scan = Entity().apply { components.set(ModelComponent(annulus(0.75f, 1f, 0f, "holo-scan"), scanMaterial)) }
 
         val sparks = sparkParticles()
         val sparkEmitter = Entity().apply { components.set(sparks) }
@@ -115,8 +117,8 @@ class HologramBuilder {
 
     /**
      * Places the projector on the floor under the island ([centerX], [centerZ] in Stage space) and sizes
-     * its cone: [radius] is the island's world radius at the top, [length] the height of the island's
-     * ground surface. Hidden when [visible] is false (the island lies on the floor).
+     * its light: [radius] is the island's world radius (the projector scales with it), [length] the height
+     * of the rock's tip above the floor. Hidden when [visible] is false (the island lies on the floor).
      */
     fun applyProjector(p: Projector, centerX: Float, centerZ: Float, radius: Float, length: Float, visible: Boolean) {
         p.root.enabled = visible
@@ -138,8 +140,8 @@ class HologramBuilder {
     }
 
     /**
-     * Per-frame hologram motion at [seconds]: the rim flickers gently and the scan ring runs up the cone
-     * from the pad to the island and fades out at the top.
+     * Per-frame hologram motion at [seconds]: the rim flickers gently and the scan ring runs up the light
+     * from the pad to the rock's tip ([length] meters) and fades out at the top.
      */
     fun animate(rim: Rim?, projector: Projector?, length: Float, seconds: Float) {
         rim?.let {
@@ -150,7 +152,7 @@ class HologramBuilder {
         val p = projector ?: return
         if (!p.root.enabled) return
         val u = (seconds % SCAN_PERIOD) / SCAN_PERIOD
-        val r = BEAM_BOTTOM + (1f - BEAM_BOTTOM) * u
+        val r = BEAM_BOTTOM + (BEAM_TOP - BEAM_BOTTOM) * u
         p.scan.transform().apply {
             position = Vector3(0f, PAD_HEIGHT + u * (length - PAD_HEIGHT), 0f)
             scaleVector = Vector3(r, 1f, r)
@@ -166,7 +168,7 @@ class HologramBuilder {
 
     private fun sparkShape(radius: Float) = ParticleEmitterShape(
         type = ParticleEmitterShapeType.BOX,
-        size = Vector3(radius * 0.6f, 0.002f, radius * 0.6f),
+        size = Vector3(radius * 0.35f, 0.002f, radius * 0.35f),
         emissionLocation = ParticleEmissionLocation.VOLUME,
         vertexCount = Int3(1, 1, 1),
         emissionSpace = ParticleEmissionSpace.LOCAL,

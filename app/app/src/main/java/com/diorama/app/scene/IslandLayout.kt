@@ -1,5 +1,7 @@
 package com.diorama.app.scene
 
+import kotlin.math.atan2
+import kotlin.math.hypot
 import kotlin.math.max
 
 /**
@@ -33,8 +35,18 @@ object IslandLayout {
     /** Degrees the island turns per pixel of a one-handed drag. */
     const val DEGREES_PER_PIXEL = 0.3f
 
-    /** Distance of the island's center in front of the user's feet, in meters. */
-    const val DISTANCE = 1.1f
+    /**
+     * Center of the island on the floor plan, in meters from the user's feet: front-left, so the main
+     * window (straight ahead) does not cover it and the user turns a little to face it.
+     */
+    const val CENTER_X = -0.9f
+    const val CENTER_Z = -1.15f
+
+    /** Turn (degrees around +Y) that points the scene's front (+Z) at the user's starting position. */
+    val FACING_YAW: Float = Math.toDegrees(atan2(-CENTER_X, -CENTER_Z).toDouble()).toFloat()
+
+    /** Horizontal distance from the user's feet to the island's center. */
+    val DISTANCE: Float = hypot(CENTER_X, CENTER_Z)
 
     /** Height of the ground surface above the floor at zoom 1 and below, in meters. */
     const val TABLE_HEIGHT = 0.95f
