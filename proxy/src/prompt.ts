@@ -47,6 +47,7 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "town": ancient town of flat-roofed mudbrick houses around a palace with a columned porch facing +Z. Natural [0.07, 0.0335, 0.06]. Color = house walls. Put it on a "hill" for a citadel.
 - "tent": ridge tent with poles, door at +X. Natural [0.016, 0.012, 0.016]. Color = canvas.
 - "galley": ancient oared warship with one square sail, bronze ram and painted eyes, bow to +X. Natural [0.09, 0.055, 0.024]. Color = hull.
+- "wooden_horse": giant wooden horse of planks on a wheeled platform, with a hatch in its belly, head to +X. Natural [0.05, 0.057, 0.02]. Color = wood.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema

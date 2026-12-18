@@ -32,6 +32,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     TOWN("town", V3(0.07f, 0.0335f, 0.06f), "ancient town: flat-roofed mudbrick houses around a palace with a red-columned porch facing +Z; color is the house walls"),
     TENT("tent", V3(0.016f, 0.012f, 0.016f), "ridge tent with poles and an open door flap at +X; color is the canvas"),
     GALLEY("galley", V3(0.09f, 0.055f, 0.024f), "ancient oared warship with a single square sail, bronze ram and painted eyes; bow points to +X; color is the hull"),
+    WOODEN_HORSE("wooden_horse", V3(0.05f, 0.057f, 0.02f), "giant wooden horse of planks on a wheeled platform with a hatch in its belly; head toward +X; color is the wood"),
     ;
 
     companion object {
@@ -103,6 +104,7 @@ object ModelLibrary {
             ModelKind.TOWN -> town()
             ModelKind.TENT -> tent()
             ModelKind.GALLEY -> galley()
+            ModelKind.WOODEN_HORSE -> woodenHorse()
         }
     }.parts
 
@@ -507,6 +509,49 @@ object ModelLibrary {
         rod(V3(0.0006f, 0.0505f, -0.0112f), V3(0.0006f, 0.0505f, 0.0112f), 0.0005f, PartColor.WOOD)
         mesh(quad(V3(0.0012f, 0.024f, -0.0105f), V3(0.0012f, 0.0498f, -0.0105f), V3(0.0012f, 0.0498f, 0.0105f), V3(0.0012f, 0.024f, 0.0105f)), PartColor.SAIL)
         mesh(quad(V3(0.0014f, 0.033f, -0.0105f), V3(0.0014f, 0.038f, -0.0105f), V3(0.0014f, 0.038f, 0.0105f), V3(0.0014f, 0.033f, 0.0105f)), PartColor.RED)
+    }
+
+    private fun Recipe.woodenHorse() = sculpt {
+        // A giant horse of rough planks on a wheeled platform, head toward +X, a hatch under its belly.
+        block(0f, 0.0045f, 0f, 0.043f, 0.003f, 0.016f, PartColor.DARK_WOOD)
+        listOf(-0.016f, 0.016f).forEach { x ->
+            listOf(-1f, 1f).forEach { side ->
+                tube(V3(x, 0.0036f, side * 0.0082f), V3(x, 0.0036f, side * 0.0095f), 0.0036f, 0.0036f, PartColor.DARK_WOOD, seg = 12)
+            }
+        }
+        listOf(-0.011f, 0.01f).forEach { x ->
+            listOf(-1f, 1f).forEach { side ->
+                tube(V3(x, 0.0075f, side * 0.0042f), V3(x + 0.001f, 0.025f, side * 0.0035f), 0.0021f, 0.0027f, PartColor.MAIN)
+                block(x, 0.0075f, side * 0.0042f, 0.0048f, 0.0018f, 0.0046f, PartColor.DARK)
+            }
+        }
+        fun section(x: Float, h: Float, w: Float, cy: Float) = floatArrayOf(x, h, w, cy)
+        loftX(
+            listOf(
+                section(-0.0175f, 0.004f, 0.0035f, 0.03f), section(-0.014f, 0.0075f, 0.006f, 0.03f),
+                section(-0.005f, 0.0088f, 0.007f, 0.0305f), section(0.006f, 0.0088f, 0.007f, 0.031f),
+                section(0.013f, 0.0076f, 0.0062f, 0.032f), section(0.0165f, 0.004f, 0.0038f, 0.033f),
+            ),
+            PartColor.MAIN,
+        )
+        // Plank seams: darker hoops around the body.
+        listOf(-0.01f, -0.002f, 0.006f).forEach { x ->
+            loftX(listOf(section(x - 0.0005f, 0.0091f, 0.0073f, 0.0305f), section(x + 0.0005f, 0.0091f, 0.0073f, 0.0305f)), PartColor.DARK)
+        }
+        block(-0.002f, 0.0212f, 0f, 0.008f, 0.0006f, 0.006f, PartColor.BLACK) // hidden hatch
+        tube(V3(0.012f, 0.034f, 0f), V3(0.018f, 0.047f, 0f), 0.0046f, 0.0033f, PartColor.MAIN, seg = 10) // neck
+        ellipsoid(V3(0.0168f, 0.049f, 0f), V3(0.0036f, 0.0036f, 0.0031f), PartColor.MAIN)
+        tube(V3(0.017f, 0.049f, 0f), V3(0.0225f, 0.0443f, 0f), 0.0031f, 0.002f, PartColor.MAIN, seg = 10) // muzzle
+        listOf(-1f, 1f).forEach { side ->
+            tube(V3(0.0158f, 0.0515f, side * 0.0015f), V3(0.0152f, 0.0566f, side * 0.0019f), 0.0009f, 0.0002f, PartColor.MAIN, seg = 5)
+            ellipsoid(V3(0.0192f, 0.0487f, side * 0.0024f), V3(0.0007f, 0.0007f, 0.0005f), PartColor.BLACK)
+        }
+        // Mane of rough wooden slats along the back of the neck, and a short tail.
+        (0..5).forEach { i ->
+            val t = i / 5f
+            ellipsoid(V3(0.0098f + 0.0055f * t, 0.039f + 0.0135f * t, 0f), V3(0.0016f, 0.0024f, 0.001f), PartColor.DARK)
+        }
+        tube(V3(-0.0165f, 0.033f, 0f), V3(-0.0215f, 0.019f, 0f), 0.0013f, 0.0005f, PartColor.DARK)
     }
 
     // ---- Geometry helpers (natural coordinates) ----
