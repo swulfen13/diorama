@@ -51,7 +51,9 @@ Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
       "rotationY": number,            // optional, degrees around the vertical axis
       "color": "#RRGGBB",
       "group": string,                // optional; moment changes addressed to the group apply to all members
-      "info": string                  // 1-3 sentences, at most 400 characters, what this is and why it matters
+      "info": string,                 // 1-3 sentences, at most 400 characters, what this is and why it matters
+      "speaker": string,              // optional, for people who speak (see "Voices"), at most 80 characters, e.g. "Oliver Deveau, first mate of the Dei Gratia"
+      "speech": [string | null]       // optional, one entry per moment in order (null = silent then), each at most 200 characters
     }
   ],
   "sources": [
@@ -81,5 +83,12 @@ Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X).
 - Use groups so one change moves a whole ship or crowd.
 - "ambience" sets the mood of each moment (sky color, light, sun or moon, rain in "storm", falling ash in "ash" and "darkness"); the app blends smoothly between moments. Pick it from the time of day and documented conditions; if the weather is unknown, use "day" or a neutral time of day rather than inventing a storm.
 
+# Voices
+When the user taps a person, they speak one short first-person line about the current moment (shown as a speech bubble and read aloud).
+- Give 2 to 4 "person" objects a "speaker" and a "speech" array with exactly one entry per moment (null where they are silent).
+- A person only speaks at moments where they are visible. People who are gone, dead or not yet there stay silent (null).
+- Only use real, named people where the sources place them at that place and time; otherwise use a role ("A baker of Pompeii", "A sailor"). Never put someone where they were not (e.g. Pliny the Younger watched Vesuvius from Misenum, not from Pompeii).
+- Lines are imagined wording, but every fact in them must come from the sources: dates, numbers, places, what was seen. Feelings and plain everyday detail are fine; invented events, names, numbers or quotes are not. Plain, vivid, present tense, at most 200 characters.
+
 # Validation (the app rejects plans that break these)
-version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; moment change keys name existing objects or groups; ambience is one of the listed values; offsets have 2 numbers; no object leaves the base at any moment.`;
+version is 1; at least one object; ids unique and non-empty; "model" is one of the listed kinds; size has 3 positive numbers; position has 2 numbers within ±0.15; elevation >= 0; colors "#RRGGBB"; info at most 400 characters; speech at most one entry per moment, each at most 200 characters; speaker at most 80 characters; moment change keys name existing objects or groups; ambience is one of the listed values; offsets have 2 numbers; no object leaves the base at any moment.`;
