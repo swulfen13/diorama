@@ -287,6 +287,12 @@
       "sourceIds": [
         "timeline",
         "aboard"
+      ],
+      "narration": "7 November 1872. The brigantine Mary Celeste leaves New York for Genoa. Aboard are Captain Benjamin Briggs, his wife Sarah, their two-year-old daughter Sophia and seven crew, with 1,701 barrels of alcohol in the hold.",
+      "focus": [
+        "mc_hull",
+        "mc_crew_2",
+        "mc_crew_1"
       ]
     },
     {
@@ -304,6 +310,11 @@
       },
       "sourceIds": [
         "timeline"
+      ],
+      "narration": "25 November 1872. The last entry on the log slate places the ship near Santa Maria island in the Azores. After that the log is silent, and none of the ten people aboard is ever seen again.",
+      "focus": [
+        "mc_cabin",
+        "mc_hull"
       ]
     },
     {
@@ -338,6 +349,12 @@
       "sourceIds": [
         "found",
         "cargo"
+      ],
+      "narration": "4 December 1872. The Canadian brigantine Dei Gratia finds the Mary Celeste adrift east of the Azores, with nobody at the wheel. Her single lifeboat is gone.",
+      "focus": [
+        "dg_hull",
+        "dg_morehouse",
+        "mc_hull"
       ]
     },
     {
@@ -359,6 +376,11 @@
       "sourceIds": [
         "found",
         "cargo"
+      ],
+      "narration": "First mate Oliver Deveau boards her. She is deserted but seaworthy, with her cargo and six months of food and water aboard. Why everyone left is unknown. One theory is that Captain Briggs feared fumes or an explosion from the alcohol.",
+      "focus": [
+        "dg_deveau",
+        "mc_hull"
       ]
     },
     {
@@ -383,6 +405,11 @@
       "sourceIds": [
         "timeline",
         "salvage_hearing"
+      ],
+      "narration": "13 December 1872. A salvage crew sails the Mary Celeste to Gibraltar. The Attorney General suspects foul play, but no evidence is found. The salvors are awarded about a sixth of the value of ship and cargo.",
+      "focus": [
+        "mary_celeste",
+        "dei_gratia"
       ]
     }
   ],

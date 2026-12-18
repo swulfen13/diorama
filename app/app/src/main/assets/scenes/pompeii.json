@@ -503,6 +503,12 @@
       "sourceIds": [
         "date",
         "pompeii"
+      ],
+      "narration": "A morning in AD 79: 24 August by Pliny's letter, though newer finds point to October. In Pompeii shops open and carts roll through the streets. The ground often shakes in Campania, and nobody is alarmed.",
+      "focus": [
+        "forum",
+        "cart",
+        "people"
       ]
     },
     {
@@ -523,6 +529,11 @@
       },
       "sourceIds": [
         "pliny",
+        "eruption"
+      ],
+      "narration": "Around one in the afternoon, Vesuvius erupts. A huge column of gas, ash and pumice rises above the mountain. Pliny the Younger, watching from Misenum across the bay, compares it to an umbrella pine.",
+      "focus": [
+        "vesuvius_base",
         "eruption"
       ]
     },
@@ -547,6 +558,12 @@
       },
       "sourceIds": [
         "eruption"
+      ],
+      "narration": "The wind carries the cloud straight over Pompeii. Pumice falls for many hours and roofs collapse under its weight. Many people flee along the roads and towards the coast, and most probably escape.",
+      "focus": [
+        "eruption_cloud",
+        "house_4",
+        "people"
       ]
     },
     {
@@ -573,6 +590,11 @@
       },
       "sourceIds": [
         "eruption"
+      ],
+      "narration": "The next morning, pyroclastic surges, fast clouds of hot gas and ash, sweep into the town and kill those who stayed. One theory blames the heat, another suffocation. Pompeii vanishes under metres of ash.",
+      "focus": [
+        "ash_layer",
+        "vesuvius_base"
       ]
     },
     {
@@ -587,6 +609,12 @@
       },
       "sourceIds": [
         "pompeii"
+      ],
+      "narration": "1748. After almost 1,700 years, excavations begin under the Bourbon rulers of Naples. The ash has preserved streets, houses, paintings and even the shapes of the victims, later cast in plaster.",
+      "focus": [
+        "excavators",
+        "houses",
+        "temple_cella"
       ]
     }
   ],

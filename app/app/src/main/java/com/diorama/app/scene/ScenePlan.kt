@@ -36,6 +36,7 @@ data class ScenePlan(
         const val MAX_SPEECH_LENGTH = 200
         const val MAX_SPEAKER_LENGTH = 80
         const val MAX_CLAIM_LENGTH = 200
+        const val MAX_NARRATION_LENGTH = 300
     }
 }
 
@@ -97,6 +98,13 @@ data class Moment(
     val ambience: String = Ambience.DEFAULT.id,
     /** Ids of the [PlanSource]s that back [text]. */
     val sourceIds: List<String> = emptyList(),
+    /**
+     * Optional narrator text for the guided tour (2-3 sentences, at most [ScenePlan.MAX_NARRATION_LENGTH]
+     * characters). Missing = the tour reads [title] and [text]. See [Tour].
+     */
+    val narration: String? = null,
+    /** Optional object or group ids the tour highlights, one after another, while the narration plays. */
+    val focus: List<String> = emptyList(),
 )
 
 /**
@@ -276,6 +284,10 @@ object ScenePlanParser {
             if (Ambience.fromId(moment.ambience) == null) {
                 errors += "$at: unknown ambience '${moment.ambience}' (known: ${Ambience.ids.joinToString()})"
             }
+            if ((moment.narration?.length ?: 0) > ScenePlan.MAX_NARRATION_LENGTH) {
+                errors += "$at: narration is longer than ${ScenePlan.MAX_NARRATION_LENGTH} characters"
+            }
+            moment.focus.filter { it !in targets }.forEach { errors += "$at: focus names unknown object or group '$it'" }
             moment.changes.forEach { (key, change) ->
                 if (key !in targets) errors += "$at: unknown object or group '$key'"
                 val offset = change.offset
