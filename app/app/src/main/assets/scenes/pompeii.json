@@ -2,7 +2,7 @@
   "version": 1,
   "title": "Pompeii, AD 79",
   "summary": "A Roman town at the foot of Vesuvius on the day of the eruption, and its rediscovery in 1748.",
-  "origin": "Hand-written example plan (miniature models, distances not to scale). Tap an object to learn more.",
+  "origin": "Hand-written example plan (miniature models, distances not to scale). Tap an object to learn more. Light and sky are a mood for each moment.",
   "ground": {
     "color": "#8A7A5C"
   },
@@ -381,6 +381,7 @@
     {
       "date": "24 August AD 79, morning",
       "title": "An ordinary morning",
+      "ambience": "day",
       "text": "Shops open, carts roll through the streets. Small tremors had been felt for days, but earthquakes were common in Campania and nobody was alarmed.",
       "changes": {
         "eruption": {
@@ -397,6 +398,7 @@
     {
       "date": "24 August AD 79, about 1 pm",
       "title": "The eruption column",
+      "ambience": "day",
       "text": "Vesuvius erupts. A huge column of gas, ash and pumice rises high above the mountain, shaped like an umbrella pine.",
       "changes": {
         "eruption": {
@@ -413,6 +415,7 @@
     {
       "date": "24 August AD 79, afternoon and night",
       "title": "Pumice falls on Pompeii",
+      "ambience": "ash",
       "text": "The wind carries the cloud over the town. Pumice falls for hours, roofs collapse, and many people flee along the roads and to the coast.",
       "changes": {
         "people": {
@@ -432,6 +435,7 @@
     {
       "date": "25 August AD 79, morning",
       "title": "Buried",
+      "ambience": "darkness",
       "text": "Pyroclastic surges, fast clouds of hot gas and ash, sweep into the town and kill those who stayed. Pompeii disappears under metres of ash and pumice.",
       "changes": {
         "eruption": {
@@ -454,6 +458,7 @@
     {
       "date": "1748",
       "title": "Rediscovery",
+      "ambience": "day",
       "text": "After almost 1,700 years, excavations begin. The ash had preserved streets, houses, paintings and the last moments of the town.",
       "changes": {
         "excavation": {

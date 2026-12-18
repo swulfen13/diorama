@@ -2,7 +2,7 @@
   "version": 1,
   "title": "The Mary Celeste, December 1872",
   "summary": "The brigantine Mary Celeste drifting abandoned in the Atlantic, and the Dei Gratia that found her.",
-  "origin": "Hand-written example plan (ships simplified, not to scale). Tap a ship, its lifeboat or a person to learn more.",
+  "origin": "Hand-written example plan (ships simplified, not to scale). Tap a ship, its lifeboat or a person to learn more. Light and sky are a mood, not a weather record.",
   "ground": {
     "color": "#2F5D7C"
   },
@@ -141,6 +141,7 @@
     {
       "date": "7 November 1872",
       "title": "Departure from New York",
+      "ambience": "day",
       "text": "The Mary Celeste leaves New York for Genoa with ten people aboard and a cargo of alcohol.",
       "changes": {
         "mary_celeste": {
@@ -157,6 +158,7 @@
     {
       "date": "25 November 1872",
       "title": "Last log entry",
+      "ambience": "dusk",
       "text": "The last entry on the log slate places the ship near Santa Maria island in the Azores.",
       "changes": {
         "mary_celeste": {
@@ -170,6 +172,7 @@
     {
       "date": "4 December 1872",
       "title": "Found adrift",
+      "ambience": "day",
       "text": "The Dei Gratia sights the Mary Celeste drifting between the Azores and Portugal. Her lifeboat is gone.",
       "changes": {
         "mary_celeste": {
@@ -199,6 +202,7 @@
     {
       "date": "4 December 1872",
       "title": "Boarded – nobody aboard",
+      "ambience": "day",
       "text": "Crew from the Dei Gratia board her and find her deserted, with cargo and supplies still aboard.",
       "changes": {
         "dei_gratia": {
@@ -212,6 +216,7 @@
     {
       "date": "13 December 1872",
       "title": "Arrival in Gibraltar",
+      "ambience": "day",
       "text": "A salvage crew from the Dei Gratia sails the Mary Celeste to Gibraltar.",
       "changes": {
         "mary_celeste": {
