@@ -11,10 +11,15 @@ A PICO Spatial SDK app (Android/Kotlin) for the PICO Emulator. Built for the **P
 - **Ask a question:** the main window has a question field, a *Build diorama* button and suggestion chips. The question goes to a small proxy that asks Claude for a scene plan ([`proxy/`](proxy/), a Cloudflare Worker – the API key stays there, never in the APK). Without a configured proxy (the default), or if the proxy fails, the app picks the matching bundled plan by keywords and says *Offline example – connect a proxy for live scenes*. Diorama, Sources, timeline and info card all switch to the new plan.
 - **Main window** (middle): title, tagline, *Show diorama* / *Show sources* buttons to reopen the other windows, and a **timeline slider**. Dragging it moves the ships smoothly between the plan's moments (departure, last log entry, found adrift, boarded, Gibraltar); objects appear or disappear halfway between moments. On release it snaps to the nearest moment and shows its date, title and text.
 - **Time dial:** a brass knob on the corner of the diorama base. Pinch it and twist your wrist like a volume knob (or drag sideways) to turn time; it sweeps the whole timeline over 270° and snaps to the nearest moment on release. Dial and slider stay in sync.
+- **Light and weather change with time:** every moment can set a mood – `day`, `dusk`, `night`, `storm`, `fog`, `ash` or `darkness`. Turning the slider or dial blends smoothly between neighbouring moments: a sky backdrop behind the base fades through its colors, the sun (or moon) moves across it, all model colors and the ground are darkened or tinted, rain falls in a storm and ash drifts down over Pompeii. Pompeii goes from a sunny morning through the ash fall to the darkness of the next morning and back to daylight in 1748; the Mary Celeste's last log entry is shown at dusk. The mood is atmosphere, not a weather record, and the plans say so.
 - **Tap to learn more:** every object can be tapped in the Diorama window – a whole ship, its lifeboat, a person, a house. It lights up (models are tinted gold) and the main window explains it (e.g. the missing lifeboat, the last log entry). Tap it again or press *Close* to dismiss.
 - **Sources window** (right): the plan's title, who wrote it, and its sources with links.
 
 ![Pompeii at 'The eruption column': Vesuvius erupts behind the Temple of Jupiter, the forum, houses, trees and townspeople](demo/screenshots/models-pompeii.png)
+
+![Pompeii in three moods: an ordinary morning, pumice and ash falling under a brown sky, and the darkness of the next morning](demo/screenshots/ambience-pompeii.png)
+
+![The Mary Celeste at her last log entry, shown at dusk: violet-to-orange sky and a low sun](demo/screenshots/ambience-mary-celeste-dusk.png)
 
 ![Timeline at 'Found adrift' (3 / 5): the Mary Celeste, her lifeboat and crew gone, with the Dei Gratia arriving behind her](demo/screenshots/models-mary-celeste.png)
 

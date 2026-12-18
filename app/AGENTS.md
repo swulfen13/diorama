@@ -17,6 +17,13 @@ Scene plan -> three windows:
   Selection tints all parts toward gold. Boxes/spheres are placed directly; `shape: model` objects are loaded with
   `Entity.loadSuspend`, scaled to their planned footprint, stood on the base via visual bounds and given a collision box
   (code path still not exercised by an example plan). `fitIntoView` scales the whole scene to 85 % of the SpatialView. Log tag `DioramaScene`.
+- **Ambience** (`scene/Ambience.kt`, `scene/SkyBuilder.kt`): optional `ambience` per moment (day, dusk, night, storm, fog,
+  ash, darkness; unknown = parser error, default day). `Ambience.lookAt(moments, t)` blends the two neighbouring looks
+  (pure, unit-tested). `SceneBuilder.applyAmbience` recolors its shared per-color PBR materials in place (`look.shade`:
+  multiply tint, then mix toward haze) – no material creation per frame; dial and highlight use separate fixed materials.
+  `SkyBuilder` adds a 6-band unlit backdrop behind the base (height follows the tallest object), a transparent unlit
+  sun/moon sphere and two `ParticleComponent` emitters (rain, ash; local simulation space, rate set only on change).
+  Applied from `DioramaSceneState.applyTimeline` together with object positions.
 - **Main** (`DefaultWindowContainer`): title, tagline, *Show diorama* / *Show sources*, question box (`QuestionPanel`:
   SpatialUI `TextField`, *Build diorama*, suggestion `ButtonChip`s, loading/offline note), timeline, info card.
 - **Questions → plans** (`plan/`): `PlanRepository.answer` POSTs `{"question"}` to the proxy (`BuildConfig.PROXY_URL`) and
@@ -78,6 +85,11 @@ pico-cli app launch com.diorama.app
 
 If the window does not appear after the very first launch right after emulator boot,
 restart the app once: `pico-cli shell "am force-stop com.diorama.app" && pico-cli app launch com.diorama.app`.
+
+## Camera for close Diorama screenshots (emulator)
+Text camera commands are unreliable; use typed plans: reset, `in-place` turn (`horizontalDegrees` -52, vertical -5),
+then `move` forward ~1.8 m, backward ~1.1 m, up 0.15 m, in-place vertical -12, forward 0.3 (Diorama window then fills
+the centre). Always `pico-cli camera reset -d emulator-5554` afterwards.
 
 ## Next steps
 1. Deploy the proxy with a real key and try live plans (code done).
