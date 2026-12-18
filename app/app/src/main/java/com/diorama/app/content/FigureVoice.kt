@@ -1,6 +1,8 @@
 package com.diorama.app.content
 
 import android.content.Context
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
@@ -8,6 +10,7 @@ import com.diorama.app.scene.Speech
 import com.diorama.app.scene.SpokenLine
 import com.diorama.app.scene.ScenePlanResult
 import com.diorama.app.scene.Timeline
+import com.diorama.app.scene.VoiceKey
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
@@ -30,9 +33,10 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 enum class VoiceStatus { STARTING, READY, UNAVAILABLE }
 
 /**
- * Figures speak: the line of the selected figure at the nearest moment ([line]) and the local Android
- * [TextToSpeech] voice that reads it aloud. No network, no key. Without a TTS engine (common on the
- * emulator) the line is only shown as text.
+ * Figures speak: the line of the selected figure at the nearest moment ([line]) and the voice that reads it.
+ * Texts of the bundled plans have pre-recorded clips (assets/voice, one expressive voice per speaker, made
+ * offline by tools/voice/generate_voices.py); any other text is read by the local Android [TextToSpeech].
+ * No network, no key. With neither a clip nor a TTS engine (common on the emulator) the line is only text.
  *
  * Speaking starts when a speaking figure is tapped or the timeline snaps to another moment while it is
  * selected; it stops when the selection is cleared, another (silent) object is tapped, or the plan changes.
@@ -42,6 +46,13 @@ object FigureVoice {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var tts: TextToSpeech? = null
+    private var ttsReady = false
+
+    private lateinit var app: Context
+    /** Names of the bundled clips (`<key>.mp3`). */
+    private var clips: Set<String> = emptySet()
+    private var player: MediaPlayer? = null
+    private var playerUtterance: String? = null
 
     private val _status = MutableStateFlow(VoiceStatus.STARTING)
     val status: StateFlow<VoiceStatus> = _status.asStateFlow()
@@ -56,7 +67,10 @@ object FigureVoice {
     /** Call once from Application.onCreate. */
     fun start(context: Context) {
         if (::line.isInitialized) return
-        val app = context.applicationContext
+        app = context.applicationContext
+        clips = app.assets.list("voice")?.toSet().orEmpty()
+        Log.i(TAG, "${clips.size} recorded voice clips")
+        if (clips.isNotEmpty()) _status.value = VoiceStatus.READY
         val plans = PlanStore.plan.map { (it ?: PlanStore.current(app)) as? ScenePlanResult.Valid }
             .distinctUntilChanged()
             .map { valid -> valid?.let { it.plan to Timeline.resolve(it.plan) } }
@@ -78,14 +92,14 @@ object FigureVoice {
     private fun onInit(result: Int) {
         val engine = tts
         if (result != TextToSpeech.SUCCESS || engine == null) {
-            Log.w(TAG, "TextToSpeech init failed ($result) – no engine? Lines are shown as text only.")
-            _status.value = VoiceStatus.UNAVAILABLE
+            Log.w(TAG, "TextToSpeech init failed ($result) – no engine? Only recorded clips are spoken.")
+            if (clips.isEmpty()) _status.value = VoiceStatus.UNAVAILABLE
             return
         }
         val language = engine.setLanguage(Locale.US)
         if (language == TextToSpeech.LANG_MISSING_DATA || language == TextToSpeech.LANG_NOT_SUPPORTED) {
-            Log.w(TAG, "TextToSpeech ready but English is not available ($language). Lines are shown as text only.")
-            _status.value = VoiceStatus.UNAVAILABLE
+            Log.w(TAG, "TextToSpeech ready but English is not available ($language). Only recorded clips are spoken.")
+            if (clips.isEmpty()) _status.value = VoiceStatus.UNAVAILABLE
             return
         }
         engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
@@ -97,6 +111,7 @@ object FigureVoice {
             override fun onStop(utteranceId: String?, interrupted: Boolean) = finish(utteranceId, false)
         })
         Log.i(TAG, "TextToSpeech ready (engine ${engine.defaultEngine})")
+        ttsReady = true
         _status.value = VoiceStatus.READY
     }
 
@@ -119,20 +134,66 @@ object FigureVoice {
      * (voice switched off, a figure started to speak). Cancelling stops the narration.
      */
     suspend fun narrate(text: String, utteranceId: String): Boolean {
+        if (!enabled.value) return false
+        val hasClip = hasClip(text)
         val engine = tts
-        if (engine == null || status.value != VoiceStatus.READY || !enabled.value) return false
+        if (!hasClip && (engine == null || !ttsReady)) return false
         return suspendCancellableCoroutine { cont ->
             pending[utteranceId] = cont
             currentUtterance = utteranceId
             lastSpoken = null
             cont.invokeOnCancellation {
                 pending.remove(utteranceId)
-                if (currentUtterance == utteranceId) engine.stop()
+                if (currentUtterance == utteranceId) silence()
             }
-            if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId) != TextToSpeech.SUCCESS) {
-                finish(utteranceId, false)
-            }
+            val started = if (hasClip) playClip(text, utteranceId)
+            else engine?.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId) == TextToSpeech.SUCCESS
+            if (!started) finish(utteranceId, false)
         }
+    }
+
+    private fun hasClip(text: String) = "${VoiceKey.of(text)}.mp3" in clips
+
+    /** Plays the recorded clip of [text]; [finish] is called with [utteranceId] when it ends. */
+    private fun playClip(text: String, utteranceId: String): Boolean {
+        silence()
+        return try {
+            val mp = MediaPlayer()
+            app.assets.openFd(VoiceKey.assetPath(text)).use { fd -> mp.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length) }
+            mp.setAudioAttributes(
+                AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+            )
+            mp.setOnCompletionListener { done ->
+                if (player === done) { done.release(); player = null; playerUtterance = null }
+                finish(utteranceId, true)
+            }
+            mp.setOnErrorListener { failed, what, extra ->
+                Log.w(TAG, "Clip $utteranceId failed ($what/$extra)")
+                if (player === failed) { failed.release(); player = null; playerUtterance = null }
+                finish(utteranceId, false)
+                true
+            }
+            mp.prepare()
+            mp.start()
+            player = mp
+            playerUtterance = utteranceId
+            Log.i(TAG, "Playing clip ${VoiceKey.of(text)} for $utteranceId (${mp.duration} ms)")
+            true
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not play clip for $utteranceId", e)
+            false
+        }
+    }
+
+    /** Stops whatever is being spoken: a recorded clip or the TTS engine. */
+    private fun silence() {
+        val interrupted = playerUtterance
+        player?.let { it.stop(); it.release() }
+        player = null
+        playerUtterance = null
+        // A stopped MediaPlayer reports nothing, so a narration waiting for its clip is released here.
+        finish(interrupted, false)
+        tts?.stop()
     }
 
     private fun say(line: SpokenLine) {
@@ -140,13 +201,15 @@ object FigureVoice {
         lastSpoken = line
         currentUtterance = "${line.objectId}-${line.momentIndex}"
         Log.i(TAG, "Speaking ${line.objectId} @${line.momentIndex}: ${line.text}")
-        tts?.speak(line.text, TextToSpeech.QUEUE_FLUSH, null, currentUtterance)
+        val id = currentUtterance ?: return
+        if (hasClip(line.text)) playClip(line.text, id)
+        else if (ttsReady) tts?.speak(line.text, TextToSpeech.QUEUE_FLUSH, null, id)
     }
 
     /** Stops a figure's line. A running tour narration only stops when the voice is switched off. */
     private fun stop() {
         lastSpoken = null
         val narrating = currentUtterance?.let { pending.containsKey(it) } == true
-        if (!narrating || !enabled.value) tts?.stop()
+        if (!narrating || !enabled.value) silence()
     }
 }
