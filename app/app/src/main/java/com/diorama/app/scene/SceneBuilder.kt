@@ -339,7 +339,7 @@ class SceneBuilder {
                 PartShape.Sphere -> meshes.getOrPut("unit-sphere") { MeshResource.createSphere(0.5f) }
                 PartShape.Cylinder, is PartShape.Rod -> meshes.getOrPut("unit-cylinder") { MeshResource.createCylinder(1f, 0.5f) }
                 PartShape.Cone -> meshes.getOrPut("unit-cone") { MeshResource.createCone(1f, 0.5f) }
-                is PartShape.Mesh -> meshes.getOrPut("${kind.id}:$sx:$sy:$sz:$i") { customMesh(shape.triangles, "${kind.id}-$i") }
+                is PartShape.Mesh -> meshes.getOrPut("${kind.id}:$sx:$sy:$sz:$i") { customMesh(shape.triangles, "${kind.id}-$i", shape.normals) }
             }
             val entity = Entity().apply { components.set(ModelComponent(mesh, partMaterial(part.color, obj.color, false))) }
             entity.transform().apply {
@@ -525,11 +525,11 @@ class SceneBuilder {
     }
 
     /**
-     * Mesh from a triangle soup (see [PartShape.Mesh]) with flat normals pointing away from the part's
-     * center. Tangents, UVs and white vertex colors are filled in too, so lit and unlit materials never
-     * read undefined vertex data.
+     * Mesh from a triangle soup (see [PartShape.Mesh]): with [smoothNormals] (one per vertex) as given,
+     * otherwise flat normals pointing away from the part's center. Tangents, UVs and white vertex colors
+     * are filled in too, so lit and unlit materials never read undefined vertex data.
      */
-    private fun customMesh(triangles: FloatArray, name: String): MeshResource {
+    private fun customMesh(triangles: FloatArray, name: String, smoothNormals: FloatArray? = null): MeshResource {
         val vertexCount = triangles.size / 3
         var cx = 0f; var cy = 0f; var cz = 0f
         var minX = Float.MAX_VALUE; var minY = Float.MAX_VALUE; var minZ = Float.MAX_VALUE
@@ -560,7 +560,7 @@ class SceneBuilder {
             val ul = sqrt(ux * ux + uy * uy + uz * uz).takeIf { it > 0f } ?: 1f
             repeat(3) { k ->
                 positions += Vector3(triangles[o + 3 * k], triangles[o + 3 * k + 1], triangles[o + 3 * k + 2])
-                normals += Vector3(nx, ny, nz)
+                normals += smoothNormals?.let { Vector3(it[o + 3 * k], it[o + 3 * k + 1], it[o + 3 * k + 2]) } ?: Vector3(nx, ny, nz)
                 tangents += Vector4(ux / ul, uy / ul, uz / ul, 1f)
             }
         }

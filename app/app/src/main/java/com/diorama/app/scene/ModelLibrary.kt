@@ -61,8 +61,12 @@ sealed interface PartShape {
     /** Cylinder from [from] to [to] (object coordinates) with [radius]. */
     data class Rod(val from: V3, val to: V3, val radius: Float) : PartShape
 
-    /** Triangle soup: x, y, z per vertex, three vertices per triangle, in object coordinates. */
-    class Mesh(val triangles: FloatArray) : PartShape
+    /**
+     * Triangle soup: x, y, z per vertex, three vertices per triangle, in object coordinates. With [normals]
+     * (one per vertex, same layout) the surface is shaded smoothly with them and the triangles are wound
+     * counter-clockwise seen from outside; without, flat normals point away from the mesh's center.
+     */
+    class Mesh(val triangles: FloatArray, val normals: FloatArray? = null) : PartShape
 }
 
 /**
@@ -230,44 +234,138 @@ object ModelLibrary {
         sphere(0.002f, 0.032f, -0.001f, 0.012f, 0.01f, 0.012f, PartColor.LIGHT)
     }
 
-    /** One soldier standing at ([x], [z]): legs, coat with white crossbelts, tall black hat, musket on the shoulder. */
-    private fun Recipe.soldier(x: Float, z: Float) {
-        box(x, 0f, z, 0.0026f, 0.0075f, 0.002f, PartColor.WHITE) // trousers
-        box(x, 0.0072f, z, 0.0038f, 0.0072f, 0.0026f, PartColor.MAIN) // coat
-        box(x, 0.0095f, z + 0.0013f, 0.0039f, 0.0009f, 0.0003f, PartColor.WHITE) // crossbelt
-        sphere(x, 0.0158f, z, 0.0026f, 0.0028f, 0.0026f, PartColor.SKIN) // head
-        box(x, 0.0168f, z, 0.0028f, 0.0026f, 0.0028f, PartColor.BLACK) // shako
-        rod(V3(x + 0.0022f, 0.0075f, z), V3(x + 0.0022f, 0.0215f, z - 0.0006f), 0.00028f, PartColor.STEEL) // musket and bayonet
+    /**
+     * One line infantryman standing at ([x], [z]), facing +Z: gaitered legs, coat with tails and white lapels,
+     * crossed white belts, epaulettes, pack with a rolled coat, shako with plate and pompon, musket with bayonet
+     * held upright in the right hand. [seed] varies stance and arms a little so a rank does not look cloned.
+     */
+    private fun Sculpt.soldier(x0: Float, z: Float, seed: Int) {
+        val jx = ((seed * 37) % 7 - 3) * 0.0001f
+        val x = x0 + jx
+        val sway = ((seed * 13) % 5 - 2) * 0.0001f
+        for (side in listOf(-1f, 1f)) {
+            val lx = x + side * 0.0007f
+            block(lx, 0f, z + 0.0002f, 0.0009f, 0.0006f, 0.0016f, PartColor.BLACK) // shoe
+            tube(V3(lx, 0.0004f, z), V3(lx, 0.0032f, z), 0.00055f, 0.0005f, PartColor.BLACK) // gaiter
+            tube(V3(lx, 0.003f, z), V3(x + side * 0.00075f, 0.0076f, z), 0.0005f, 0.00065f, PartColor.WHITE) // trousers
+            ellipsoid(V3(x + side * 0.0017f, 0.0131f, z), V3(0.0006f, 0.00035f, 0.0007f), PartColor.RED) // epaulette
+        }
+        ellipsoid(V3(x, 0.0103f, z), V3(0.00185f, 0.0033f, 0.00125f), PartColor.MAIN) // coat
+        block(x, 0.0058f, z - 0.0009f, 0.0026f, 0.0034f, 0.0005f, PartColor.MAIN) // coat tails
+        ellipsoid(V3(x, 0.0108f, z + 0.00095f), V3(0.0009f, 0.0022f, 0.0004f), PartColor.WHITE) // lapels
+        tube(V3(x - 0.0016f, 0.0128f, z + 0.0011f), V3(x + 0.0014f, 0.0078f, z + 0.0011f), 0.00022f, 0.00022f, PartColor.WHITE, seg = 4)
+        tube(V3(x + 0.0016f, 0.0128f, z + 0.0011f), V3(x - 0.0014f, 0.0078f, z + 0.0011f), 0.00022f, 0.00022f, PartColor.WHITE, seg = 4)
+        block(x, 0.0092f, z - 0.0017f, 0.0026f, 0.0028f, 0.0011f, PartColor.DARK_WOOD) // pack
+        tube(V3(x - 0.0014f, 0.0124f, z - 0.0017f), V3(x + 0.0014f, 0.0124f, z - 0.0017f), 0.0005f, 0.0005f, PartColor.LIGHT) // rolled coat
+        tube(V3(x, 0.0132f, z), V3(x, 0.0141f, z), 0.0008f, 0.0008f, PartColor.MAIN) // collar
+        // Left arm hangs down, right arm holds the musket.
+        tube(V3(x - 0.0019f, 0.0128f, z), V3(x - 0.0022f, 0.0098f, z + 0.0002f + sway), 0.00055f, 0.0005f, PartColor.MAIN)
+        tube(V3(x - 0.0022f, 0.0098f, z + 0.0002f + sway), V3(x - 0.0021f, 0.0072f, z + 0.0005f + sway), 0.00048f, 0.0004f, PartColor.MAIN)
+        ellipsoid(V3(x - 0.0021f, 0.0068f, z + 0.0005f + sway), V3(0.0004f, 0.0004f, 0.0004f), PartColor.SKIN, seg = 6, rings = 4)
+        val gx = x + 0.0026f
+        tube(V3(x + 0.0019f, 0.0128f, z), V3(x + 0.0023f, 0.0102f, z + 0.0004f), 0.00055f, 0.0005f, PartColor.MAIN)
+        tube(V3(x + 0.0023f, 0.0102f, z + 0.0004f), V3(gx - 0.0001f, 0.0093f, z + 0.0011f), 0.00048f, 0.0004f, PartColor.MAIN)
+        ellipsoid(V3(gx, 0.0092f, z + 0.0012f), V3(0.0004f, 0.0004f, 0.0004f), PartColor.SKIN, seg = 6, rings = 4)
+        tube(V3(gx, 0.0045f, z + 0.0012f), V3(gx, 0.015f, z + 0.001f), 0.0004f, 0.00025f, PartColor.WOOD, seg = 5) // stock
+        tube(V3(gx, 0.015f, z + 0.001f), V3(gx, 0.019f, z + 0.0009f), 0.00016f, 0.00016f, PartColor.STEEL, seg = 4) // barrel
+        tube(V3(gx, 0.019f, z + 0.0009f), V3(gx, 0.0215f, z + 0.0008f), 0.00012f, 0.00002f, PartColor.STEEL, seg = 4) // bayonet
+        // Head and shako.
+        ellipsoid(V3(x, 0.0152f, z), V3(0.0011f, 0.0014f, 0.0012f), PartColor.SKIN)
+        tube(V3(x, 0.016f, z), V3(x, 0.0189f, z), 0.00115f, 0.00135f, PartColor.BLACK)
+        block(x, 0.0159f, z + 0.0012f, 0.0018f, 0.0002f, 0.0008f, PartColor.BLACK) // visor
+        block(x, 0.0168f, z + 0.00125f, 0.0009f, 0.0009f, 0.0002f, PartColor.BRONZE) // plate
+        ellipsoid(V3(x, 0.0193f, z + 0.0006f), V3(0.00045f, 0.00045f, 0.00045f), PartColor.RED, seg = 6, rings = 4) // pompon
     }
 
-    private fun Recipe.regiment() {
+    private fun Recipe.regiment() = sculpt {
         // Three ranks of five, the front rank toward +Z, slightly staggered so it reads as a crowd.
         listOf(0.0052f, 0f, -0.0052f).forEachIndexed { rank, z ->
             (0 until 5).forEach { file ->
                 val x = -0.0196f + file * 0.0098f + if (rank == 1) 0.0025f else 0f
-                soldier(x, z)
+                soldier(x, z, rank * 5 + file)
             }
         }
-        // Flag on a pole in the middle rank, cloth in the coat color with a light stripe.
-        rod(V3(-0.002f, 0f, 0f), V3(-0.002f, 0.03f, 0f), 0.00035f, PartColor.DARK_WOOD)
-        box(0.0035f, 0.0215f, 0f, 0.011f, 0.0075f, 0.0005f, PartColor.MAIN)
-        box(0.0035f, 0.0238f, 0f, 0.011f, 0.0025f, 0.0006f, PartColor.WHITE)
+        // Colour on a pole with a bronze eagle: a waving cloth in coat colour, white and red.
+        tube(V3(-0.002f, 0f, 0f), V3(-0.002f, 0.0285f, 0f), 0.00035f, 0.0003f, PartColor.DARK_WOOD)
+        ellipsoid(V3(-0.002f, 0.0291f, 0f), V3(0.0006f, 0.0007f, 0.0004f), PartColor.BRONZE)
+        val colors = listOf(PartColor.MAIN, PartColor.WHITE, PartColor.RED)
+        val cols = 6
+        val x0 = -0.0017f
+        val w = 0.013f / cols
+        fun at(i: Int, j: Int) = V3(x0 + i * w, 0.0205f + j * 0.0035f - i * 0.00012f, 0.0007f * sin(i * 1.2f) * (i / cols.toFloat()))
+        for (i in 0 until cols) for (j in 0 until 2) {
+            cloth(at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1), colors[i * 3 / cols])
+        }
     }
 
-    private fun Recipe.horseman() {
-        // Horse: body, neck and head toward +X, four legs, tail.
-        sphere(0f, 0.0105f, 0f, 0.0125f, 0.0068f, 0.0058f, PartColor.HORSE)
-        rod(V3(0.0048f, 0.0118f, 0f), V3(0.0068f, 0.0156f, 0f), 0.0016f, PartColor.HORSE)
-        sphere(0.0077f, 0.0158f, 0f, 0.0042f, 0.0024f, 0.0022f, PartColor.HORSE)
-        listOf(-0.004f, 0.0038f).forEach { x ->
-            listOf(-0.0017f, 0.0017f).forEach { z -> rod(V3(x, 0f, z), V3(x, 0.009f, z), 0.0005f, PartColor.HORSE) }
+    private fun Recipe.horseman() = sculpt {
+        // Horse, facing +X: barrel-shaped body lofted from elliptical sections (rump, back, chest).
+        val sections = listOf( // x, half height, half width, center height
+            floatArrayOf(-0.0072f, 0.0012f, 0.001f, 0.0108f),
+            floatArrayOf(-0.0062f, 0.003f, 0.0024f, 0.011f),
+            floatArrayOf(-0.004f, 0.0034f, 0.0027f, 0.0108f),
+            floatArrayOf(-0.001f, 0.0031f, 0.0025f, 0.0104f),
+            floatArrayOf(0.0025f, 0.0033f, 0.0026f, 0.0107f),
+            floatArrayOf(0.005f, 0.0028f, 0.0022f, 0.0112f),
+            floatArrayOf(0.0062f, 0.0014f, 0.0012f, 0.0118f),
+        )
+        loftX(sections, PartColor.HORSE)
+        // Neck, head with forehead and muzzle, ears, mane and forelock.
+        val n0 = V3(0.0045f, 0.0125f, 0f)
+        val n1 = V3(0.0072f, 0.0168f, 0f)
+        tube(n0, n1, 0.0019f, 0.0011f, PartColor.HORSE, seg = 8)
+        ellipsoid(V3(0.0071f, 0.017f, 0f), V3(0.0012f, 0.0012f, 0.001f), PartColor.HORSE)
+        tube(V3(0.0068f, 0.0172f, 0f), V3(0.0092f, 0.0151f, 0f), 0.0011f, 0.0007f, PartColor.HORSE, seg = 8)
+        ellipsoid(V3(0.0092f, 0.0151f, 0f), V3(0.0007f, 0.0007f, 0.0007f), PartColor.HORSE, seg = 6, rings = 4)
+        for (side in listOf(-1f, 1f)) {
+            tube(V3(0.0068f, 0.018f, side * 0.0005f), V3(0.0066f, 0.019f, side * 0.0006f), 0.00028f, 0.00002f, PartColor.HORSE, seg = 4)
         }
-        rod(V3(-0.0062f, 0.0118f, 0f), V3(-0.0082f, 0.0055f, 0f), 0.0006f, PartColor.BLACK)
-        // Rider: legs along the flanks, coat, head and bicorne hat.
-        box(0f, 0.0105f, 0f, 0.0032f, 0.004f, 0.0068f, PartColor.WHITE)
-        box(-0.0004f, 0.0135f, 0f, 0.0042f, 0.0058f, 0.0036f, PartColor.MAIN)
-        sphere(-0.0004f, 0.0202f, 0f, 0.0026f, 0.0028f, 0.0026f, PartColor.SKIN)
-        box(-0.0004f, 0.0208f, 0f, 0.0018f, 0.0012f, 0.0044f, PartColor.BLACK)
+        for (k in 0..5) {
+            val t = k / 5f
+            val r = 0.0019f + (0.0011f - 0.0019f) * t
+            val c = n0 + (n1 - n0) * t + V3(-0.85f, 0.53f, 0f) * (r * 0.85f)
+            ellipsoid(c, V3(0.0007f, 0.0007f, 0.00035f), PartColor.BLACK, seg = 6, rings = 4)
+        }
+        // Legs: thigh or forearm, cannon bone, black hoof. The near foreleg is lifted mid-stride.
+        for (side in listOf(-1f, 1f)) {
+            val z = side * 0.0013f
+            if (side > 0) {
+                tube(V3(0.0038f, 0.0095f, z), V3(0.0047f, 0.0055f, z), 0.00075f, 0.0005f, PartColor.HORSE)
+                tube(V3(0.0047f, 0.0055f, z), V3(0.004f, 0.0025f, z), 0.00038f, 0.00036f, PartColor.HORSE)
+                tube(V3(0.004f, 0.0025f, z), V3(0.0038f, 0.0017f, z), 0.0005f, 0.00055f, PartColor.BLACK)
+            } else {
+                tube(V3(0.0038f, 0.0095f, z), V3(0.004f, 0.005f, z), 0.00075f, 0.0005f, PartColor.HORSE)
+                tube(V3(0.004f, 0.005f, z), V3(0.004f, 0.0007f, z), 0.00038f, 0.00036f, PartColor.HORSE)
+                tube(V3(0.004f, 0.0007f, z), V3(0.004f, 0f, z), 0.0005f, 0.00055f, PartColor.BLACK)
+            }
+            tube(V3(-0.0048f, 0.0098f, z), V3(-0.004f, 0.0055f, z), 0.001f, 0.0006f, PartColor.HORSE)
+            tube(V3(-0.004f, 0.0055f, z), V3(-0.0047f, 0.003f, z), 0.00045f, 0.0004f, PartColor.HORSE)
+            tube(V3(-0.0047f, 0.003f, z), V3(-0.0045f, 0.0007f, z), 0.00038f, 0.00036f, PartColor.HORSE)
+            tube(V3(-0.0045f, 0.0007f, z), V3(-0.0045f, 0f, z), 0.0005f, 0.00055f, PartColor.BLACK)
+            // Reins from the bit to the rider's hands.
+            tube(V3(0.0088f, 0.0152f, side * 0.0006f), V3(0.0018f, 0.0139f, side * 0.0005f), 0.00012f, 0.00012f, PartColor.BLACK, seg = 3)
+        }
+        tube(V3(-0.007f, 0.0118f, 0f), V3(-0.0082f, 0.0085f, 0f), 0.0006f, 0.0005f, PartColor.BLACK) // tail
+        tube(V3(-0.0082f, 0.0085f, 0f), V3(-0.0085f, 0.0045f, 0f), 0.0005f, 0.0002f, PartColor.BLACK)
+        // Saddle cloth in a dark shade of the coat, saddle.
+        ellipsoid(V3(-0.0008f, 0.0106f, 0f), V3(0.0026f, 0.0026f, 0.0033f), PartColor.DARK)
+        ellipsoid(V3(-0.0008f, 0.0131f, 0f), V3(0.0017f, 0.0005f, 0.0012f), PartColor.DARK_WOOD)
+        // Rider: white breeches, tall boots, coat with skirts and a white waistcoat, hands on the reins,
+        // bicorne worn sideways, sabre at the left hip.
+        for (side in listOf(-1f, 1f)) {
+            tube(V3(-0.001f, 0.014f, side * 0.001f), V3(0.0006f, 0.0128f, side * 0.0026f), 0.0006f, 0.00055f, PartColor.WHITE)
+            tube(V3(0.0006f, 0.0128f, side * 0.0026f), V3(-0.0002f, 0.0088f, side * 0.0027f), 0.0005f, 0.00045f, PartColor.BLACK)
+            tube(V3(-0.0012f, 0.0175f, side * 0.0016f), V3(-0.0002f, 0.0153f, side * 0.0017f), 0.00048f, 0.00045f, PartColor.MAIN)
+            tube(V3(-0.0002f, 0.0153f, side * 0.0017f), V3(0.0016f, 0.0142f, side * 0.0006f), 0.0004f, 0.00036f, PartColor.MAIN)
+            ellipsoid(V3(0.0018f, 0.0141f, side * 0.0005f), V3(0.00035f, 0.00035f, 0.00035f), PartColor.SKIN, seg = 6, rings = 4)
+        }
+        ellipsoid(V3(-0.0014f, 0.0141f, 0f), V3(0.0019f, 0.001f, 0.0021f), PartColor.MAIN) // coat skirts
+        ellipsoid(V3(-0.0012f, 0.0158f, 0f), V3(0.0014f, 0.0025f, 0.0019f), PartColor.MAIN)
+        ellipsoid(V3(-0.0001f, 0.0156f, 0f), V3(0.0004f, 0.0016f, 0.0009f), PartColor.WHITE)
+        ellipsoid(V3(-0.001f, 0.0193f, 0f), V3(0.0011f, 0.0013f, 0.0011f), PartColor.SKIN)
+        ellipsoid(V3(-0.0011f, 0.0206f, 0f), V3(0.0011f, 0.001f, 0.0028f), PartColor.BLACK)
+        ellipsoid(V3(-0.0016f, 0.013f, -0.0022f), V3(0.0003f, 0.0003f, 0.0003f), PartColor.BRONZE, seg = 6, rings = 4)
+        tube(V3(-0.0016f, 0.013f, -0.0022f), V3(-0.0052f, 0.009f, -0.0024f), 0.00015f, 0.0001f, PartColor.STEEL, seg = 4)
     }
 
     private fun Recipe.cannon() {
@@ -398,16 +496,134 @@ private class Recipe(natural: V3, size: V3) {
         parts += Part(PartShape.Rod(a, b, r), center, extent, color)
     }
 
-    fun mesh(vertices: List<V3>, color: PartColor) {
+    /** Builds the model from smooth shapes, merged into one mesh per color (few Entities, many details). */
+    fun sculpt(build: Sculpt.() -> Unit) {
+        Sculpt().apply(build).buckets.forEach { (color, data) -> mesh(data.first, color, data.second) }
+    }
+
+    fun mesh(vertices: List<V3>, color: PartColor, normals: List<V3>? = null) {
         val scaled = vertices.map(::s)
         val tris = FloatArray(scaled.size * 3)
         scaled.forEachIndexed { i, v -> tris[3 * i] = v.x; tris[3 * i + 1] = v.y; tris[3 * i + 2] = v.z }
+        // Normals follow the inverse of the stretch so shading stays correct on a stretched model.
+        val norms = normals?.let { list ->
+            FloatArray(list.size * 3).also { out ->
+                list.forEachIndexed { i, n ->
+                    val m = V3(n.x / f.x, n.y / f.y, n.z / f.z)
+                    val l = m.length().takeIf { it > 0f } ?: 1f
+                    out[3 * i] = m.x / l; out[3 * i + 1] = m.y / l; out[3 * i + 2] = m.z / l
+                }
+            }
+        }
         var min = V3(Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE)
         var max = V3(-Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE)
         scaled.forEach { v ->
             min = V3(min(min.x, v.x), min(min.y, v.y), min(min.z, v.z))
             max = V3(maxOf(max.x, v.x), maxOf(max.y, v.y), maxOf(max.z, v.z))
         }
-        parts += Part(PartShape.Mesh(tris), (min + max) * 0.5f, max - min, color)
+        parts += Part(PartShape.Mesh(tris, norms), (min + max) * 0.5f, max - min, color)
+    }
+}
+
+/**
+ * Smooth shapes in a model's natural coordinates, collected per color: ellipsoids, tapered tubes, boxes,
+ * lofts and two-sided cloth. Triangles are wound counter-clockwise seen from outside and carry smooth
+ * per-vertex normals, so many shapes can share one mesh.
+ */
+private class Sculpt {
+    val buckets = linkedMapOf<PartColor, Pair<MutableList<V3>, MutableList<V3>>>()
+
+    private fun add(color: PartColor, a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3) {
+        val (v, n) = buckets.getOrPut(color) { mutableListOf<V3>() to mutableListOf() }
+        v += a; v += b; v += c
+        n += na; n += nb; n += nc
+    }
+
+    private fun unit(v: V3): V3 = v * (1f / (v.length().takeIf { it > 0f } ?: 1f))
+    private fun cross(a: V3, b: V3) = V3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x)
+
+    fun ellipsoid(c: V3, r: V3, color: PartColor, seg: Int = 8, rings: Int = 6) {
+        fun p(i: Int, j: Int): Pair<V3, V3> {
+            val th = PI.toFloat() * i / rings
+            val ph = 2 * PI.toFloat() * j / seg
+            val u = V3(sin(th) * cos(ph), cos(th), sin(th) * sin(ph))
+            return (c + V3(u.x * r.x, u.y * r.y, u.z * r.z)) to unit(V3(u.x / r.x, u.y / r.y, u.z / r.z))
+        }
+        for (i in 0 until rings) for (j in 0 until seg) {
+            val a = p(i, j); val b = p(i + 1, j); val cc = p(i + 1, j + 1); val d = p(i, j + 1)
+            if (i < rings - 1) add(color, a.first, cc.first, b.first, a.second, cc.second, b.second)
+            if (i > 0) add(color, a.first, d.first, cc.first, a.second, d.second, cc.second)
+        }
+    }
+
+    /** Tapered tube from [a] (radius [ra]) to [b] (radius [rb]) with flat end caps. */
+    fun tube(a: V3, b: V3, ra: Float, rb: Float, color: PartColor, seg: Int = 6) {
+        val axis = b - a
+        val len = axis.length()
+        val d = unit(axis)
+        val helper = if (kotlin.math.abs(d.y) < 0.9f) V3(0f, 1f, 0f) else V3(1f, 0f, 0f)
+        val e1 = unit(cross(helper, d))
+        val e2 = cross(d, e1)
+        val slope = (ra - rb) / len
+        fun dir(j: Int): V3 {
+            val ph = 2 * PI.toFloat() * j / seg
+            return e1 * cos(ph) + e2 * sin(ph)
+        }
+        for (j in 0 until seg) {
+            val r0 = dir(j); val r1 = dir(j + 1)
+            val a0 = a + r0 * ra; val a1 = a + r1 * ra
+            val b0 = b + r0 * rb; val b1 = b + r1 * rb
+            val n0 = unit(r0 + d * slope); val n1 = unit(r1 + d * slope)
+            add(color, a0, a1, b1, n0, n1, n1)
+            add(color, a0, b1, b0, n0, n1, n0)
+            add(color, b, b0, b1, d, d, d)
+            val back = d * -1f
+            if (ra > 0f) add(color, a, a1, a0, back, back, back)
+        }
+    }
+
+    /** Axis-aligned box with its bottom at [y0]. */
+    fun block(cx: Float, y0: Float, cz: Float, w: Float, h: Float, dz: Float, color: PartColor) {
+        val c = V3(cx, y0 + h / 2, cz)
+        val hx = V3(w / 2, 0f, 0f); val hy = V3(0f, h / 2, 0f); val hz = V3(0f, 0f, dz / 2)
+        fun face(n: V3, t1: V3, t2: V3) {
+            val o = c + n - t1 - t2
+            val nn = unit(n)
+            add(color, o, o + t1 * 2f, o + t1 * 2f + t2 * 2f, nn, nn, nn)
+            add(color, o, o + t1 * 2f + t2 * 2f, o + t2 * 2f, nn, nn, nn)
+        }
+        face(hx, hy, hz); face(hx * -1f, hz, hy)
+        face(hy, hz, hx); face(hy * -1f, hx, hz)
+        face(hz, hx, hy); face(hz * -1f, hy, hx)
+    }
+
+    /** Body lofted along +X from elliptical sections [x, half height, half width, center height], capped. */
+    fun loftX(sections: List<FloatArray>, color: PartColor, seg: Int = 12) {
+        fun p(s: FloatArray, j: Int): Pair<V3, V3> {
+            val ph = 2 * PI.toFloat() * j / seg
+            val cy = cos(ph); val sz = sin(ph)
+            return V3(s[0], s[3] + s[1] * cy, s[2] * sz) to unit(V3(0f, cy / s[1], sz / s[2]))
+        }
+        for (i in 0 until sections.size - 1) for (j in 0 until seg) {
+            val a0 = p(sections[i], j); val a1 = p(sections[i], j + 1)
+            val b0 = p(sections[i + 1], j); val b1 = p(sections[i + 1], j + 1)
+            add(color, a0.first, a1.first, b1.first, a0.second, a1.second, b1.second)
+            add(color, a0.first, b1.first, b0.first, a0.second, b1.second, b0.second)
+        }
+        val first = sections.first(); val last = sections.last()
+        val back = V3(-1f, 0f, 0f); val front = V3(1f, 0f, 0f)
+        val c0 = V3(first[0], first[3], 0f); val c1 = V3(last[0], last[3], 0f)
+        for (j in 0 until seg) {
+            add(color, c0, p(first, j + 1).first, p(first, j).first, back, back, back)
+            add(color, c1, p(last, j).first, p(last, j + 1).first, front, front, front)
+        }
+    }
+
+    /** Thin quad visible from both sides (flag cloth). */
+    fun cloth(a: V3, b: V3, c: V3, d: V3, color: PartColor) {
+        val n = unit(cross(b - a, c - a))
+        val m = n * -1f
+        add(color, a, b, c, n, n, n); add(color, a, c, d, n, n, n)
+        add(color, a, c, b, m, m, m); add(color, a, d, c, m, m, m)
     }
 }
