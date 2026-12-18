@@ -35,3 +35,4 @@ local.properties
 /.pico/
 /.pico-setup-resources.*.tmp/
 # <<< pico-cli managed <<<
+tools/voice/refs/
