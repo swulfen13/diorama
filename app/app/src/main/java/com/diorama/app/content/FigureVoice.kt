@@ -2,12 +2,16 @@ package com.diorama.app.content
 
 import android.content.Context
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import com.diorama.app.scene.Speech
 import com.diorama.app.scene.SpokenLine
 import com.diorama.app.scene.ScenePlanResult
 import com.diorama.app.scene.Timeline
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.coroutines.resume
+import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -20,6 +24,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /** State of the local text-to-speech engine. */
 enum class VoiceStatus { STARTING, READY, UNAVAILABLE }
@@ -83,21 +88,65 @@ object FigureVoice {
             _status.value = VoiceStatus.UNAVAILABLE
             return
         }
+        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) = Unit
+            override fun onDone(utteranceId: String?) = finish(utteranceId, true)
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) = finish(utteranceId, false)
+            override fun onError(utteranceId: String?, errorCode: Int) = finish(utteranceId, false)
+            override fun onStop(utteranceId: String?, interrupted: Boolean) = finish(utteranceId, false)
+        })
         Log.i(TAG, "TextToSpeech ready (engine ${engine.defaultEngine})")
         _status.value = VoiceStatus.READY
     }
 
     private var lastSpoken: SpokenLine? = null
 
+    /** Utterance id of whatever the engine was last asked to read (a figure's line or a tour narration). */
+    @Volatile private var currentUtterance: String? = null
+
+    /** Narrations waiting for the engine to finish, by utterance id. */
+    private val pending = ConcurrentHashMap<String, CancellableContinuation<Boolean>>()
+
+    private fun finish(utteranceId: String?, completed: Boolean) {
+        val waiting = utteranceId?.let { pending.remove(it) } ?: return
+        if (waiting.isActive) waiting.resume(completed)
+    }
+
+    /**
+     * Reads a narrator text (the guided tour) and suspends until it has been spoken. Returns true when it was read
+     * to the end, false right away when there is no engine or the voice is off, or false when it was interrupted
+     * (voice switched off, a figure started to speak). Cancelling stops the narration.
+     */
+    suspend fun narrate(text: String, utteranceId: String): Boolean {
+        val engine = tts
+        if (engine == null || status.value != VoiceStatus.READY || !enabled.value) return false
+        return suspendCancellableCoroutine { cont ->
+            pending[utteranceId] = cont
+            currentUtterance = utteranceId
+            lastSpoken = null
+            cont.invokeOnCancellation {
+                pending.remove(utteranceId)
+                if (currentUtterance == utteranceId) engine.stop()
+            }
+            if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId) != TextToSpeech.SUCCESS) {
+                finish(utteranceId, false)
+            }
+        }
+    }
+
     private fun say(line: SpokenLine) {
         if (line == lastSpoken) return
         lastSpoken = line
+        currentUtterance = "${line.objectId}-${line.momentIndex}"
         Log.i(TAG, "Speaking ${line.objectId} @${line.momentIndex}: ${line.text}")
-        tts?.speak(line.text, TextToSpeech.QUEUE_FLUSH, null, "${line.objectId}-${line.momentIndex}")
+        tts?.speak(line.text, TextToSpeech.QUEUE_FLUSH, null, currentUtterance)
     }
 
+    /** Stops a figure's line. A running tour narration only stops when the voice is switched off. */
     private fun stop() {
         lastSpoken = null
-        tts?.stop()
+        val narrating = currentUtterance?.let { pending.containsKey(it) } == true
+        if (!narrating || !enabled.value) tts?.stop()
     }
 }

@@ -70,6 +70,7 @@ object PlanStore {
         val q = question.trim()
         if (q.isEmpty()) return
         val app = context.applicationContext
+        NarratorTour.stop("new question")
         askJob?.cancel()
         _status.value = AskStatus.Loading(q)
         askJob = scope.launch {

@@ -48,6 +48,8 @@ import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.TargetEntity
 import com.pico.spatial.ui.foundation.gesture.detectSpatialDragGesture
 import com.pico.spatial.ui.foundation.gesture.detectSpatialTapGesture
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.abs
 import kotlin.math.min
 
@@ -133,11 +135,11 @@ private class DioramaSceneState {
         panel.enabled = true
     }
 
-    /** Highlights the selected primitive and resets all others. */
-    fun applySelection(plan: ScenePlan, selectedId: String?) {
+    /** Highlights the given primitives (the tapped object, or the narrator tour's focus) and resets all others. */
+    fun applySelection(plan: ScenePlan, highlightedIds: Set<String>) {
         val builder = builder ?: return
         plan.objects.forEach { obj ->
-            primitives[obj.id]?.let { builder.setHighlighted(it, obj, obj.id == selectedId) }
+            primitives[obj.id]?.let { builder.setHighlighted(it, obj, obj.id in highlightedIds) }
         }
     }
 
@@ -277,7 +279,10 @@ private fun DioramaScene(plan: ScenePlan) {
     }
     LaunchedEffect(builtRevision) {
         if (builtRevision == 0) return@LaunchedEffect
-        SelectionState.selectedId.collect { id -> scene.applySelection(plan, id) }
+        // A tapped object wins; otherwise the narrator tour's focus objects light up.
+        combine(SelectionState.selectedId, NarratorTour.status) { id, tour -> id?.let(::setOf) ?: tour.highlightIds }
+            .distinctUntilChanged()
+            .collect { ids -> scene.applySelection(plan, ids) }
     }
     LaunchedEffect(builtRevision) {
         if (builtRevision == 0) return@LaunchedEffect

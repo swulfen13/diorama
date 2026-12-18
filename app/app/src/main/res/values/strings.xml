@@ -34,4 +34,7 @@
     <string name="fact_check_title">Fact check</string>
     <string name="sources_list_title">Sources</string>
     <string name="cited_sources">Sources %1$s</string>
+    <string name="play_tour">Play tour</string>
+    <string name="stop_tour">Stop tour</string>
+    <string name="narrator_label">Narrator</string>
 </resources>
