@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.diorama.app.R
+import com.diorama.app.scene.Citations
 import com.diorama.app.scene.ScenePlan
 import com.diorama.app.scene.Speech
 import com.pico.spatial.ui.design.Button
@@ -49,7 +50,7 @@ fun InfoCard(plan: ScenePlan, modifier: Modifier = Modifier) {
                 color = PicoTheme.colorScheme.labelPrimary,
             )
             Text(
-                text = obj.info ?: stringResource(R.string.no_info),
+                text = obj.info?.let { Citations.cite(plan, it, obj.sourceIds) } ?: stringResource(R.string.no_info),
                 style = PicoTheme.typography.bodyMedium,
                 color = PicoTheme.colorScheme.labelSecondary,
             )

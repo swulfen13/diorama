@@ -12,15 +12,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.diorama.app.R
-import com.diorama.app.scene.Moment
+import com.diorama.app.scene.Citations
+import com.diorama.app.scene.ScenePlan
 import com.diorama.app.scene.Timeline
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Slider
 import com.pico.spatial.ui.design.Text
 
-/** Timeline slider for the plan's moments, plus the nearest moment's date, title and text. */
+/** Timeline slider for the plan's moments, plus the nearest moment's date, title and text with source markers. */
 @Composable
-fun TimelinePanel(moments: List<Moment>, modifier: Modifier = Modifier) {
+fun TimelinePanel(plan: ScenePlan, modifier: Modifier = Modifier) {
+    val moments = plan.moments
     if (moments.size < 2) return
     val position by TimelineState.position.collectAsState()
     val index = Timeline.nearestMoment(moments.size, position)
@@ -49,7 +51,7 @@ fun TimelinePanel(moments: List<Moment>, modifier: Modifier = Modifier) {
             color = PicoTheme.colorScheme.labelPrimary,
         )
         Text(
-            text = current.text,
+            text = Citations.cite(plan, current.text, current.sourceIds),
             style = PicoTheme.typography.bodyMedium,
             color = PicoTheme.colorScheme.labelSecondary,
         )

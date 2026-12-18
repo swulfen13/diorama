@@ -23,4 +23,15 @@
     <string name="voice_on">Voice on</string>
     <string name="voice_off">Voice off</string>
     <string name="voice_unavailable">No speech engine on this device, showing text only.</string>
+    <string name="status_established">Established</string>
+    <string name="status_disputed">Disputed</string>
+    <string name="status_theory">Theory</string>
+    <string name="status_legend">Legend</string>
+    <string name="status_established_explained">documented and accepted</string>
+    <string name="status_disputed_explained">sources disagree</string>
+    <string name="status_theory_explained">an explanation, not proven</string>
+    <string name="status_legend_explained">a myth told as fact</string>
+    <string name="fact_check_title">Fact check</string>
+    <string name="sources_list_title">Sources</string>
+    <string name="cited_sources">Sources %1$s</string>
 </resources>
