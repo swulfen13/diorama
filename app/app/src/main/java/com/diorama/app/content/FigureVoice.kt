@@ -60,6 +60,9 @@ object FigureVoice {
     /** User toggle in the main window. Off = text only. */
     val enabled = MutableStateFlow(true)
 
+    /** Loudness of the voices, 0..1 (the console's volume slider); applies at once to a clip that is playing. */
+    val volume = MutableStateFlow(1f)
+
     /** Current line of the selected figure, or null. Shared by the speech bubble and the info card. */
     lateinit var line: StateFlow<SpokenLine?>
         private set
@@ -81,6 +84,8 @@ object FigureVoice {
         }.distinctUntilChanged().stateIn(scope, SharingStarted.Eagerly, null)
 
         tts = TextToSpeech(app) { result -> onInit(result) }
+
+        scope.launch { volume.collect { v -> player?.setVolume(v, v) } }
 
         scope.launch {
             combine(line, enabled, status) { l, on, s -> Triple(l, on, s) }.collect { (l, on, s) ->
@@ -147,10 +152,12 @@ object FigureVoice {
                 if (currentUtterance == utteranceId) silence()
             }
             val started = if (hasClip) playClip(text, utteranceId)
-            else engine?.speak(text, TextToSpeech.QUEUE_FLUSH, null, utteranceId) == TextToSpeech.SUCCESS
+            else engine?.speak(text, TextToSpeech.QUEUE_FLUSH, ttsParams(), utteranceId) == TextToSpeech.SUCCESS
             if (!started) finish(utteranceId, false)
         }
     }
+
+    private fun ttsParams() = android.os.Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume.value) }
 
     private fun hasClip(text: String) = "${VoiceKey.of(text)}.mp3" in clips
 
@@ -174,6 +181,7 @@ object FigureVoice {
                 true
             }
             mp.prepare()
+            mp.setVolume(volume.value, volume.value)
             mp.start()
             player = mp
             playerUtterance = utteranceId
@@ -203,7 +211,7 @@ object FigureVoice {
         Log.i(TAG, "Speaking ${line.objectId} @${line.momentIndex}: ${line.text}")
         val id = currentUtterance ?: return
         if (hasClip(line.text)) playClip(line.text, id)
-        else if (ttsReady) tts?.speak(line.text, TextToSpeech.QUEUE_FLUSH, null, id)
+        else if (ttsReady) tts?.speak(line.text, TextToSpeech.QUEUE_FLUSH, ttsParams(), id)
     }
 
     /** Stops a figure's line. A running tour narration only stops when the voice is switched off. */
