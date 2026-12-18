@@ -109,17 +109,17 @@ object IslandLayout {
     const val CONSOLE_GAP = 0.1f
 
     /** The console sits this far below the ground surface, like a lectern in front of the island. */
-    const val CONSOLE_DROP = 0.16f
+    const val CONSOLE_DROP = 0.05f
 
     /** Tilt of the console (degrees around X): its top leans away so it faces up toward the eyes. */
-    const val CONSOLE_PITCH = -28f
+    const val CONSOLE_PITCH = -35f
 
     /** When the island's front edge is closer than this to the user, the console stands on its own. */
     const val CONSOLE_MIN_CLEARANCE = 0.5f
 
     /** Where the console stands when the island is too big to put it in front (meters ahead / height). */
     const val CONSOLE_NEAR_DISTANCE = 0.55f
-    const val CONSOLE_NEAR_HEIGHT = 1.05f
+    const val CONSOLE_NEAR_HEIGHT = 1.15f
 
     /** Gap (meters) between the island's rim and the info panel's inner edge. */
     const val INFO_GAP = 0.08f
