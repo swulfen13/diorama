@@ -59,6 +59,7 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "iceberg": jagged iceberg with a tall main peak and a lower second peak. Natural [0.062, 0.05, 0.045]. Color = ice (e.g. "#DDEFF6").
 - "steamer": smaller steamer with one red funnel, white deckhouse and two masts, bow to +X. Natural [0.11, 0.04, 0.0162]. Color = hull.
 - "ancient_rider": ancient horseman with bronze cuirass, crested helmet and red cloak, horse faces +X. Natural [0.02, 0.022, 0.007]. Color = tunic.
+- "elephant": war elephant with tusks, red saddle cloth and a mahout on its neck, faces +X. Natural [0.034, 0.03, 0.014]. Color = hide (grey).
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema

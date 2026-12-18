@@ -44,6 +44,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     ICEBERG("iceberg", V3(0.062f, 0.05f, 0.045f), "jagged iceberg with a tall main peak and a lower second peak; color is the ice"),
     STEAMER("steamer", V3(0.11f, 0.04f, 0.0162f), "smaller steamer with one red funnel, white deckhouse and two masts; bow points to +X; color is the hull"),
     ANCIENT_RIDER("ancient_rider", V3(0.02f, 0.022f, 0.007f), "ancient rider on a horse: tunic, bronze cuirass, crested helmet and red cloak; horse faces +X; color is the tunic"),
+    ELEPHANT("elephant", V3(0.034f, 0.03f, 0.014f), "war elephant with tusks, red saddle cloth and a mahout on its neck; faces +X; color is the hide (grey)"),
     ;
 
     companion object {
@@ -128,6 +129,7 @@ object ModelLibrary {
             ModelKind.ICEBERG -> iceberg()
             ModelKind.STEAMER -> steamer()
             ModelKind.ANCIENT_RIDER -> ancientRider()
+            ModelKind.ELEPHANT -> elephant()
         }
     }.parts
 
@@ -819,6 +821,49 @@ object ModelLibrary {
     }
 
     private fun Recipe.ancientRider() = horseman(ancient = true)
+
+    private fun Recipe.elephant() = sculpt {
+        // War elephant facing +X: lofted barrel body, big head with fanned ears, trunk curling down,
+        // ivory tusks, pillar legs, red saddle cloth and a mahout astride the neck.
+        val sections = listOf( // x, half height, half width, center height
+            floatArrayOf(-0.0125f, 0.003f, 0.003f, 0.0165f),
+            floatArrayOf(-0.011f, 0.0058f, 0.0055f, 0.0165f),
+            floatArrayOf(-0.007f, 0.007f, 0.0065f, 0.0165f),
+            floatArrayOf(-0.002f, 0.0072f, 0.0066f, 0.016f),
+            floatArrayOf(0.003f, 0.007f, 0.0064f, 0.0165f),
+            floatArrayOf(0.007f, 0.0058f, 0.0055f, 0.0175f),
+            floatArrayOf(0.009f, 0.003f, 0.003f, 0.0185f),
+        )
+        loftX(sections, PartColor.MAIN)
+        ellipsoid(V3(0.0105f, 0.019f, 0f), V3(0.0042f, 0.0045f, 0.004f), PartColor.MAIN)
+        for (side in listOf(-1f, 1f)) {
+            ellipsoid(V3(0.0088f, 0.0188f, side * 0.0044f), V3(0.0028f, 0.0042f, 0.0007f), PartColor.DARK)
+            ellipsoid(V3(0.0129f, 0.0205f, side * 0.0027f), V3(0.0004f, 0.0004f, 0.0004f), PartColor.BLACK, seg = 6, rings = 4)
+            tube(V3(0.0125f, 0.0138f, side * 0.0016f), V3(0.0157f, 0.0116f, side * 0.0022f), 0.0005f, 0.0002f, PartColor.WHITE)
+        }
+        tube(V3(0.0132f, 0.017f, 0f), V3(0.0148f, 0.011f, 0f), 0.0017f, 0.0011f, PartColor.MAIN, seg = 8)
+        tube(V3(0.0148f, 0.011f, 0f), V3(0.0154f, 0.006f, 0f), 0.0011f, 0.0008f, PartColor.MAIN, seg = 8)
+        tube(V3(0.0154f, 0.006f, 0f), V3(0.016f, 0.0035f, 0f), 0.0008f, 0.0006f, PartColor.MAIN, seg = 8)
+        // Legs: thick pillars with flat feet on the ground; the near foreleg steps forward.
+        for ((x, z) in listOf(0.0065f to 0.0035f, 0.006f to -0.0035f, -0.0085f to 0.0035f, -0.009f to -0.0035f)) {
+            val foot = if (x > 0f && z > 0f) x + 0.0012f else x
+            tube(V3(x, 0.0125f, z), V3(foot, 0.0012f, z), 0.0023f, 0.002f, PartColor.MAIN, seg = 8)
+            tube(V3(foot, 0.0012f, z), V3(foot, 0f, z), 0.0021f, 0.0022f, PartColor.DARK, seg = 8)
+        }
+        tube(V3(-0.0122f, 0.0185f, 0f), V3(-0.0142f, 0.0115f, 0f), 0.0004f, 0.0002f, PartColor.MAIN, seg = 4) // tail
+        // Saddle cloth and a light pad for the mahout.
+        ellipsoid(V3(-0.0025f, 0.0203f, 0f), V3(0.0055f, 0.0031f, 0.0069f), PartColor.RED)
+        // Mahout: tunic, bare arms and legs, dark hair.
+        for (side in listOf(-1f, 1f)) {
+            tube(V3(0.0072f, 0.0236f, side * 0.0008f), V3(0.0084f, 0.0212f, side * 0.0046f), 0.00055f, 0.0005f, PartColor.BUFF)
+            tube(V3(0.0084f, 0.0212f, side * 0.0046f), V3(0.008f, 0.0178f, side * 0.0049f), 0.00045f, 0.0004f, PartColor.SKIN)
+            tube(V3(0.0068f, 0.0268f, side * 0.0012f), V3(0.0088f, 0.025f, side * 0.0014f), 0.0004f, 0.00035f, PartColor.SKIN)
+        }
+        ellipsoid(V3(0.0067f, 0.0254f, 0f), V3(0.0012f, 0.0022f, 0.0014f), PartColor.BUFF)
+        ellipsoid(V3(0.0068f, 0.0288f, 0f), V3(0.001f, 0.0011f, 0.001f), PartColor.SKIN)
+        ellipsoid(V3(0.0064f, 0.0293f, 0f), V3(0.0009f, 0.0006f, 0.0009f), PartColor.BLACK, seg = 6, rings = 4)
+        tube(V3(0.0089f, 0.025f, 0.0014f), V3(0.0105f, 0.0275f, 0.0016f), 0.00012f, 0.0001f, PartColor.DARK_WOOD, seg = 3) // goad
+    }
 
     // ---- Geometry helpers (natural coordinates) ----
 
