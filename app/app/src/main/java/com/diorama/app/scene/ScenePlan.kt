@@ -36,7 +36,7 @@ data class ScenePlan(
         const val MAX_SPEECH_LENGTH = 200
         const val MAX_SPEAKER_LENGTH = 80
         const val MAX_CLAIM_LENGTH = 200
-        const val MAX_NARRATION_LENGTH = 300
+        const val MAX_NARRATION_LENGTH = 900
     }
 }
 
@@ -99,7 +99,7 @@ data class Moment(
     /** Ids of the [PlanSource]s that back [text]. */
     val sourceIds: List<String> = emptyList(),
     /**
-     * Optional narrator text for the guided tour (2-3 sentences, at most [ScenePlan.MAX_NARRATION_LENGTH]
+     * Optional narrator text for the guided tour (a few sentences up to a short documentary paragraph, at most [ScenePlan.MAX_NARRATION_LENGTH]
      * characters). Missing = the tour reads [title] and [text]. See [Tour].
      */
     val narration: String? = null,
