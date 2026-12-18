@@ -40,7 +40,13 @@ Scene plan -> three windows:
   figure's top (visual bounds in owner space) and the scene's front edge z. InfoCard shows the quote + speaker + voice toggle.
 - **Materials:** the runtime releases a local material once no entity uses it (e.g. an object's only color while it is
   highlighted); `SceneBuilder.material/fixedMaterial` recreate released (`!valid`) materials – setting a closed one crashed.
-- **Sources** (`WindowContainer(id = "Sources")`, right of Main): plan title, origin, sources.
+- **Sources** (`WindowContainer(id = "Sources")`, right of Main): plan title, origin, status legend, fact check (`claims`),
+  numbered sources with status chips (`content/FactStatusChip.kt`: four fixed light hues + dark text, label always written).
+- **Fact status** (`scene/FactStatus.kt`): sources have optional `id` and `status`, plan has optional `claims`
+  (`text` ≤200, `status`, `sourceIds`); objects and moments have optional `sourceIds`. Status ids: established (default),
+  disputed, theory, legend – unknown = parser error; duplicate source ids or `sourceIds` naming a missing source = error.
+  `Citations` numbers sources 1..n in plan order; InfoCard and TimelinePanel append markers like "[1][3]" (`Citations.cite`).
+  Keep in sync with `../proxy/src/prompt.ts`.
 Diorama and Sources open on launch via `LocalSpatialNavigator`.
 
 ## Why this structure
