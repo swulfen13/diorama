@@ -31,6 +31,7 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     CITY_WALL("city_wall", V3(0.12f, 0.032f, 0.02f), "stretch of city wall: sloping stone base, battlements, a wooden gate between two towers; front faces +Z; color is the stone"),
     TOWN("town", V3(0.07f, 0.0335f, 0.06f), "ancient town: flat-roofed mudbrick houses around a palace with a red-columned porch facing +Z; color is the house walls"),
     TENT("tent", V3(0.016f, 0.012f, 0.016f), "ridge tent with poles and an open door flap at +X; color is the canvas"),
+    GALLEY("galley", V3(0.09f, 0.055f, 0.024f), "ancient oared warship with a single square sail, bronze ram and painted eyes; bow points to +X; color is the hull"),
     ;
 
     companion object {
@@ -101,6 +102,7 @@ object ModelLibrary {
             ModelKind.CITY_WALL -> cityWall()
             ModelKind.TOWN -> town()
             ModelKind.TENT -> tent()
+            ModelKind.GALLEY -> galley()
         }
     }.parts
 
@@ -472,6 +474,39 @@ object ModelLibrary {
         listOf(-0.0074f, 0.0074f).forEach { x -> rod(V3(x, 0f, 0f), V3(x, 0.0118f, 0f), 0.0003f, PartColor.DARK_WOOD) }
         rod(V3(-0.0074f, 0.0118f, 0f), V3(-0.0078f, 0f, -0.0076f), 0.00012f, PartColor.WHITE)
         rod(V3(0.0074f, 0.0118f, 0f), V3(0.0078f, 0f, 0.0076f), 0.00012f, PartColor.WHITE)
+    }
+
+    private fun Recipe.galley() {
+        // Long, low hull with a bronze ram at the bow (+X) and a curled stern post; oars along both sides.
+        val outline = mirrored(
+            listOf(-0.04f to 0.003f, -0.034f to 0.0055f, -0.02f to 0.0065f, 0.012f to 0.0065f, 0.03f to 0.0045f),
+            tip = 0.041f,
+        )
+        val hull = listOf(
+            ring(outline, y = 0f, sx = 0.9f, sz = 0.4f),
+            ring(outline, y = 0.004f, sx = 0.97f, sz = 0.85f),
+            ring(outline, y = 0.0072f, sx = 1f, sz = 1f),
+        )
+        mesh(loft(hull, capBottom = true, capTop = false), PartColor.MAIN)
+        mesh(cap(ring(outline, y = 0.0065f, sx = 0.97f, sz = 0.9f), up = true), PartColor.DECK)
+        rod(V3(0.036f, 0.0016f, 0f), V3(0.045f, 0.0012f, 0f), 0.0009f, PartColor.BRONZE) // ram
+        rod(V3(-0.039f, 0.006f, 0f), V3(-0.043f, 0.012f, 0f), 0.0011f, PartColor.MAIN) // stern post, curling forward
+        rod(V3(-0.043f, 0.012f, 0f), V3(-0.04f, 0.018f, 0f), 0.0009f, PartColor.MAIN)
+        listOf(-1f, 1f).forEach { side ->
+            sphere(0.031f, 0.0052f, side * 0.0046f, 0.0024f, 0.0018f, 0.0008f, PartColor.WHITE) // painted eye
+            sphere(0.0312f, 0.0052f, side * 0.0049f, 0.001f, 0.001f, 0.0005f, PartColor.BLACK)
+            var x = -0.025f
+            while (x <= 0.023f) {
+                rod(V3(x, 0.0068f, side * 0.0062f), V3(x - 0.004f, 0.0004f, side * 0.0112f), 0.0003f, PartColor.WOOD)
+                x += 0.006f
+            }
+            rod(V3(-0.035f, 0.0085f, side * 0.0052f), V3(-0.041f, 0.0006f, side * 0.0092f), 0.0005f, PartColor.DARK_WOOD) // steering oar
+        }
+        // Single mast with a square sail across the hull under its yard.
+        rod(V3(0f, 0.0065f, 0f), V3(0f, 0.0545f, 0f), 0.0007f, PartColor.DARK_WOOD)
+        rod(V3(0.0006f, 0.0505f, -0.0112f), V3(0.0006f, 0.0505f, 0.0112f), 0.0005f, PartColor.WOOD)
+        mesh(quad(V3(0.0012f, 0.024f, -0.0105f), V3(0.0012f, 0.0498f, -0.0105f), V3(0.0012f, 0.0498f, 0.0105f), V3(0.0012f, 0.024f, 0.0105f)), PartColor.SAIL)
+        mesh(quad(V3(0.0014f, 0.033f, -0.0105f), V3(0.0014f, 0.038f, -0.0105f), V3(0.0014f, 0.038f, 0.0105f), V3(0.0014f, 0.033f, 0.0105f)), PartColor.RED)
     }
 
     // ---- Geometry helpers (natural coordinates) ----
