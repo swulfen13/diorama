@@ -37,6 +37,7 @@ NARRATORS = {
     "titanic": ("bm_fable", 0.5, 0.4),
     "hannibal": ("bm_george", 0.55, 0.4),
     "apollo11": ("af_heart", 0.5, 0.4),
+    "endurance": ("bf_emma", 0.5, 0.4),
 }
 CAST = {
     "austerlitz": {
@@ -95,6 +96,18 @@ CAST = {
         "eagle_low": ("am_michael", 0.45, 0.45),
         "armstrong": ("am_michael", 0.45, 0.45),
         "aldrin": ("am_adam", 0.55, 0.4),
+    },
+    "endurance": {
+        "endurance": ("bm_george", 0.6, 0.4),
+        "shackleton": ("bm_george", 0.55, 0.4),
+        "cross_1": ("bm_george", 0.5, 0.4),
+        "yelcho": ("bm_george", 0.8, 0.3),
+        "station_1": ("am_michael", 0.8, 0.3),
+        "wreck": ("af_heart", 0.75, 0.35),
+        "crean": ("am_fenrir", 0.8, 0.3),
+        "hurley": ("am_puck", 0.75, 0.35),
+        "wild": ("bm_daniel", 0.65, 0.35),
+        "caird": ("bm_lewis", 0.6, 0.4),
     },
 }
 DEFAULT_FIGURE = ("am_michael", 0.6, 0.4)
