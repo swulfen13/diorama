@@ -72,7 +72,17 @@ object BundledPlans {
         names = listOf("apollo", "moon landing", "landing on the moon", "neil armstrong"),
     )
 
-    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII, TROY, TITANIC, HANNIBAL, APOLLO_11)
+    val ENDURANCE = BundledPlan(
+        asset = "scenes/endurance.json",
+        keywords = listOf(
+            "endurance", "shackleton", "antarctic", "antarctica", "south pole", "polar", "weddell", "weddell sea",
+            "pack ice", "elephant island", "james caird", "south georgia", "worsley", "crean", "hurley", "yelcho",
+            "1914", "1915", "1916", "expedition", "explorer", "explorers",
+        ),
+        names = listOf("endurance", "shackleton"),
+    )
+
+    val ALL = listOf(AUSTERLITZ, MARY_CELESTE, POMPEII, TROY, TITANIC, HANNIBAL, APOLLO_11, ENDURANCE)
     val DEFAULT = AUSTERLITZ
 }
 

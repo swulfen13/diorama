@@ -66,6 +66,13 @@ class PlanMatcherTest {
     }
 
     @Test
+    fun enduranceQuestionsPickEndurance() {
+        listOf("What happened to Shackleton's Endurance?", "How did the men survive on Elephant Island?", "Tell me about the Antarctic expedition of 1914")
+            .forEach { assertEquals(it, BundledPlans.ENDURANCE, PlanMatcher.bestMatch(it)) }
+        assertEquals(BundledPlans.ENDURANCE, PlanMatcher.curatedMatch("What happened to Shackleton's Endurance?"))
+    }
+
+    @Test
     fun unknownOrEmptyQuestionFallsBackToDefault() {
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("The history of chocolate"))
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch(""))

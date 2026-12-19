@@ -50,6 +50,7 @@ fun QuestionPanel(modifier: Modifier = Modifier) {
         stringResource(R.string.suggestion_titanic),
         stringResource(R.string.suggestion_hannibal),
         stringResource(R.string.suggestion_apollo),
+        stringResource(R.string.suggestion_endurance),
     )
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
