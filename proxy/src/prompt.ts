@@ -70,6 +70,8 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "spacecraft": Apollo command and service module (Columbia) in space, lying along X, capsule cone at +X. Natural [0.027, 0.0096, 0.013]. Color = capsule.
 - "crater": moon crater, raised rim around a darker floor with boulders. Natural [0.054, 0.0067, 0.054]. Color = rim.
 - "capsule": Apollo capsule floating after splashdown with flotation collar and orange raft. Natural [0.018, 0.0095, 0.013]. Color = capsule.
+- "polar_ship": wooden three-masted polar ship with a funnel (like Endurance), sails furled, bow to +X. Natural [0.116, 0.062, 0.026]. Color = hull (black).
+- "crushed_ship": the polar ship crushed by ice, down by the bow, masts broken. Natural [0.104, 0.051, 0.026]. Color = hull.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema

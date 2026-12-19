@@ -55,6 +55,8 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     SPACECRAFT("spacecraft", V3(0.027f, 0.0096f, 0.013f), "Apollo command and service module (Columbia) in space, lying along X with the cone-shaped capsule at +X; color is the capsule"),
     CRATER("crater", V3(0.054f, 0.0067f, 0.054f), "moon crater: raised grey rim around a darker floor, with boulders; color is the rim"),
     CAPSULE("capsule", V3(0.018f, 0.0095f, 0.013f), "Apollo capsule floating after splashdown, with flotation collar and an orange raft; color is the capsule"),
+    CRUSHED_SHIP("crushed_ship", V3(0.104f, 0.051f, 0.026f), "the polar ship crushed by ice: down by the bow, sinking, fore and main masts broken; color is the hull"),
+    POLAR_SHIP("polar_ship", V3(0.116f, 0.062f, 0.026f), "wooden three-masted polar ship with a funnel (like Endurance), sails furled; bow points to +X; color is the hull (black)"),
     ;
 
     companion object {
@@ -150,6 +152,8 @@ object ModelLibrary {
             ModelKind.SPACECRAFT -> spacecraft()
             ModelKind.CAPSULE -> capsule()
             ModelKind.CRATER -> crater()
+            ModelKind.POLAR_SHIP -> polarShip()
+            ModelKind.CRUSHED_SHIP -> crushedShip()
         }
     }.parts
 
@@ -752,6 +756,19 @@ object ModelLibrary {
             rods += (V3(0.0684f, 0.036f, 0f) to V3(0.0684f, 0.0385f, 0f)) to (0.0017f to PartColor.DARK_WOOD) // crow's nest
             rods += (V3(-0.076f, 0.016f, 0f) to V3(-0.078f, 0.047f, 0f)) to (0.0006f to PartColor.DARK_WOOD)
         }
+        tiltAndPlace(solids, rods, angle, pivotX, keepFrom, keepTo, sink)
+    }
+
+    /**
+     * Tilts a ship built from [solids] (color, triangles, own normals) and [rods] by [angle] degrees about
+     * [pivotX] (positive: bow down), keeps only [keepFrom]..[keepTo] along X, sinks it by [sink], drops what
+     * is under water and centers it on X.
+     */
+    private fun Recipe.tiltAndPlace(
+        solids: List<Triple<PartColor, List<V3>, Boolean>>,
+        rods: List<Pair<Pair<V3, V3>, Pair<Float, PartColor>>>,
+        angle: Float, pivotX: Float, keepFrom: Float, keepTo: Float, sink: Float,
+    ) {
         // Tilt, cut and sink, then drop what is under water and center on X.
         val a = Math.toRadians(-angle.toDouble())
         val c = cos(a).toFloat(); val s = sin(a).toFloat()
@@ -1066,6 +1083,57 @@ object ModelLibrary {
             ellipsoid(V3(-0.012f, 0.0055f, -0.0155f), V3(0.0012f, 0.001f, 0.0011f), PartColor.DARK, seg = 6, rings = 4)
         }
     }
+
+    /**
+     * Wooden polar ship (like Endurance), bow toward +X: black hull, deckhouse with three lifeboats, funnel,
+     * square-rigged foremast with furled sails, main and mizzen with gaffs. [crushed]: down by the bow,
+     * sunk deeper, the fore and main masts broken.
+     */
+    private fun Recipe.polarShip(crushed: Boolean = false) {
+        val solids = mutableListOf<Triple<PartColor, List<V3>, Boolean>>()
+        val rods = mutableListOf<Pair<Pair<V3, V3>, Pair<Float, PartColor>>>()
+        val outline = mirrored(
+            listOf(-0.05f to 0.004f, -0.047f to 0.0068f, -0.038f to 0.0083f, 0.015f to 0.0085f, 0.035f to 0.0068f, 0.048f to 0.0028f),
+            tip = 0.054f,
+        )
+        solids += Triple(PartColor.MAIN, loft(listOf(ring(outline, 0f, 0.95f, 0.75f), ring(outline, 0.004f, 0.99f, 0.95f), ring(outline, 0.009f, 1f, 1f)), true, false), false)
+        solids += Triple(PartColor.DECK, cap(ring(outline, 0.009f, 1f, 1f), up = true), false)
+        solids += Triple(PartColor.WOOD, cuboid(-0.03f, 0.009f, 0f, 0.018f, 0.005f, 0.011f) + cuboid(0.037f, 0.009f, 0f, 0.012f, 0.0025f, 0.0095f), true)
+        solids += Triple(PartColor.WHITE, listOf(-1f, 1f).flatMap { side -> cuboid(-0.03f, 0.014f, side * 0.0035f, 0.008f, 0.0015f, 0.0025f) } +
+            cuboid(-0.012f, 0.009f, 0.0058f, 0.007f, 0.0015f, 0.0022f), true)
+        rods += (V3(-0.012f, 0.009f, 0f) to V3(-0.0125f, 0.022f, 0f)) to (0.0018f to PartColor.BUFF)
+        rods += (V3(-0.0125f, 0.022f, 0f) to V3(-0.0126f, 0.024f, 0f)) to (0.0019f to PartColor.BLACK)
+        val wood = PartColor.DARK_WOOD
+        val foreTop = if (crushed) 0.03f else 0.062f
+        val mainTop = if (crushed) 0.035f else 0.058f
+        rods += (V3(0.026f, 0.009f, 0f) to V3(0.026f, foreTop, 0f)) to (0.0005f to wood)
+        rods += (V3(0f, 0.009f, 0f) to V3(0f, mainTop, 0f)) to (0.0005f to wood)
+        rods += (V3(-0.024f, 0.009f, 0f) to V3(-0.024f, 0.05f, 0f)) to (0.00045f to wood)
+        if (!crushed) rods += (V3(0.049f, 0.0105f, 0f) to V3(0.064f, 0.016f, 0f)) to (0.0005f to wood) // bowsprit
+        // Yards with furled sails on the foremast (below the break when crushed).
+        val sails = mutableListOf<V3>()
+        listOf(0.025f to 0.026f, 0.035f to 0.022f, 0.044f to 0.017f, 0.052f to 0.012f).filter { it.first < foreTop - 0.002f }.forEach { (y, len) ->
+            rods += (V3(0.026f, y, -len / 2) to V3(0.026f, y, len / 2)) to (0.0003f to wood)
+            sails += cuboid(0.026f, y - 0.0013f, 0f, 0.0014f, 0.0012f, len * 0.9f)
+        }
+        solids += Triple(PartColor.SAIL, sails, true)
+        rods += (V3(0f, 0.03f, 0f) to V3(-0.014f, 0.034f, 0f)) to (0.0003f to wood) // gaffs
+        rods += (V3(-0.024f, 0.028f, 0f) to V3(-0.038f, 0.032f, 0f)) to (0.0003f to wood)
+        rods += (V3(-0.024f, 0.016f, 0f) to V3(-0.044f, 0.015f, 0f)) to (0.0003f to wood) // boom
+        if (crushed) {
+            // Broken topmasts hanging down the side, a yard across the deck.
+            rods += (V3(0.026f, foreTop, 0f) to V3(0.04f, 0.012f, 0.009f)) to (0.0004f to wood)
+            rods += (V3(0f, mainTop, 0f) to V3(-0.012f, 0.014f, -0.009f)) to (0.0004f to wood)
+        } else {
+            rods += (V3(0.064f, 0.016f, 0f) to V3(0.026f, foreTop, 0f)) to (0.00015f to PartColor.BLACK) // stays
+            rods += (V3(0.026f, foreTop, 0f) to V3(0f, mainTop, 0f)) to (0.00015f to PartColor.BLACK)
+            rods += (V3(0f, mainTop, 0f) to V3(-0.024f, 0.05f, 0f)) to (0.00015f to PartColor.BLACK)
+        }
+        if (crushed) tiltAndPlace(solids, rods, 9f, 0.01f, -1f, 1f, 0.004f)
+        else tiltAndPlace(solids, rods, 0f, 0f, -1f, 1f, 0f)
+    }
+
+    private fun Recipe.crushedShip() = polarShip(crushed = true)
 
     // ---- Geometry helpers (natural coordinates) ----
 
