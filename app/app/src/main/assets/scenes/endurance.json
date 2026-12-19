@@ -1,0 +1,1323 @@
+{
+  "version": 1,
+  "title": "Endurance: Trapped in the Ice",
+  "summary": "Shackleton's Endurance expedition, 1914-1916: the ship crushed by the ice, the boat journey and the rescue of all 28 men - and the wreck found in 2022.",
+  "origin": "Hand-written example plan (miniature models, people enlarged, distances not to scale; South Georgia, the Weddell Sea and Elephant Island share one island). People speak imagined lines based on the expedition accounts. Light and sky are a mood for each moment.",
+  "ground": {
+    "color": "#2E4A5C"
+  },
+  "objects": [
+    {
+      "id": "south_georgia",
+      "label": "South Georgia",
+      "model": "mountain",
+      "size": [
+        0.09,
+        0.06,
+        0.07
+      ],
+      "position": [
+        0.1,
+        -0.09
+      ],
+      "color": "#6E6A66",
+      "info": "South Georgia, a mountainous island in the South Atlantic, home of the whaling stations. Its interior had never been crossed.",
+      "sourceIds": [
+        "wiki_exp",
+        "south"
+      ]
+    },
+    {
+      "id": "station_1",
+      "label": "Whaling station",
+      "model": "house",
+      "size": [
+        0.016,
+        0.013,
+        0.014
+      ],
+      "position": [
+        0.115,
+        -0.03
+      ],
+      "color": "#C9B8A0",
+      "group": "station",
+      "info": "The whaling stations of South Georgia: Endurance left from Grytviken in December 1914; Stromness, on the same coast, is where Shackleton walked in 17 months later. The words of the station manager here are imagined, after later accounts.",
+      "speaker": "The manager of Stromness whaling station (imagined, after later accounts)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Who the devil are you?",
+        null
+      ],
+      "sourceIds": [
+        "south",
+        "wiki_exp"
+      ]
+    },
+    {
+      "id": "station_2",
+      "label": "Whaling station",
+      "model": "house",
+      "size": [
+        0.014,
+        0.012,
+        0.013
+      ],
+      "position": [
+        0.096,
+        -0.034
+      ],
+      "color": "#B9A890",
+      "group": "station",
+      "info": "Norwegian whalers worked here all year. They knew the seas around the island better than anyone.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "iceberg",
+      "label": "Iceberg",
+      "model": "iceberg",
+      "size": [
+        0.03,
+        0.025,
+        0.022
+      ],
+      "position": [
+        0.0,
+        0.07
+      ],
+      "color": "#DCEEF5",
+      "info": "Whalers warned Shackleton that the ice in the Weddell Sea was unusually far north that season.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "endurance",
+      "label": "Endurance",
+      "model": "polar_ship",
+      "size": [
+        0.116,
+        0.062,
+        0.026
+      ],
+      "position": [
+        0.04,
+        0.0
+      ],
+      "rotationY": 180,
+      "color": "#1E1E22",
+      "info": "Endurance: a three-masted wooden ship, built in Norway and strengthened for ice. 28 men and 69 sled dogs on board. Shackleton's words here are imagined.",
+      "speaker": "Ernest Shackleton (imagined)",
+      "speech": [
+        "Difficulties are just things to overcome, after all.",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "wiki_ship",
+        "south"
+      ]
+    },
+    {
+      "id": "endurance_crushed",
+      "label": "Endurance crushed by the ice",
+      "model": "crushed_ship",
+      "size": [
+        0.104,
+        0.051,
+        0.026
+      ],
+      "position": [
+        -0.06,
+        -0.06
+      ],
+      "rotationY": 180,
+      "color": "#1E1E22",
+      "info": "The pressure of the ice bent and broke the timbers. On 27 October 1915 the men left the ship; on 21 November she sank.",
+      "sourceIds": [
+        "south",
+        "wiki_ship"
+      ]
+    },
+    {
+      "id": "wreck",
+      "label": "The wreck, found in 2022",
+      "model": "ship_wreck",
+      "size": [
+        0.106,
+        0.047,
+        0.026
+      ],
+      "position": [
+        -0.06,
+        -0.06
+      ],
+      "rotationY": 180,
+      "color": "#2B2B2B",
+      "info": "Found on 5 March 2022 at about 3,008 m depth in the Weddell Sea by the Endurance22 expedition, remarkably intact, ENDURANCE still readable on the stern. Her words here are imagined.",
+      "speaker": "A member of the Endurance22 expedition (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "There she is. Endurance. Almost exactly where Worsley said she sank."
+      ],
+      "sourceIds": [
+        "endurance22"
+      ]
+    },
+    {
+      "id": "floe_a",
+      "label": "Pack ice",
+      "model": "ice_floe",
+      "size": [
+        0.1,
+        0.01,
+        0.07
+      ],
+      "position": [
+        -0.06,
+        -0.06
+      ],
+      "color": "#CFE3EC",
+      "group": "ice",
+      "info": "The pack ice of the Weddell Sea. Endurance was frozen in on 19 January 1915 and drifted with the ice for ten months.",
+      "sourceIds": [
+        "south",
+        "wiki_exp"
+      ]
+    },
+    {
+      "id": "floe_b",
+      "label": "Pack ice",
+      "model": "ice_floe",
+      "size": [
+        0.06,
+        0.008,
+        0.045
+      ],
+      "position": [
+        -0.1,
+        0.02
+      ],
+      "color": "#D6E8F0",
+      "group": "ice",
+      "info": "Floes pushed against each other and piled up into pressure ridges several metres high.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "floe_c",
+      "label": "Pack ice",
+      "model": "ice_floe",
+      "size": [
+        0.05,
+        0.007,
+        0.035
+      ],
+      "position": [
+        0.0,
+        -0.1
+      ],
+      "color": "#D6E8F0",
+      "group": "ice",
+      "info": "Floes pushed against each other and piled up into pressure ridges several metres high.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "crean",
+      "label": "Tom Crean",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.03,
+        -0.035
+      ],
+      "elevation": 0.004,
+      "color": "#3C3C46",
+      "info": "Tom Crean, an Irish sailor who had already been to Antarctica twice with Scott. Tough and cheerful. His words here are imagined.",
+      "speaker": "Tom Crean (imagined)",
+      "speech": [
+        null,
+        "Football on the ice, boys! Mind the hole by the bow.",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "wiki_exp"
+      ]
+    },
+    {
+      "id": "ball",
+      "label": "Football",
+      "shape": "sphere",
+      "size": [
+        0.002,
+        0.002,
+        0.002
+      ],
+      "position": [
+        -0.037,
+        -0.03
+      ],
+      "elevation": 0.004,
+      "color": "#F2F2F0",
+      "info": "The men played football on the ice to keep fit and cheerful during the long months of drifting.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "hurley",
+      "label": "Frank Hurley",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.098,
+        -0.035
+      ],
+      "elevation": 0.004,
+      "color": "#5A4632",
+      "info": "Frank Hurley, the expedition photographer. His glass-plate photographs and film made the story famous. His words here are imagined.",
+      "speaker": "Frank Hurley, photographer (imagined)",
+      "speech": [
+        null,
+        "Hold still - this photograph will be seen all over the world one day.",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "wiki_exp"
+      ]
+    },
+    {
+      "id": "shackleton",
+      "label": "Ernest Shackleton",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.025,
+        -0.04
+      ],
+      "elevation": 0.004,
+      "color": "#4A3B2E",
+      "info": "Ernest Shackleton, 40, leader of the expedition. Crew accounts report him saying 'She's gone, boys' when the ship sank; the exact wording varies.",
+      "speaker": "Ernest Shackleton (imagined, after crew accounts)",
+      "speech": [
+        null,
+        null,
+        "She's gone, boys.",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "south",
+        "wiki_exp"
+      ]
+    },
+    {
+      "id": "boat_1",
+      "label": "Lifeboat",
+      "model": "rowboat",
+      "size": [
+        0.024,
+        0.0052,
+        0.0096
+      ],
+      "position": [
+        -0.092,
+        -0.04
+      ],
+      "elevation": 0.004,
+      "color": "#8B6A47",
+      "group": "boats",
+      "info": "Three lifeboats were dragged off the ship: the James Caird, the Dudley Docker and the Stancomb Wills, named after sponsors.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "boat_2",
+      "label": "Lifeboat",
+      "model": "rowboat",
+      "size": [
+        0.024,
+        0.0052,
+        0.0096
+      ],
+      "position": [
+        -0.04,
+        -0.085
+      ],
+      "elevation": 0.004,
+      "color": "#7A5C3E",
+      "group": "boats",
+      "info": "The men tried to haul the boats across the ice towards land, but the rough ice made it almost impossible.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "boat_3",
+      "label": "Lifeboat",
+      "model": "rowboat",
+      "size": [
+        0.024,
+        0.0052,
+        0.0096
+      ],
+      "position": [
+        -0.075,
+        -0.088
+      ],
+      "elevation": 0.004,
+      "color": "#8B6A47",
+      "group": "boats",
+      "info": "Three boats for 28 men: the boats would later carry them to Elephant Island.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "tent_1",
+      "label": "Patience Camp",
+      "model": "tent",
+      "size": [
+        0.014,
+        0.011,
+        0.014
+      ],
+      "position": [
+        -0.075,
+        -0.06
+      ],
+      "elevation": 0.004,
+      "color": "#D9CDB0",
+      "group": "camp",
+      "info": "First Ocean Camp, then Patience Camp: thin tents on a drifting floe. The men lived on seals and penguins.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "tent_2",
+      "label": "Patience Camp",
+      "model": "tent",
+      "size": [
+        0.014,
+        0.011,
+        0.014
+      ],
+      "position": [
+        -0.055,
+        -0.07
+      ],
+      "elevation": 0.004,
+      "color": "#CDBF9F",
+      "group": "camp",
+      "info": "The dogs had to be shot when food ran short.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "crack",
+      "label": "The crack",
+      "shape": "box",
+      "size": [
+        0.03,
+        0.0006,
+        0.0015
+      ],
+      "position": [
+        -0.065,
+        -0.045
+      ],
+      "elevation": 0.004,
+      "color": "#14222C",
+      "info": "One night the floe split under a tent. A man fell into the sea in his sleeping bag; Shackleton pulled him out just before the crack closed again.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "seal",
+      "label": "Seal",
+      "shape": "sphere",
+      "size": [
+        0.008,
+        0.004,
+        0.004
+      ],
+      "position": [
+        -0.105,
+        0.02
+      ],
+      "elevation": 0.004,
+      "color": "#5C5650",
+      "info": "Seals and penguins were almost the only food. Seal blubber also fuelled the stoves.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "elephant_island",
+      "label": "Elephant Island",
+      "model": "mountain",
+      "size": [
+        0.06,
+        0.04,
+        0.05
+      ],
+      "position": [
+        -0.095,
+        0.095
+      ],
+      "color": "#5E5A56",
+      "info": "Elephant Island: rocky, icy and far from any shipping route. The first solid ground in almost 500 days.",
+      "sourceIds": [
+        "south",
+        "wiki_exp"
+      ]
+    },
+    {
+      "id": "wild",
+      "label": "Frank Wild",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.06,
+        0.075
+      ],
+      "color": "#3A4A5A",
+      "info": "Frank Wild, second-in-command. He led the 22 men left on Elephant Island for more than four months. His words here are imagined, after the accounts.",
+      "speaker": "Frank Wild (imagined, after the accounts)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        "Solid ground. I never thought rock could feel so good.",
+        null,
+        null,
+        "All safe, all well!"
+      ],
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "hut",
+      "label": "Hut of upturned boats",
+      "shape": "box",
+      "size": [
+        0.018,
+        0.005,
+        0.008
+      ],
+      "position": [
+        -0.078,
+        0.066
+      ],
+      "color": "#6B4F36",
+      "info": "The two remaining boats, turned upside down on low stone walls, became the hut where 22 men waited.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "open_1",
+      "label": "Boats at sea",
+      "model": "sailboat",
+      "size": [
+        0.026,
+        0.021,
+        0.0156
+      ],
+      "position": [
+        -0.04,
+        0.04
+      ],
+      "color": "#8B6A47",
+      "group": "open_boats",
+      "info": "About a week in open boats through ice and freezing sea, soaked and without sleep.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "open_2",
+      "label": "Boats at sea",
+      "model": "sailboat",
+      "size": [
+        0.026,
+        0.021,
+        0.0156
+      ],
+      "position": [
+        -0.02,
+        0.058
+      ],
+      "color": "#7A5C3E",
+      "group": "open_boats",
+      "info": "About a week in open boats through ice and freezing sea, soaked and without sleep.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "open_3",
+      "label": "Boats at sea",
+      "model": "sailboat",
+      "size": [
+        0.026,
+        0.021,
+        0.0156
+      ],
+      "position": [
+        -0.055,
+        0.022
+      ],
+      "color": "#8B6A47",
+      "group": "open_boats",
+      "info": "About a week in open boats through ice and freezing sea, soaked and without sleep.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "caird",
+      "label": "James Caird",
+      "model": "sailboat",
+      "size": [
+        0.03,
+        0.024,
+        0.018
+      ],
+      "position": [
+        0.06,
+        0.03
+      ],
+      "color": "#8B6A47",
+      "info": "The James Caird, just under 7 m long, with a makeshift deck of canvas. Navigator Frank Worsley found South Georgia with only four sights of the sun. His words here are imagined.",
+      "speaker": "Frank Worsley, captain and navigator (imagined)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Four sights of the sun in sixteen days. If I'm a few miles off, we miss the island and sail into nothing.",
+        null,
+        null
+      ],
+      "sourceIds": [
+        "caird",
+        "worsley"
+      ]
+    },
+    {
+      "id": "wave",
+      "label": "The giant wave",
+      "model": "wave",
+      "size": [
+        0.088,
+        0.05,
+        0.04
+      ],
+      "position": [
+        0.0,
+        0.03
+      ],
+      "color": "#3B5A6B",
+      "info": "Shackleton thought he saw a clearing sky - then realised it was the white crest of an enormous wave. They survived it and bailed for their lives.",
+      "sourceIds": [
+        "south",
+        "caird"
+      ]
+    },
+    {
+      "id": "cross_1",
+      "label": "Shackleton, Worsley and Crean",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        0.085,
+        -0.058
+      ],
+      "elevation": 0.003,
+      "color": "#4A3B2E",
+      "group": "crossing",
+      "info": "About 36 hours across unmapped mountains and glaciers, with a rope, an ice axe and screws in their boots. Shackleton's words here are imagined, after the accounts.",
+      "speaker": "Ernest Shackleton (imagined, after the accounts)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "My name is Shackleton.",
+        null
+      ],
+      "sourceIds": [
+        "south",
+        "worsley"
+      ]
+    },
+    {
+      "id": "cross_2",
+      "label": "Shackleton, Worsley and Crean",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        0.075,
+        -0.054
+      ],
+      "elevation": 0.002,
+      "color": "#3C3C46",
+      "group": "crossing",
+      "info": "At one point the three slid down a mountainside together, sitting on a coiled rope.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "cross_3",
+      "label": "Shackleton, Worsley and Crean",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        0.066,
+        -0.05
+      ],
+      "color": "#5A4A3A",
+      "group": "crossing",
+      "info": "Three other men stayed behind with the boat on the far side of the island and were picked up later.",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "id": "yelcho",
+      "label": "Yelcho",
+      "model": "steamer",
+      "size": [
+        0.055,
+        0.02,
+        0.0081
+      ],
+      "position": [
+        -0.02,
+        0.1
+      ],
+      "rotationY": 180,
+      "color": "#3A3A3A",
+      "info": "The small Chilean steam tug Yelcho, under Captain Luis Pardo, reached Elephant Island on 30 August 1916 - Shackleton's fourth attempt. His words here are imagined, after the accounts.",
+      "speaker": "Ernest Shackleton (imagined, after the accounts)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Are you all well?"
+      ],
+      "sourceIds": [
+        "south",
+        "wiki_exp"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "south",
+      "title": "Ernest Shackleton, South (1919)",
+      "detail": "Shackleton's own account of the expedition - Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/5199",
+      "status": "established"
+    },
+    {
+      "id": "worsley",
+      "title": "Frank Worsley",
+      "detail": "Wikipedia: the navigator and his book Shackleton's Boat Journey",
+      "url": "https://en.wikipedia.org/wiki/Frank_Worsley"
+    },
+    {
+      "id": "wiki_exp",
+      "title": "Imperial Trans-Antarctic Expedition",
+      "detail": "Wikipedia: crew, timeline, rescue",
+      "url": "https://en.wikipedia.org/wiki/Imperial_Trans-Antarctic_Expedition"
+    },
+    {
+      "id": "wiki_ship",
+      "title": "Endurance (1912 ship)",
+      "detail": "Wikipedia: the ship, her loss and the wreck",
+      "url": "https://en.wikipedia.org/wiki/Endurance_(1912_ship)"
+    },
+    {
+      "id": "caird",
+      "title": "Voyage of the James Caird",
+      "detail": "Wikipedia: the boat journey to South Georgia",
+      "url": "https://en.wikipedia.org/wiki/Voyage_of_the_James_Caird"
+    },
+    {
+      "id": "endurance22",
+      "title": "Endurance22 expedition",
+      "detail": "Falklands Maritime Heritage Trust: discovery of the wreck, March 2022",
+      "url": "https://endurance22.org/",
+      "status": "established"
+    }
+  ],
+  "moments": [
+    {
+      "date": "5 December 1914",
+      "title": "The plan",
+      "ambience": "day",
+      "text": "Endurance leaves South Georgia with 28 men to cross Antarctica on foot.",
+      "narration": "December 1914. While war breaks out in Europe, a ship called Endurance sails south from the island of South Georgia. On board are 28 men led by the explorer Ernest Shackleton. Their goal: the first crossing of the entire Antarctic continent on foot, from one coast to the other. The South Pole has already been reached by Amundsen and Scott. Shackleton wants the last great prize of Antarctic exploration. He never even reaches the continent.",
+      "focus": [
+        "endurance",
+        "station"
+      ],
+      "sourceIds": [
+        "south",
+        "wiki_exp"
+      ],
+      "changes": {
+        "endurance_crushed": {
+          "visible": false
+        },
+        "wreck": {
+          "visible": false
+        },
+        "floe_a": {
+          "visible": false
+        },
+        "floe_b": {
+          "visible": false
+        },
+        "floe_c": {
+          "visible": false
+        },
+        "crean": {
+          "visible": false
+        },
+        "ball": {
+          "visible": false
+        },
+        "hurley": {
+          "visible": false
+        },
+        "shackleton": {
+          "visible": false
+        },
+        "boat_1": {
+          "visible": false
+        },
+        "boat_2": {
+          "visible": false
+        },
+        "boat_3": {
+          "visible": false
+        },
+        "tent_1": {
+          "visible": false
+        },
+        "tent_2": {
+          "visible": false
+        },
+        "crack": {
+          "visible": false
+        },
+        "seal": {
+          "visible": false
+        },
+        "elephant_island": {
+          "visible": false
+        },
+        "wild": {
+          "visible": false
+        },
+        "hut": {
+          "visible": false
+        },
+        "open_1": {
+          "visible": false
+        },
+        "open_2": {
+          "visible": false
+        },
+        "open_3": {
+          "visible": false
+        },
+        "caird": {
+          "visible": false
+        },
+        "wave": {
+          "visible": false
+        },
+        "cross_1": {
+          "visible": false
+        },
+        "cross_2": {
+          "visible": false
+        },
+        "cross_3": {
+          "visible": false
+        },
+        "yelcho": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "date": "January - October 1915",
+      "title": "Frozen in",
+      "ambience": "night",
+      "text": "The ice closes around the ship in the Weddell Sea. Ten months of drifting, football and polar night.",
+      "narration": "In January 1915, in the Weddell Sea, the ice closes around the ship - 'like an almond in a bar of chocolate', as one of the crew described it. Endurance is stuck, only about a hundred miles from the coast. For ten months, the ship drifts with the ice. The men play football on the frozen sea, train the dogs and survive the long polar night, when the sun does not rise for months.",
+      "focus": [
+        "endurance",
+        "crean",
+        "hurley"
+      ],
+      "sourceIds": [
+        "south",
+        "wiki_ship"
+      ],
+      "changes": {
+        "station_1": {
+          "visible": false
+        },
+        "station_2": {
+          "visible": false
+        },
+        "iceberg": {
+          "visible": false
+        },
+        "endurance": {
+          "offset": [
+            -0.1,
+            -0.06
+          ]
+        },
+        "floe_a": {
+          "visible": true
+        },
+        "floe_b": {
+          "visible": true
+        },
+        "floe_c": {
+          "visible": true
+        },
+        "crean": {
+          "visible": true
+        },
+        "ball": {
+          "visible": true
+        },
+        "hurley": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "October - November 1915",
+      "title": "The ice wins",
+      "ambience": "dusk",
+      "text": "The ice crushes the ship. The men camp on the ice with three boats. On 21 November Endurance sinks.",
+      "narration": "In spring, the pressure of the ice grows. Huge floes push against the hull. The ship's timbers bend and crack. In October 1915, Shackleton gives the order to abandon ship. The men set up a camp on the ice and save what they can: food, tents, Hurley's best photographs - and three lifeboats. On 21 November, Endurance finally disappears beneath the ice. Shackleton simply says: 'She's gone, boys.'",
+      "focus": [
+        "endurance_crushed",
+        "shackleton",
+        "boats"
+      ],
+      "sourceIds": [
+        "south",
+        "wiki_ship"
+      ],
+      "changes": {
+        "endurance": {
+          "visible": false
+        },
+        "endurance_crushed": {
+          "visible": true
+        },
+        "crean": {
+          "visible": false
+        },
+        "ball": {
+          "visible": false
+        },
+        "hurley": {
+          "visible": false
+        },
+        "shackleton": {
+          "visible": true
+        },
+        "boat_1": {
+          "visible": true
+        },
+        "boat_2": {
+          "visible": true
+        },
+        "boat_3": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "November 1915 - April 1916",
+      "title": "Living on a floe",
+      "ambience": "fog",
+      "text": "Months on a drifting floe, living on seals. One night the ice cracks under a tent.",
+      "narration": "For months, the men live on a slowly drifting piece of ice, eating seals and penguins. The dogs eventually have to be shot - there is not enough food. One night the floe cracks right under a tent, and a man falls into the sea in his sleeping bag. Shackleton pulls him out just before the crack closes again. In April 1916, the ice begins to break up. It is time for the boats.",
+      "focus": [
+        "camp",
+        "crack",
+        "seal"
+      ],
+      "sourceIds": [
+        "south"
+      ],
+      "changes": {
+        "endurance_crushed": {
+          "visible": false
+        },
+        "shackleton": {
+          "offset": [
+            -0.01,
+            -0.012
+          ]
+        },
+        "tent_1": {
+          "visible": true
+        },
+        "tent_2": {
+          "visible": true
+        },
+        "crack": {
+          "visible": true
+        },
+        "seal": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "9-15 April 1916",
+      "title": "Elephant Island",
+      "ambience": "storm",
+      "text": "A week in three open boats, then Elephant Island - the first solid ground in almost 500 days.",
+      "narration": "In three open boats, the men sail and row for about a week through freezing seas, soaked and without sleep. Finally they land on Elephant Island - the first solid ground they have stood on in almost 500 days. But the island is far from any shipping route. Nobody will ever look for them here. So Shackleton makes a decision that sounds like madness: he will take one small boat and sail for help.",
+      "focus": [
+        "open_boats",
+        "elephant_island",
+        "wild"
+      ],
+      "sourceIds": [
+        "south",
+        "wiki_exp"
+      ],
+      "changes": {
+        "floe_a": {
+          "visible": false
+        },
+        "floe_b": {
+          "visible": false
+        },
+        "floe_c": {
+          "visible": false
+        },
+        "shackleton": {
+          "visible": false
+        },
+        "boat_1": {
+          "visible": false
+        },
+        "boat_2": {
+          "visible": false
+        },
+        "boat_3": {
+          "visible": false
+        },
+        "tent_1": {
+          "visible": false
+        },
+        "tent_2": {
+          "visible": false
+        },
+        "crack": {
+          "visible": false
+        },
+        "seal": {
+          "visible": false
+        },
+        "elephant_island": {
+          "visible": true
+        },
+        "wild": {
+          "visible": true
+        },
+        "open_1": {
+          "visible": true
+        },
+        "open_2": {
+          "visible": true
+        },
+        "open_3": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "24 April - 10 May 1916",
+      "title": "The James Caird",
+      "ambience": "storm",
+      "text": "Six men in a seven-metre boat cross about 1,300 km of the Southern Ocean to South Georgia.",
+      "narration": "The boat is called the James Caird, just under seven metres long. Shackleton, Worsley, Crean and three others set out across about 1,300 kilometres of the Southern Ocean, some of the most dangerous water on Earth, heading for South Georgia. They bail water day and night and chip ice off the boat so it doesn't capsize. Worsley navigates with a sextant, able to see the sun only four times in the whole voyage. One night Shackleton sees what he thinks is a clearing sky - then realises it is the top of a gigantic wave. After about 16 days, they see the cliffs of South Georgia.",
+      "focus": [
+        "caird",
+        "wave"
+      ],
+      "sourceIds": [
+        "caird",
+        "worsley",
+        "south"
+      ],
+      "changes": {
+        "hut": {
+          "visible": true
+        },
+        "open_1": {
+          "visible": false
+        },
+        "open_2": {
+          "visible": false
+        },
+        "open_3": {
+          "visible": false
+        },
+        "caird": {
+          "visible": true
+        },
+        "wave": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "19-20 May 1916",
+      "title": "Across the mountains",
+      "ambience": "day",
+      "text": "Shackleton, Worsley and Crean cross South Georgia in about 36 hours and walk into Stromness.",
+      "narration": "They land - but on the uninhabited side of the island. The whaling stations are on the other side, behind mountains and glaciers that nobody has ever crossed. Shackleton, Worsley and Crean set off with a rope, an ice axe and screws in their boots for grip. In about 36 hours without rest, they cross the island, at one point sliding down a mountainside together on a coiled rope. On 20 May 1916, three ragged, bearded men walk into the Stromness whaling station. The manager doesn't recognise them.",
+      "focus": [
+        "crossing",
+        "station",
+        "south_georgia"
+      ],
+      "sourceIds": [
+        "south",
+        "worsley"
+      ],
+      "changes": {
+        "station_1": {
+          "visible": true
+        },
+        "station_2": {
+          "visible": true
+        },
+        "caird": {
+          "offset": [
+            0.01,
+            -0.07
+          ]
+        },
+        "wave": {
+          "visible": false
+        },
+        "cross_1": {
+          "visible": true
+        },
+        "cross_2": {
+          "visible": true
+        },
+        "cross_3": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "30 August 1916 - March 2022",
+      "title": "All saved, and found again",
+      "ambience": "dusk",
+      "text": "The Yelcho reaches Elephant Island: all 28 men survive. In 2022 the wreck is found, 3,000 m deep.",
+      "narration": "Shackleton tries three times to reach Elephant Island, but the ice stops him. On the fourth attempt, with the small Chilean steam tug Yelcho, he gets through. On 30 August 1916, he calls out across the water to the men waiting on the beach. Every single one of the 22 is alive. All 28 men of the expedition survive. And Endurance? In March 2022, an expedition found her more than 3,000 metres deep in the Weddell Sea - astonishingly well preserved, her name still readable on the stern.",
+      "focus": [
+        "yelcho",
+        "wild",
+        "wreck"
+      ],
+      "sourceIds": [
+        "south",
+        "endurance22"
+      ],
+      "changes": {
+        "station_1": {
+          "visible": false
+        },
+        "station_2": {
+          "visible": false
+        },
+        "wreck": {
+          "visible": true
+        },
+        "caird": {
+          "visible": false
+        },
+        "cross_1": {
+          "visible": false
+        },
+        "cross_2": {
+          "visible": false
+        },
+        "cross_3": {
+          "visible": false
+        },
+        "yelcho": {
+          "visible": true
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "text": "Endurance left South Georgia in December 1914 with 28 men.",
+      "status": "established",
+      "sourceIds": [
+        "south",
+        "wiki_exp"
+      ]
+    },
+    {
+      "text": "The ship was trapped in the Weddell Sea ice in January 1915.",
+      "status": "established",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "text": "Endurance sank on 21 November 1915.",
+      "status": "established",
+      "sourceIds": [
+        "south",
+        "wiki_ship"
+      ]
+    },
+    {
+      "text": "The James Caird sailed about 800 nautical miles (about 1,300 km) in about 16 days.",
+      "status": "established",
+      "sourceIds": [
+        "caird",
+        "worsley"
+      ]
+    },
+    {
+      "text": "Shackleton, Worsley and Crean crossed South Georgia in about 36 hours.",
+      "status": "established",
+      "sourceIds": [
+        "south"
+      ]
+    },
+    {
+      "text": "All 28 men of the Endurance party survived (three men of the separate Ross Sea party died).",
+      "status": "established",
+      "sourceIds": [
+        "wiki_exp"
+      ]
+    },
+    {
+      "text": "The wreck was found in March 2022 at about 3,008 m depth.",
+      "status": "established",
+      "sourceIds": [
+        "endurance22"
+      ]
+    },
+    {
+      "text": "Shackleton recruited with the newspaper ad 'Men wanted for hazardous journey'.",
+      "status": "legend",
+      "sourceIds": [
+        "wiki_exp"
+      ]
+    },
+    {
+      "text": "'She's gone, boys' were Shackleton's exact words.",
+      "status": "disputed",
+      "sourceIds": [
+        "south"
+      ]
+    }
+  ]
+}
