@@ -72,6 +72,10 @@ Set "model" to one of these kinds. The model is stretched to "size" (keep roughl
 - "capsule": Apollo capsule floating after splashdown with flotation collar and orange raft. Natural [0.018, 0.0095, 0.013]. Color = capsule.
 - "polar_ship": wooden three-masted polar ship with a funnel (like Endurance), sails furled, bow to +X. Natural [0.116, 0.062, 0.026]. Color = hull (black).
 - "crushed_ship": the polar ship crushed by ice, down by the bow, masts broken. Natural [0.104, 0.051, 0.026]. Color = hull.
+- "ship_wreck": wreck of the wooden polar ship upright on the seabed, masts broken. Natural [0.106, 0.047, 0.026]. Color = hull.
+- "ice_floe": flat floe of sea ice with an irregular edge and a pressure ridge. Natural [0.104, 0.0101, 0.072]. Color = ice.
+- "wave": giant breaking ocean wave rolling toward +X with a foaming crest. Natural [0.088, 0.05, 0.04]. Color = water.
+- "sailboat": small open lifeboat with a short mast and a lug sail, bow to +X. Natural [0.03, 0.024, 0.018]. Color = hull.
 Use "rotationY" to turn a model (e.g. 180 makes a ship sail to -X, 90 or -90 turns a regiment's front sideways). "elevation" cannot change over time: to move something onto a hill, use a second object on the hill that becomes visible while the first one disappears.
 
 # Schema

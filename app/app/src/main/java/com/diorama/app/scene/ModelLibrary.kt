@@ -55,8 +55,12 @@ enum class ModelKind(val id: String, val natural: V3, val description: String) {
     SPACECRAFT("spacecraft", V3(0.027f, 0.0096f, 0.013f), "Apollo command and service module (Columbia) in space, lying along X with the cone-shaped capsule at +X; color is the capsule"),
     CRATER("crater", V3(0.054f, 0.0067f, 0.054f), "moon crater: raised grey rim around a darker floor, with boulders; color is the rim"),
     CAPSULE("capsule", V3(0.018f, 0.0095f, 0.013f), "Apollo capsule floating after splashdown, with flotation collar and an orange raft; color is the capsule"),
+    SHIP_WRECK("ship_wreck", V3(0.106f, 0.047f, 0.026f), "wreck of the wooden polar ship upright on the seabed, masts broken; color is the hull"),
     CRUSHED_SHIP("crushed_ship", V3(0.104f, 0.051f, 0.026f), "the polar ship crushed by ice: down by the bow, sinking, fore and main masts broken; color is the hull"),
     POLAR_SHIP("polar_ship", V3(0.116f, 0.062f, 0.026f), "wooden three-masted polar ship with a funnel (like Endurance), sails furled; bow points to +X; color is the hull (black)"),
+    WAVE("wave", V3(0.088f, 0.05f, 0.04f), "giant breaking ocean wave rolling toward +X, with a white foaming crest; color is the water"),
+    SAILBOAT("sailboat", V3(0.03f, 0.024f, 0.018f), "small open lifeboat with a short mast and a lug sail, bow to +X; color is the hull"),
+    ICE_FLOE("ice_floe", V3(0.104f, 0.0101f, 0.072f), "flat floe of sea ice with an irregular edge and a jagged pressure ridge; color is the ice"),
     ;
 
     companion object {
@@ -154,6 +158,10 @@ object ModelLibrary {
             ModelKind.CRATER -> crater()
             ModelKind.POLAR_SHIP -> polarShip()
             ModelKind.CRUSHED_SHIP -> crushedShip()
+            ModelKind.SHIP_WRECK -> shipWreck()
+            ModelKind.ICE_FLOE -> iceFloe()
+            ModelKind.WAVE -> wave()
+            ModelKind.SAILBOAT -> sailboat()
         }
     }.parts
 
@@ -1087,9 +1095,9 @@ object ModelLibrary {
     /**
      * Wooden polar ship (like Endurance), bow toward +X: black hull, deckhouse with three lifeboats, funnel,
      * square-rigged foremast with furled sails, main and mizzen with gaffs. [crushed]: down by the bow,
-     * sunk deeper, the fore and main masts broken.
+     * sunk deeper, the fore and main masts broken. [wreck]: broken the same way but upright on the seabed.
      */
-    private fun Recipe.polarShip(crushed: Boolean = false) {
+    private fun Recipe.polarShip(crushed: Boolean = false, wreck: Boolean = false) {
         val solids = mutableListOf<Triple<PartColor, List<V3>, Boolean>>()
         val rods = mutableListOf<Pair<Pair<V3, V3>, Pair<Float, PartColor>>>()
         val outline = mirrored(
@@ -1129,11 +1137,69 @@ object ModelLibrary {
             rods += (V3(0.026f, foreTop, 0f) to V3(0f, mainTop, 0f)) to (0.00015f to PartColor.BLACK)
             rods += (V3(0f, mainTop, 0f) to V3(-0.024f, 0.05f, 0f)) to (0.00015f to PartColor.BLACK)
         }
-        if (crushed) tiltAndPlace(solids, rods, 9f, 0.01f, -1f, 1f, 0.004f)
+        if (wreck) tiltAndPlace(solids, rods, 0f, 0f, -1f, 1f, 0.003f)
+        else if (crushed) tiltAndPlace(solids, rods, 9f, 0.01f, -1f, 1f, 0.004f)
         else tiltAndPlace(solids, rods, 0f, 0f, -1f, 1f, 0f)
     }
 
     private fun Recipe.crushedShip() = polarShip(crushed = true)
+
+    private fun Recipe.shipWreck() = polarShip(crushed = true, wreck = true)
+
+    private fun Recipe.iceFloe() {
+        // Flat slab of sea ice with an irregular edge, a pale top and a jagged pressure ridge across it.
+        val edge = listOf(blob(0f, 0.046f, 0.032f, 0.4f, wobble = 0.12f, n = 18), blob(0.004f, 0.045f, 0.031f, 0.4f, wobble = 0.12f, n = 18))
+        mesh(loft(edge, false, false), PartColor.MAIN)
+        mesh(cap(edge.last(), up = true), PartColor.LIGHT)
+        sculpt {
+            for (k in 0 until 7) {
+                val x = -0.03f + k * 0.009f
+                val z = -0.012f + 0.004f * sin(k * 1.9f)
+                val h = 0.0045f + 0.002f * cos(k * 2.7f)
+                tube(V3(x, 0.0035f, z), V3(x + 0.002f, 0.0035f + h, z + 0.001f), 0.0026f, 0.0004f, PartColor.ICE, seg = 3)
+            }
+        }
+    }
+
+    private fun Recipe.wave() {
+        // Giant breaking wave travelling toward +X: a steep face rising to a curling lip with white foam,
+        // extruded along Z and highest in the middle.
+        val profile = listOf(-0.04f to 0f, -0.024f to 0.006f, -0.008f to 0.018f, 0.004f to 0.034f, 0.012f to 0.046f,
+            0.02f to 0.05f, 0.028f to 0.047f, 0.033f to 0.04f, 0.03f to 0.036f, 0.036f to 0.02f, 0.04f to 0f)
+        val n = 8
+        fun at(i: Int, j: Int): V3 {
+            val t = j / n.toFloat()
+            val z = -0.02f + 0.04f * t
+            val k = 0.55f + 0.45f * sin(PI.toFloat() * t)
+            val (x, y) = profile[i]
+            return V3(x + 0.004f * sin(t * 5f), y * k, z)
+        }
+        val water = mutableListOf<V3>()
+        val foam = mutableListOf<V3>()
+        for (i in 0 until profile.size - 1) for (j in 0 until n) {
+            val out = if (i in 4..7) foam else water
+            out += at(i, j); out += at(i + 1, j); out += at(i + 1, j + 1)
+            out += at(i, j); out += at(i + 1, j + 1); out += at(i, j + 1)
+        }
+        for (j in listOf(0, n)) for (i in 1 until profile.size - 1) {
+            water += at(0, j); water += at(i, j); water += at(i + 1, j)
+        }
+        mesh(water, PartColor.MAIN)
+        mesh(foam, PartColor.WHITE)
+        sculpt { ellipsoid(V3(0.026f, 0.0055f, 0f), V3(0.012f, 0.0055f, 0.016f), PartColor.LIGHT, seg = 10, rings = 6) }
+    }
+
+    private fun Recipe.sailboat() {
+        // The open lifeboat with a short mast, a small lug sail and a canvas cover over the bow.
+        rowboat()
+        rod(V3(0.003f, 0.0045f, 0f), V3(0.003f, 0.024f, 0f), 0.0004f, PartColor.WOOD)
+        sculpt {
+            block(0.007f, 0.0055f, 0f, 0.012f, 0.0008f, 0.009f, PartColor.SAIL)
+            for (side in listOf(-1f, 1f)) {
+                tube(V3(0.0032f, 0.0225f, side * 0.0002f), V3(0.0032f, 0.008f, side * 0.0002f), 0.0065f, 0.0085f, PartColor.SAIL, seg = 3)
+            }
+        }
+    }
 
     // ---- Geometry helpers (natural coordinates) ----
 
