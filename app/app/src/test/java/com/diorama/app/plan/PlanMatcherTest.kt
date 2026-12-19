@@ -59,8 +59,15 @@ class PlanMatcherTest {
     }
 
     @Test
+    fun apolloQuestionsPickApollo() {
+        listOf("Show me the first moon landing", "The moon landing in 1969", "What did Armstrong and Aldrin do on the Moon?")
+            .forEach { assertEquals(it, BundledPlans.APOLLO_11, PlanMatcher.bestMatch(it)) }
+        assertEquals(BundledPlans.APOLLO_11, PlanMatcher.curatedMatch("Show me the first moon landing"))
+    }
+
+    @Test
     fun unknownOrEmptyQuestionFallsBackToDefault() {
-        assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("The moon landing in 1969"))
+        assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("The history of chocolate"))
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch(""))
         assertEquals(BundledPlans.DEFAULT, PlanMatcher.bestMatch("   ?!  "))
     }
