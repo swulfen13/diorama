@@ -36,6 +36,7 @@ NARRATORS = {
     "troy": ("bm_george", 0.5, 0.4),
     "titanic": ("bm_fable", 0.5, 0.4),
     "hannibal": ("bm_george", 0.55, 0.4),
+    "apollo11": ("af_heart", 0.5, 0.4),
 }
 CAST = {
     "austerlitz": {
@@ -84,6 +85,16 @@ CAST = {
         "guide": ("bm_lewis", 0.7, 0.35),
         "soldier_1": ("am_puck", 0.8, 0.3),
         "roman_scout": ("am_michael", 0.9, 0.3),
+    },
+    "apollo11": {
+        "saturn_v": ("bm_lewis", 0.6, 0.4),
+        "columbia": ("bm_lewis", 0.55, 0.4),
+        "bales": ("am_puck", 0.75, 0.3),
+        "capcom": ("am_fenrir", 0.7, 0.3),
+        "eagle_high": ("am_michael", 0.5, 0.4),
+        "eagle_low": ("am_michael", 0.45, 0.45),
+        "armstrong": ("am_michael", 0.45, 0.45),
+        "aldrin": ("am_adam", 0.55, 0.4),
     },
 }
 DEFAULT_FIGURE = ("am_michael", 0.6, 0.4)
