@@ -31,7 +31,10 @@ Scene plan -> three windows:
   SpatialUI `TextField`, *Build diorama*, suggestion `ButtonChip`s, loading/offline note), timeline, info card.
 - **Questions → plans** (`plan/`): `PlanRepository.answer` POSTs `{"question"}` to the proxy (`BuildConfig.PROXY_URL`) and
   validates the reply with `ScenePlanParser`; on any error, or without a proxy, `PlanMatcher` picks the bundled plan whose
-  keywords match best (`BundledPlans`, default Austerlitz). Proxy code: `../proxy/` (Cloudflare Worker).
+  keywords match best (`BundledPlans`, default Austerlitz). A question naming a curated tour (`BundledPlan.names`: troy, titanic,
+  hannibal, apollo/moon landing, endurance/shackleton) opens that plan before the proxy is asked (`PlanMatcher.curatedMatch`,
+  `PlanOrigin.CURATED`). Tours are written as small Python scripts on top of a plan builder and saved as JSON; the voices come from
+  `../tools/voice/generate_voices.py` (narrator and cast per plan). Proxy code: `../proxy/` (Cloudflare Worker).
 - **Figures speak** (`scene/Speech.kt`, `content/FigureVoice.kt`): optional per-object `speaker` + `speech` (array aligned
   with `moments`, null/"" = silent, ≤200 chars, not more entries than moments). `Speech.lineAt(plan, resolved, id, t)` (pure,
   unit-tested) = line at the nearest moment, null while the object is hidden. `FigureVoice` (started in `SpatialApplication`)
