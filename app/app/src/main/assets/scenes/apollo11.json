@@ -1,0 +1,1182 @@
+{
+  "version": 1,
+  "title": "Apollo 11: 25 Seconds of Fuel",
+  "summary": "The first moon landing, 16-24 July 1969: launch, the 1202 alarms, the landing with almost no fuel, the moonwalk and the trip home.",
+  "origin": "Hand-written example plan (miniature models, astronauts enlarged, distances not to scale; Earth and Moon share one island). Lines marked 'recorded words' are from the mission audio, re-voiced; others are imagined. Light and sky are a mood for each moment.",
+  "ground": {
+    "color": "#8D8C88"
+  },
+  "objects": [
+    {
+      "id": "florida",
+      "label": "Kennedy Space Center, Florida",
+      "shape": "box",
+      "size": [
+        0.085,
+        0.002,
+        0.1
+      ],
+      "position": [
+        -0.095,
+        -0.02
+      ],
+      "color": "#A7B37C",
+      "info": "Launch Complex 39A at the Kennedy Space Center on Merritt Island, Florida. The area was then called Cape Kennedy.",
+      "sourceIds": [
+        "nasa",
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "saturn_v",
+      "label": "Saturn V",
+      "model": "saturn_v",
+      "size": [
+        0.016,
+        0.12,
+        0.016
+      ],
+      "position": [
+        -0.105,
+        -0.04
+      ],
+      "elevation": 0.014,
+      "color": "#F2F2F0",
+      "info": "The Saturn V: about 110 m tall and almost 3,000 tons at launch. Its five first-stage engines burned for under three minutes. The words of Michael Collins here are imagined.",
+      "speaker": "Michael Collins, command module pilot (imagined)",
+      "speech": [
+        "We're riding on top of seven and a half million pounds of thrust. You feel it in your teeth.",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "nasa",
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "liftoff",
+      "label": "Liftoff",
+      "model": "fire",
+      "size": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "position": [
+        -0.105,
+        -0.04
+      ],
+      "color": "#E6E1D8",
+      "info": "Liftoff at 9:32 a.m. local time, 16 July 1969. The sound reached the spectators seconds after they saw the flame.",
+      "sourceIds": [
+        "nasa"
+      ]
+    },
+    {
+      "id": "tower",
+      "label": "Launch tower",
+      "shape": "box",
+      "size": [
+        0.007,
+        0.115,
+        0.007
+      ],
+      "position": [
+        -0.088,
+        -0.056
+      ],
+      "color": "#B5452F",
+      "info": "The launch umbilical tower. The crew walked across a swing arm at the top into the capsule hours before launch.",
+      "sourceIds": [
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "crowd_1",
+      "label": "Spectators",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.07,
+        0.0
+      ],
+      "color": "#C0504D",
+      "group": "crowd",
+      "info": "Around a million people watched from the beaches and roads around Cape Kennedy.",
+      "sourceIds": [
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "crowd_2",
+      "label": "Spectators",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.061,
+        0.014
+      ],
+      "color": "#4F81BD",
+      "group": "crowd",
+      "info": "Around a million people watched from the beaches and roads around Cape Kennedy.",
+      "sourceIds": [
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "houston",
+      "label": "Mission Control, Houston",
+      "shape": "box",
+      "size": [
+        0.07,
+        0.002,
+        0.06
+      ],
+      "position": [
+        -0.1,
+        0.035
+      ],
+      "color": "#4A4F57",
+      "group": "mission_control",
+      "info": "The Mission Operations Control Room in Houston, Texas. Flight controllers watched every system of the spacecraft in real time.",
+      "sourceIds": [
+        "nasa",
+        "alsj"
+      ]
+    },
+    {
+      "id": "consoles",
+      "label": "Consoles",
+      "shape": "box",
+      "size": [
+        0.034,
+        0.008,
+        0.008
+      ],
+      "position": [
+        -0.1,
+        0.022
+      ],
+      "color": "#6B7680",
+      "group": "mission_control",
+      "info": "Rows of consoles, one for each specialist: guidance, flight dynamics, electrical, communications.",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "bales",
+      "label": "Steve Bales, guidance officer",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.115,
+        0.04
+      ],
+      "color": "#F2F2F0",
+      "group": "mission_control",
+      "info": "Steve Bales, 26, guidance officer. With Jack Garman's help he decided within seconds that the alarms were safe to ignore. His words here are imagined, based on his call.",
+      "speaker": "Steve Bales, guidance officer (imagined, based on his call)",
+      "speech": [
+        null,
+        null,
+        "We're go on that alarm.",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "alsj",
+        "agc"
+      ]
+    },
+    {
+      "id": "capcom",
+      "label": "Charlie Duke, CAPCOM",
+      "model": "person",
+      "size": [
+        0.0062,
+        0.0125,
+        0.0033
+      ],
+      "position": [
+        -0.088,
+        0.052
+      ],
+      "color": "#DDE4EA",
+      "group": "mission_control",
+      "info": "Astronaut Charlie Duke was CAPCOM, the only person in Mission Control who spoke to the crew.",
+      "speaker": "Charlie Duke, CAPCOM (recorded words)",
+      "speech": [
+        null,
+        null,
+        null,
+        "Thirty seconds.",
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "ocean",
+      "label": "Pacific Ocean",
+      "model": "pond",
+      "size": [
+        0.09,
+        0.002,
+        0.07
+      ],
+      "position": [
+        -0.09,
+        0.07
+      ],
+      "color": "#2F6E9A",
+      "info": "Splashdown in the Pacific, south-west of Hawaii. The recovery ship USS Hornet was waiting nearby.",
+      "sourceIds": [
+        "nasa"
+      ]
+    },
+    {
+      "id": "capsule",
+      "label": "Columbia after splashdown",
+      "model": "capsule",
+      "size": [
+        0.018,
+        0.0095,
+        0.013
+      ],
+      "position": [
+        -0.092,
+        0.068
+      ],
+      "elevation": 0.002,
+      "color": "#B8BCC0",
+      "info": "Columbia floats upright on its bags. Divers handed the crew biological isolation suits before they left the capsule.",
+      "sourceIds": [
+        "nasa",
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "earth",
+      "label": "Earth",
+      "shape": "sphere",
+      "size": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "position": [
+        -0.09,
+        -0.09
+      ],
+      "elevation": 0.1,
+      "color": "#3A7BD5",
+      "info": "Earth, about 384,000 km away. From the Moon it hangs in a black sky and never rises or sets for someone standing at the landing site.",
+      "sourceIds": [
+        "nasa"
+      ]
+    },
+    {
+      "id": "columbia",
+      "label": "Columbia",
+      "model": "spacecraft",
+      "size": [
+        0.027,
+        0.0096,
+        0.013
+      ],
+      "position": [
+        -0.02,
+        -0.04
+      ],
+      "elevation": 0.08,
+      "color": "#C8CCD0",
+      "info": "Columbia, the command module that brought the crew home. From 20 July Michael Collins orbited the Moon in it alone. His words here are imagined.",
+      "speaker": "Michael Collins, command module pilot (imagined)",
+      "speech": [
+        null,
+        "Behind the Moon, there's nobody. Not Houston, not Neil, not Buzz. Just me and the stars.",
+        null,
+        null,
+        null,
+        null,
+        "If they didn't come up, I'd have to go home by myself. I didn't want to be that guy.",
+        null
+      ],
+      "sourceIds": [
+        "nasa",
+        "collins"
+      ]
+    },
+    {
+      "id": "crater_1",
+      "label": "West crater",
+      "model": "crater",
+      "size": [
+        0.054,
+        0.0067,
+        0.054
+      ],
+      "position": [
+        0.085,
+        -0.06
+      ],
+      "color": "#7E7D79",
+      "info": "The computer was steering Eagle towards a crater about the size of a football field, surrounded by boulders - later identified as West crater.",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "crater_2",
+      "label": "Crater",
+      "model": "crater",
+      "size": [
+        0.035,
+        0.005,
+        0.035
+      ],
+      "position": [
+        0.0,
+        -0.085
+      ],
+      "color": "#83827E",
+      "info": "The Sea of Tranquility: a flat plain of old lava, chosen because it looked smooth from orbit.",
+      "sourceIds": [
+        "nasa"
+      ]
+    },
+    {
+      "id": "boulder_1",
+      "label": "Boulder field",
+      "shape": "sphere",
+      "size": [
+        0.007,
+        0.005,
+        0.006
+      ],
+      "position": [
+        0.06,
+        -0.022
+      ],
+      "color": "#6F6E6A",
+      "group": "boulders",
+      "info": "Boulders 'the size of cars' around the crater - one reason Armstrong took over.",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "boulder_2",
+      "label": "Boulder field",
+      "shape": "sphere",
+      "size": [
+        0.006,
+        0.004,
+        0.005
+      ],
+      "position": [
+        0.075,
+        -0.012
+      ],
+      "color": "#73726E",
+      "group": "boulders",
+      "info": "Boulders 'the size of cars' around the crater - one reason Armstrong took over.",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "eagle_high",
+      "label": "Eagle descending",
+      "model": "lunar_module",
+      "size": [
+        0.02,
+        0.0188,
+        0.02
+      ],
+      "position": [
+        0.085,
+        -0.06
+      ],
+      "elevation": 0.06,
+      "color": "#D5D7DA",
+      "info": "Eagle in powered descent. Program alarms 1202 and 1201: the computer was overloaded and dropped less important jobs, but kept flying the ship.",
+      "speaker": "Neil Armstrong (recorded words)",
+      "speech": [
+        null,
+        null,
+        "Program alarm. It's a 1202.",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "alsj",
+        "agc"
+      ]
+    },
+    {
+      "id": "eagle_low",
+      "label": "Eagle landing",
+      "model": "lunar_module",
+      "size": [
+        0.02,
+        0.0188,
+        0.02
+      ],
+      "position": [
+        0.045,
+        0.0
+      ],
+      "elevation": 0.012,
+      "color": "#D5D7DA",
+      "info": "Armstrong flew Eagle by hand past the boulders, looking for a flat spot, while Aldrin called out height and speed.",
+      "speaker": "Neil Armstrong (recorded words)",
+      "speech": [
+        null,
+        null,
+        null,
+        "Houston, Tranquility Base here. The Eagle has landed.",
+        null,
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "dust",
+      "label": "Blowing dust",
+      "model": "fire",
+      "size": [
+        0.016,
+        0.012,
+        0.016
+      ],
+      "position": [
+        0.045,
+        0.0
+      ],
+      "color": "#B8B4AC",
+      "info": "In the last metres the engine blew moon dust sideways, hiding the ground. A blue light showed contact; the engine was switched off.",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "eagle",
+      "label": "Eagle",
+      "model": "lunar_module",
+      "size": [
+        0.02,
+        0.0188,
+        0.02
+      ],
+      "position": [
+        0.035,
+        0.02
+      ],
+      "color": "#D5D7DA",
+      "info": "Eagle at Tranquility Base. A plaque on the leg by the ladder reads: 'We came in peace for all mankind.'",
+      "sourceIds": [
+        "nasa",
+        "alsj"
+      ]
+    },
+    {
+      "id": "descent_stage",
+      "label": "Eagle's descent stage",
+      "model": "lm_descent",
+      "size": [
+        0.02,
+        0.0105,
+        0.02
+      ],
+      "position": [
+        0.035,
+        0.02
+      ],
+      "color": "#D5D7DA",
+      "info": "The descent stage served as the launch pad and is still there, with the plaque. Lunar Reconnaissance Orbiter photos show it and the astronauts' tracks.",
+      "sourceIds": [
+        "lro",
+        "alsj"
+      ]
+    },
+    {
+      "id": "ascent_stage",
+      "label": "Eagle lifts off",
+      "model": "lm_ascent",
+      "size": [
+        0.013,
+        0.0083,
+        0.0097
+      ],
+      "position": [
+        0.035,
+        0.02
+      ],
+      "elevation": 0.035,
+      "color": "#D5D7DA",
+      "info": "One engine, no backup. A broken circuit breaker - the switch to arm that engine - was pushed in with a felt-tip pen. Liftoff came after 21.5 hours on the Moon.",
+      "sourceIds": [
+        "alsj",
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "armstrong",
+      "label": "Neil Armstrong",
+      "model": "astronaut",
+      "size": [
+        0.008,
+        0.0158,
+        0.0062
+      ],
+      "position": [
+        0.052,
+        0.03
+      ],
+      "color": "#F2F2F0",
+      "info": "Neil Armstrong, 38, commander. He later insisted he said 'one small step for a man' - the 'a' cannot be heard on the recording.",
+      "speaker": "Neil Armstrong (recorded words)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        "That's one small step for man, one giant leap for mankind.",
+        null,
+        null,
+        null
+      ],
+      "sourceIds": [
+        "alsj",
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "aldrin",
+      "label": "Buzz Aldrin",
+      "model": "astronaut",
+      "size": [
+        0.008,
+        0.0158,
+        0.0062
+      ],
+      "position": [
+        0.022,
+        0.045
+      ],
+      "color": "#F2F2F0",
+      "info": "Buzz Aldrin, 39, lunar module pilot, followed about twenty minutes later. Most photos of an astronaut on the Moon show Aldrin - Armstrong had the camera.",
+      "speaker": "Buzz Aldrin (recorded words, slightly shortened)",
+      "speech": [
+        null,
+        null,
+        null,
+        null,
+        "Magnificent desolation.",
+        "You have to keep track of where your center of mass is. Kangaroo hops work.",
+        null,
+        null
+      ],
+      "sourceIds": [
+        "alsj",
+        "wiki_a11"
+      ]
+    },
+    {
+      "id": "footprint",
+      "label": "First footprint",
+      "shape": "box",
+      "size": [
+        0.003,
+        0.0004,
+        0.006
+      ],
+      "position": [
+        0.058,
+        0.042
+      ],
+      "color": "#5E5D5A",
+      "info": "Boot prints in the fine grey dust. With no wind or rain they are probably still there - although rocket exhaust and tiny meteorites slowly wear the surface.",
+      "sourceIds": [
+        "alsj",
+        "lro"
+      ]
+    },
+    {
+      "id": "flag",
+      "label": "The flag",
+      "model": "flag",
+      "size": [
+        0.012,
+        0.02,
+        0.0016
+      ],
+      "position": [
+        0.07,
+        0.012
+      ],
+      "color": "#2B3A67",
+      "info": "The flag is held out by a horizontal rod along its top - there is no wind on the Moon. The rod did not extend fully, which gave the flag its ripples.",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "flag_fallen",
+      "label": "Fallen flag",
+      "shape": "box",
+      "size": [
+        0.011,
+        0.0008,
+        0.004
+      ],
+      "position": [
+        0.07,
+        0.012
+      ],
+      "color": "#C8C8C8",
+      "info": "Aldrin said he saw the flag fall over in the engine exhaust at liftoff.",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "id": "seismometer",
+      "label": "Seismometer",
+      "shape": "box",
+      "size": [
+        0.006,
+        0.003,
+        0.006
+      ],
+      "position": [
+        0.01,
+        0.012
+      ],
+      "color": "#C9A15C",
+      "group": "experiments",
+      "info": "A seismometer to measure moonquakes, powered by solar panels. It worked for about three weeks.",
+      "sourceIds": [
+        "nasa",
+        "alsj"
+      ]
+    },
+    {
+      "id": "reflector",
+      "label": "Laser reflector",
+      "shape": "box",
+      "size": [
+        0.008,
+        0.002,
+        0.006
+      ],
+      "position": [
+        0.006,
+        0.032
+      ],
+      "color": "#9AA3AD",
+      "group": "experiments",
+      "info": "A panel of 100 corner mirrors. Observatories on Earth still fire lasers at it and time the echo to measure the Moon's distance to within centimetres.",
+      "sourceIds": [
+        "llr"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nasa",
+      "title": "Apollo 11 mission overview",
+      "detail": "NASA",
+      "url": "https://www.nasa.gov/mission/apollo-11/",
+      "status": "established"
+    },
+    {
+      "id": "alsj",
+      "title": "Apollo 11 Lunar Surface Journal",
+      "detail": "NASA: annotated transcript of the landing and the moonwalk",
+      "url": "https://www.hq.nasa.gov/alsj/a11/a11.html",
+      "status": "established"
+    },
+    {
+      "id": "wiki_a11",
+      "title": "Apollo 11",
+      "detail": "Wikipedia: crew, timeline, launch and splashdown",
+      "url": "https://en.wikipedia.org/wiki/Apollo_11"
+    },
+    {
+      "id": "agc",
+      "title": "Apollo Guidance Computer",
+      "detail": "Wikipedia: the 1201 and 1202 alarms",
+      "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+    },
+    {
+      "id": "llr",
+      "title": "Lunar Laser Ranging experiments",
+      "detail": "Wikipedia: the reflectors still in use",
+      "url": "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiments"
+    },
+    {
+      "id": "lro",
+      "title": "Lunar Reconnaissance Orbiter",
+      "detail": "Wikipedia: photos of the Apollo landing sites",
+      "url": "https://en.wikipedia.org/wiki/Lunar_Reconnaissance_Orbiter"
+    },
+    {
+      "id": "collins",
+      "title": "Michael Collins, Carrying the Fire",
+      "detail": "Collins' memoir (1974)",
+      "url": "https://en.wikipedia.org/wiki/Carrying_the_Fire"
+    },
+    {
+      "id": "hoax",
+      "title": "Moon landing conspiracy theories",
+      "detail": "Wikipedia: the claims and the evidence against them",
+      "url": "https://en.wikipedia.org/wiki/Moon_landing_conspiracy_theories",
+      "status": "legend"
+    }
+  ],
+  "moments": [
+    {
+      "date": "16 July 1969, 9:32 a.m. (Florida)",
+      "title": "Launch",
+      "ambience": "day",
+      "text": "The Saturn V lifts off from Cape Kennedy with Armstrong, Aldrin and Collins. A million people watch.",
+      "narration": "July 16th, 1969, Cape Kennedy, Florida. Around a million people have gathered on the beaches and roads. In front of them stands the Saturn V - the most powerful rocket ever flown at the time, taller than a 30-storey building. On top, three men: Neil Armstrong, Buzz Aldrin and Michael Collins. Their mission: land on the Moon and come back alive. Eight years earlier, President Kennedy had promised the world that America would do it before the decade was out. There are five months left.",
+      "focus": [
+        "saturn_v",
+        "crowd"
+      ],
+      "sourceIds": [
+        "nasa",
+        "wiki_a11"
+      ],
+      "changes": {
+        "houston": {
+          "visible": false
+        },
+        "consoles": {
+          "visible": false
+        },
+        "bales": {
+          "visible": false
+        },
+        "capcom": {
+          "visible": false
+        },
+        "ocean": {
+          "visible": false
+        },
+        "capsule": {
+          "visible": false
+        },
+        "earth": {
+          "visible": false
+        },
+        "columbia": {
+          "visible": false
+        },
+        "eagle_high": {
+          "visible": false
+        },
+        "eagle_low": {
+          "visible": false
+        },
+        "dust": {
+          "visible": false
+        },
+        "eagle": {
+          "visible": false
+        },
+        "descent_stage": {
+          "visible": false
+        },
+        "ascent_stage": {
+          "visible": false
+        },
+        "armstrong": {
+          "visible": false
+        },
+        "aldrin": {
+          "visible": false
+        },
+        "footprint": {
+          "visible": false
+        },
+        "flag": {
+          "visible": false
+        },
+        "flag_fallen": {
+          "visible": false
+        },
+        "seismometer": {
+          "visible": false
+        },
+        "reflector": {
+          "visible": false
+        }
+      }
+    },
+    {
+      "date": "16-20 July 1969",
+      "title": "Three days to the Moon",
+      "ambience": "darkness",
+      "text": "Columbia and Eagle fly to the Moon. On 20 July Armstrong and Aldrin separate in Eagle; Collins stays in orbit.",
+      "narration": "The trip takes about three days. The spacecraft is really two ships docked together: Columbia, the command module that will bring them home, and Eagle, the spidery lunar module that will land. On July 20th, Armstrong and Aldrin climb into Eagle and separate. Collins stays behind in Columbia, orbiting the Moon alone. Every time he passes behind it, he loses all radio contact with Earth - no human has ever been more alone.",
+      "focus": [
+        "columbia",
+        "earth"
+      ],
+      "sourceIds": [
+        "nasa",
+        "collins"
+      ],
+      "changes": {
+        "florida": {
+          "visible": false
+        },
+        "saturn_v": {
+          "visible": false
+        },
+        "liftoff": {
+          "visible": false
+        },
+        "tower": {
+          "visible": false
+        },
+        "crowd_1": {
+          "visible": false
+        },
+        "crowd_2": {
+          "visible": false
+        },
+        "earth": {
+          "visible": true
+        },
+        "columbia": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "20 July 1969, about 20:10 UTC",
+      "title": "1202",
+      "ambience": "darkness",
+      "text": "Program alarms during the descent. In Houston, guidance officer Steve Bales decides: go.",
+      "narration": "Eagle begins its descent. Suddenly, a yellow warning light: program alarm 1202. Then 1201. The computer is overloaded. Nobody in the cockpit knows what the code means. In Houston, a 26-year-old guidance officer, Steve Bales, has seconds to decide: abort the landing, or go on. He and the specialist Jack Garman know the computer is dropping less important tasks but still flying the ship. Bales calls: 'Go!'",
+      "focus": [
+        "eagle_high",
+        "mission_control"
+      ],
+      "sourceIds": [
+        "alsj",
+        "agc"
+      ],
+      "changes": {
+        "houston": {
+          "visible": true
+        },
+        "consoles": {
+          "visible": true
+        },
+        "bales": {
+          "visible": true
+        },
+        "capcom": {
+          "visible": true
+        },
+        "columbia": {
+          "offset": [
+            0.12,
+            -0.08
+          ]
+        },
+        "eagle_high": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "20 July 1969, 20:17 UTC",
+      "title": "25 seconds",
+      "ambience": "darkness",
+      "text": "Armstrong flies past a boulder field by hand. Fuel runs low. Contact: the Eagle has landed.",
+      "narration": "Armstrong looks out of the window and sees a problem: the computer is steering them into a crater full of boulders the size of cars. He takes over manual control and flies Eagle like a helicopter, looking for a flat spot. The fuel is running out. Houston calls: sixty seconds. Then thirty. Aldrin reads out altitude and speed. Dust starts blowing. And then - a blue light: contact. They are down. Later estimates suggest they had something like 25 to 45 seconds of fuel left before they would have had to abort.",
+      "focus": [
+        "eagle_low",
+        "dust",
+        "boulders"
+      ],
+      "sourceIds": [
+        "alsj"
+      ],
+      "changes": {
+        "bales": {
+          "visible": false
+        },
+        "eagle_high": {
+          "visible": false
+        },
+        "eagle_low": {
+          "visible": true
+        },
+        "dust": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "21 July 1969, 02:56 UTC",
+      "title": "One small step",
+      "ambience": "darkness",
+      "text": "Armstrong steps onto the Moon, watched live by about 600 million people. Aldrin follows.",
+      "narration": "About six and a half hours later, Armstrong opens the hatch and climbs down the ladder. A black-and-white TV camera sends the pictures to around 600 million people on Earth. At 02:56 UTC on July 21st, he steps onto the Moon and says the most famous sentence of the century. He later insisted he said 'a man' - but the 'a' cannot be heard on the recording. Aldrin follows twenty minutes later and describes the view as 'magnificent desolation'.",
+      "focus": [
+        "armstrong",
+        "eagle",
+        "footprint"
+      ],
+      "sourceIds": [
+        "alsj",
+        "wiki_a11"
+      ],
+      "changes": {
+        "houston": {
+          "visible": false
+        },
+        "consoles": {
+          "visible": false
+        },
+        "capcom": {
+          "visible": false
+        },
+        "eagle_low": {
+          "visible": false
+        },
+        "dust": {
+          "visible": false
+        },
+        "eagle": {
+          "visible": true
+        },
+        "armstrong": {
+          "visible": true
+        },
+        "aldrin": {
+          "visible": true
+        },
+        "footprint": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "21 July 1969, early hours (UTC)",
+      "title": "Two and a half hours",
+      "ambience": "darkness",
+      "text": "Flag, seismometer, laser reflector, 21 kg of rock - and kangaroo hops in one-sixth gravity.",
+      "narration": "They spend about two and a half hours outside. They plant a flag, which is held out by a horizontal rod because there is no wind. They set up a seismometer to measure moonquakes and a laser reflector - scientists on Earth still bounce lasers off it today to measure the Moon's distance to within centimetres. They collect about 21 kilograms of rock and dust, and practise moving in one-sixth gravity - which turns out to work best as little jumps.",
+      "focus": [
+        "flag",
+        "experiments",
+        "aldrin"
+      ],
+      "sourceIds": [
+        "alsj",
+        "llr",
+        "nasa"
+      ],
+      "changes": {
+        "flag": {
+          "visible": true
+        },
+        "seismometer": {
+          "visible": true
+        },
+        "reflector": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "21 July 1969, 17:54 UTC",
+      "title": "Leaving",
+      "ambience": "darkness",
+      "text": "Eagle's upper stage lifts off - a felt-tip pen saved the switch - and docks with Columbia.",
+      "narration": "To leave, Eagle uses its upper half as a launch pad, firing a single engine that has to work the first time - there is no backup. Inside, Aldrin notices a broken circuit breaker - the switch to arm the engine. He fixes it with a felt-tip pen. The ascent works. Aldrin later said he saw the flag fall over in the exhaust. Eagle meets Columbia in orbit, and all three astronauts are together again. Collins later says he was more afraid of having to fly home alone than of anything else.",
+      "focus": [
+        "ascent_stage",
+        "columbia",
+        "flag_fallen"
+      ],
+      "sourceIds": [
+        "alsj",
+        "collins"
+      ],
+      "changes": {
+        "eagle": {
+          "visible": false
+        },
+        "descent_stage": {
+          "visible": true
+        },
+        "ascent_stage": {
+          "visible": true
+        },
+        "armstrong": {
+          "visible": false
+        },
+        "aldrin": {
+          "visible": false
+        },
+        "flag": {
+          "visible": false
+        },
+        "flag_fallen": {
+          "visible": true
+        }
+      }
+    },
+    {
+      "date": "24 July 1969",
+      "title": "Home",
+      "ambience": "day",
+      "text": "Splashdown in the Pacific, three weeks of quarantine. The evidence stays on the Moon.",
+      "narration": "On July 24th, Columbia hits the atmosphere at almost 40,000 kilometres per hour and splashes down in the Pacific Ocean. Because nobody knows whether the Moon carries germs, the astronauts are kept in quarantine for three weeks. Some people later claimed the landing was faked. But the evidence is overwhelming: hundreds of kilograms of moon rock studied worldwide, mirrors still answering lasers, and modern satellites photographing the landing sites. And the footprints? Without wind or rain, they are probably still there.",
+      "focus": [
+        "capsule",
+        "reflector",
+        "descent_stage"
+      ],
+      "sourceIds": [
+        "nasa",
+        "lro",
+        "hoax"
+      ],
+      "changes": {
+        "ocean": {
+          "visible": true
+        },
+        "capsule": {
+          "visible": true
+        },
+        "earth": {
+          "visible": false
+        },
+        "columbia": {
+          "visible": false
+        },
+        "ascent_stage": {
+          "visible": false
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "text": "Apollo 11 launched on 16 July 1969; Eagle landed on 20 July 1969.",
+      "status": "established",
+      "sourceIds": [
+        "nasa"
+      ]
+    },
+    {
+      "text": "Armstrong stepped onto the Moon at 02:56 UTC on 21 July 1969.",
+      "status": "established",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "text": "The 1201 and 1202 alarms meant the computer was overloaded; the landing went on.",
+      "status": "established",
+      "sourceIds": [
+        "alsj",
+        "agc"
+      ]
+    },
+    {
+      "text": "Eagle landed with roughly 25 to 45 seconds of usable fuel left.",
+      "status": "disputed",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "text": "Armstrong said 'one small step for a man'.",
+      "status": "disputed",
+      "sourceIds": [
+        "wiki_a11"
+      ]
+    },
+    {
+      "text": "The laser reflector is still used today.",
+      "status": "established",
+      "sourceIds": [
+        "llr"
+      ]
+    },
+    {
+      "text": "About 21.5 kg of samples came back to Earth.",
+      "status": "established",
+      "sourceIds": [
+        "nasa"
+      ]
+    },
+    {
+      "text": "Aldrin used a felt-tip pen to push in a broken circuit breaker.",
+      "status": "established",
+      "sourceIds": [
+        "alsj"
+      ]
+    },
+    {
+      "text": "The moon landing was faked.",
+      "status": "legend",
+      "sourceIds": [
+        "hoax",
+        "lro"
+      ]
+    },
+    {
+      "text": "The footprints are still there.",
+      "status": "theory",
+      "sourceIds": [
+        "lro"
+      ]
+    }
+  ]
+}
